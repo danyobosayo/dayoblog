@@ -67,8 +67,10 @@ for the game. Drafts, including media, save in the browser.
 Clues accept text, images, and MP3 audio. Scrub or play the MP3, capture the
 current position with **Set start here** and **Set end here**, and audition the
 result with **Preview clip**. Built-in music clues show the source recording
-position. For the Ignite lyric rehearsals, **Pause for guesses** stops playback
-and opens buzzing. Record the displayed time from the start of the excerpt.
+position. Ignite opens buzzers when the clue appears and pauses playback while
+a team is answering. Playback resumes after the queue clears if it was playing
+before the buzz and has time left. The $400 and $800 excerpts stop at 11.6
+and 15.0 seconds, respectively. Buzzing stays open at the cutoff.
 
 Published boards are immutable snapshots. The public library and share links
 use the same game engine as built-in boards. Selecting a public board loads

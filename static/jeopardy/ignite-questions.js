@@ -29,11 +29,11 @@ const IGNITE_BOARD = {
       {
         title: "Christian Music",
         clues: [
-          { q: "Listen to the clip and name the song.", a: "What is Move Your Heart?", media: { type: "audio", src: "preview-audio/move-your-heart.mp3", previewOnly: true } },
-          { q: "Listen to the clip and finish the lyrics.", a: 'What is "Death could not hold you"?', note: "What a Beautiful Name. Pause the excerpt where you want the room to take over.", media: { type: "audio", src: "clips/what-a-beautiful-name.mp3", manualCutoff: true } },
-          { q: "Listen to the clip and name the song.", a: "What is Reign Above It All?", media: { type: "audio", src: "preview-audio/reign-above-it-all.mp3", previewOnly: true } },
-          { q: "Listen to the clip and finish the lyrics.", a: 'What is "Worthy of every song we could ever sing"?', note: "Build My Life. Pause the excerpt where you want the room to take over.", media: { type: "audio", src: "clips/build-my-life.mp3", manualCutoff: true } },
-          { q: "Listen to the clip and name the song.", a: "What is Make Room?", media: { type: "audio", src: "preview-audio/make-room.mp3", previewOnly: true } },
+          { q: "Listen to the clip and name the song.", a: "What is Move Your Heart?", media: { type: "audio", src: "preview-audio/move-your-heart.mp3", previewOnly: true, buzzDuringPlayback: true } },
+          { q: "Listen to the clip and finish the lyrics.", a: 'What is "Death could not hold you"?', note: "What a Beautiful Name.", media: { type: "audio", src: "clips/what-a-beautiful-name.mp3", end: 11.6, buzzDuringPlayback: true } },
+          { q: "Listen to the clip and name the song.", a: "What is Reign Above It All?", media: { type: "audio", src: "preview-audio/reign-above-it-all.mp3", previewOnly: true, buzzDuringPlayback: true } },
+          { q: "Listen to the clip and finish the lyrics.", a: 'What is "Worthy of every song we could ever sing"?', note: "Build My Life.", media: { type: "audio", src: "clips/build-my-life.mp3", end: 15, buzzDuringPlayback: true } },
+          { q: "Listen to the clip and name the song.", a: "What is Make Room?", media: { type: "audio", src: "preview-audio/make-room.mp3", previewOnly: true, buzzDuringPlayback: true } },
         ],
       },
       {

@@ -52,6 +52,7 @@ const captainLobby = (() => {
         if (!moving && !closing && !started && revision === layoutRevision) syncNames(state);
       } else {
         const current = clue;
+        const rulings = current?.lockedOut.length;
         const remoteClue = S.phase === "results" && !hasFinal()
           ? { id: "game-complete", eligible: [], complete: true }
           : current?.openForBuzz && !current.dd && !current.resolved && !current.revealed
@@ -69,6 +70,8 @@ const captainLobby = (() => {
         lastStage = stage;
         if (current && current === clue && result.clue?.id === current.buzzId) {
           for (const i of result.queue) buzzIn(i);
+          // Wait for a poll sent after the last ruling before resuming the clip.
+          if (rulings === current.lockedOut.length) resumeBuzzMusic();
         }
       }
     } catch {

@@ -590,13 +590,12 @@ function showClueBody() {
   $("#answer-box").classList.remove("show");
 
   body.classList.add("show");
-  clue.openForBuzz = !clue.media;
+  clue.openForBuzz = !clue.media || Boolean(clue.media.buzzDuringPlayback);
   startMedia(clue.media);
   renderBuzzRow();
   renderClueActions();
-  // Clues with a clip don't start their countdown here at all — it begins when
-  // the host presses play (or, for a windowed clip, when the clip cuts out).
-  if (!clue.media) startTimer();
+  // Start the optional countdown whenever this clue first accepts buzzes.
+  if (clue.openForBuzz) startTimer();
 }
 
 function showDailyDouble() {
@@ -735,6 +734,7 @@ function buzzIn(i) {
     return;
   }
   clue.buzzed = i;
+  pauseMusicForBuzz();
   pauseTimer();
   SFX.buzzIn();
   renderBuzzRow();
@@ -747,6 +747,10 @@ function renderClueActions() {
   $("#btn-wrong").disabled = !has;
   $("#btn-reveal").classList.toggle("hidden", clue?.revealed);
   $("#btn-skip-clue").textContent = clue?.revealed ? "Back to board" : "Skip clue";
+  const held = musicHeldForBuzz();
+  $("#media-play").disabled = held || Boolean(curMedia?.buzzDuringPlayback && clipStopped && !clue?.revealed);
+  $("#media-replay").disabled = held;
+  $("#media-seek").disabled = held;
 }
 
 /* --- resolving -------------------------------------------------------- */
@@ -786,7 +790,9 @@ function markWrong() {
   if (clue.dd || S.settings.strictTurns || everyoneOut) {
     clue.resolved = true;
     clue.openForBuzz = false;
+    resumeAfterBuzz = false;
     stopTimer();
+    if (curMedia?.buzzDuringPlayback && audioEl?.paused) setPausedUI(true);
     renderBuzzRow();
     renderClueActions();
   } else {
@@ -796,6 +802,7 @@ function markWrong() {
       renderBuzzRow();
       renderClueActions();
       resumeTimer();
+      if (!captainLobby.active) resumeBuzzMusic();
     }
   }
 }
@@ -883,6 +890,50 @@ let clipTimer = null;    // fires at the end of a clip window
 let clipArmed = false;   // the window timer has been scheduled
 let clipStopped = false; // the window already ended — don't stop it a second time
 let mediaStarted = false; // the host has pressed play at least once
+let resumeAfterBuzz = false;
+
+function musicHeldForBuzz() {
+  return Boolean(curMedia?.buzzDuringPlayback && clue && !clue.dd && clue.buzzed !== null && !clue.resolved);
+}
+
+function pauseMusicForBuzz() {
+  if (!musicHeldForBuzz() || !audioEl || audioEl.paused) return;
+  if (!clipStopped && curMedia.end != null && audioEl.currentTime >= curMedia.end) {
+    finishAudioClip();
+    return;
+  }
+  resumeAfterBuzz = !clipStopped;
+  audioEl.pause();
+  setPausedUI(true);
+}
+
+function resumeBuzzMusic() {
+  if (!resumeAfterBuzz || !clue?.openForBuzz || clue.buzzed !== null ||
+      clue.queue.length || clipStopped || !audioEl) return;
+  resumeAfterBuzz = false;
+  const audio = audioEl;
+  audio.play().then(() => { if (audio === audioEl && !audio.paused) setPausedUI(false); })
+    .catch(() => { if (audio === audioEl && audio.paused) setPausedUI(true); });
+}
+
+function finishAudioClip() {
+  clearTimeout(clipTimer);
+  clipStopped = true;
+  resumeAfterBuzz = false;
+  audioEl.pause();
+  audioEl.currentTime = curMedia.end;
+  setPausedUI(true);
+  if (!clue.openForBuzz) startTimer();
+  renderClueActions();
+}
+
+function armAudioCutoff() {
+  clearTimeout(clipTimer);
+  if (!audioEl || audioEl.paused || clipStopped || curMedia?.end == null) return;
+  const remaining = curMedia.end - audioEl.currentTime;
+  if (remaining <= 0) finishAudioClip();
+  else clipTimer = setTimeout(armAudioCutoff, Math.max(12, remaining * 1000 / audioEl.playbackRate));
+}
 
 const YT_ORIGIN = "https://www.youtube-nocookie.com";
 
@@ -945,6 +996,7 @@ function useFallback(media) {
 /* Reveal plays the rest of the song, so the room actually hears the answer. */
 function playAnswerClip() {
   if (!curMedia) return;
+  resumeAfterBuzz = false;
   clearTimeout(clipTimer);
   clipStopped = true;
   mediaStarted = true;
@@ -1006,15 +1058,15 @@ function startMedia(media) {
       seek.value = audioEl.currentTime;
       $("#media-clock").textContent = clipTime(audioEl.currentTime) + " / " + clipTime(audioEl.duration);
       if (!audioEl.paused && !clipStopped && media.end != null && audioEl.currentTime >= media.end) {
-        clipStopped = true;
-        audioEl.pause();
-        audioEl.currentTime = media.end;
-        setPausedUI(true);
-        if (!clue.openForBuzz) startTimer();
+        finishAudioClip();
       }
     };
     audioEl.addEventListener("loadedmetadata", update);
     audioEl.addEventListener("timeupdate", update);
+    for (const event of ["playing", "seeked", "ratechange"]) {
+      audioEl.addEventListener(event, () => { if (curMedia === media) armAudioCutoff(); });
+    }
+    audioEl.addEventListener("pause", () => { if (curMedia === media) clearTimeout(clipTimer); });
     audioEl.addEventListener("ended", () => {
       if (curMedia !== media) return;
       setPausedUI(true);
@@ -1049,6 +1101,7 @@ function stopMedia() {
   clearTimeout(clipTimer);
   clipTimer = null;
   clipArmed = clipStopped = mediaStarted = false;
+  resumeAfterBuzz = false;
   if (audioEl) { audioEl.pause(); audioEl.src = ""; audioEl = null; }
   $("#media-frame").innerHTML = "";   // unloading the iframe stops YouTube
   $("#clue-media").classList.remove("show", "paused");
@@ -1081,9 +1134,11 @@ function setPausedUI(paused) {
     if (label) label.textContent = "Ready to play";
   } else {
     // after a clip window ends, the button's job is to carry the song on
-    text.textContent = clipStopped ? "Continue" : "Play";
+    const ended = clipStopped && curMedia?.buzzDuringPlayback && !clue?.revealed;
+    text.textContent = ended ? "Clip ended" : clipStopped ? "Continue" : "Play";
     primary(true);
-    if (label) label.textContent = clipStopped ? "" : "Paused";
+    if (label) label.textContent = ended ? (clue?.openForBuzz && !clue.dd ? "Buzzers open" : "")
+      : musicHeldForBuzz() ? "Paused for an answer" : clipStopped ? "" : "Paused";
   }
 }
 
@@ -1103,7 +1158,7 @@ function initMedia() {
       mediaStarted = true;
       // A later press means the host is driving, so the clip window is done.
       // The very first press is just "start the clip" and must not cancel it.
-      if (!firstStart) { clipStopped = true; clearTimeout(clipTimer); }
+      if (!firstStart && !curMedia.buzzDuringPlayback) { clipStopped = true; clearTimeout(clipTimer); }
 
       if (isYT) { ytCommand("playVideo"); ytPaused = false; }
       else if (audioEl) audioEl.play().catch(() => setPausedUI(true));
@@ -1115,14 +1170,14 @@ function initMedia() {
           // which armClipWindow handles. This is just a backstop in case the
           // player never reports that it started.
           if (isYT) setTimeout(armClipWindow, 2500);
-        } else if (!curMedia.manualCutoff) {
+        } else if (!curMedia.manualCutoff && !curMedia.buzzDuringPlayback) {
           // guessing clue: the countdown runs alongside the music
           startTimer();
         }
       }
     } else {
       clearTimeout(clipTimer);
-      clipStopped = true;
+      if (!curMedia.buzzDuringPlayback) clipStopped = true;
       if (isYT) { ytCommand("pauseVideo"); ytPaused = true; }
       else if (audioEl) audioEl.pause();
       setPausedUI(true);
@@ -1147,7 +1202,8 @@ function initMedia() {
       audioEl.play().catch(() => setPausedUI(true));
     }
     setPausedUI(false);
-    if (firstStart && curMedia.end == null && !curMedia.manualCutoff) startTimer();
+    renderClueActions();
+    if (firstStart && curMedia.end == null && !curMedia.manualCutoff && !curMedia.buzzDuringPlayback) startTimer();
     armClipWindow();   // re-arm the cut so a replay stops in the same place
   });
 

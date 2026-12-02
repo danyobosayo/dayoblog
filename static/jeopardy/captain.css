@@ -3,6 +3,7 @@ body { margin: 0; display: grid; place-items: center; min-height: 100svh; paddin
 .phone-card { width: min(100%, 26rem); padding: 1.5rem; box-sizing: border-box; background: var(--navy); border: 1px solid var(--gold); border-radius: 1.25rem; }
 header p { color: var(--gold-lit); margin: 0; }
 h1 { font-family: Georgia, serif; margin: .5rem 0 1.4rem; overflow-wrap: anywhere; }
+#captain-title:focus { outline: none; }
 label, input, button { display: block; width: 100%; box-sizing: border-box; }
 input, button { font: inherit; min-height: 3rem; padding: .75rem; border: 1px solid var(--gold); border-radius: .75rem; margin-top: .5rem; }
 button { background: var(--gold-lit); color: var(--ink); font-weight: 800; touch-action: manipulation; }
@@ -13,3 +14,76 @@ button[hidden] { display: none; }
 :focus-visible { outline: 3px solid var(--gold-lit); outline-offset: 3px; }
 #final-response { width: 100%; box-sizing: border-box; margin-top: .5rem; padding: .75rem; font: inherit; border: 1px solid var(--gold); border-radius: .75rem; }
 #phone-final-clue { line-height: 1.5; }
+
+.phone-card:has(#phone-results:not([hidden])) h1 {
+  margin-bottom: 1rem;
+}
+
+.phone-result-winner {
+  padding: 1.15rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--gold-lit) 48%, var(--navy));
+  border-radius: .7rem;
+  background: color-mix(in srgb, var(--gold-lit) 9%, var(--navy));
+  text-align: center;
+}
+
+.phone-result-winner svg {
+  display: block;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin: 0 auto .35rem;
+  color: var(--gold-lit);
+}
+
+.phone-result-winner p { margin: 0; }
+
+#phone-result-label {
+  color: var(--gold-lit);
+  font-size: .86rem;
+  font-weight: 700;
+}
+
+#phone-winner {
+  margin: .2rem 0 0;
+  font-family: Georgia, serif;
+  font-size: clamp(1.55rem, 7vw, 2.3rem);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+#phone-result-fallback { margin-top: .45rem; color: var(--gold-pale); }
+
+#phone-standings {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#phone-standings:empty { margin: 0; }
+
+#phone-standings li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.85rem;
+  padding: .45rem .6rem;
+  box-sizing: border-box;
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 20%, var(--navy));
+}
+
+#phone-standings li.is-your-team {
+  border-radius: .45rem;
+  background: color-mix(in srgb, var(--white) 8%, var(--navy));
+}
+
+.phone-standing-rank {
+  color: var(--gold-pale);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.phone-standing-name { font-weight: 650; overflow-wrap: anywhere; }
+.phone-standing-name small { display: block; color: var(--gold-pale); font-weight: 500; }
+.phone-standing-score { font-weight: 750; font-variant-numeric: tabular-nums; }

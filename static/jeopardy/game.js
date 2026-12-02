@@ -1544,14 +1544,22 @@ function showResults() {
    RESULTS
    ========================================================================== */
 
-function renderResults() {
-  const ranked = S.teams.map((t, i) => ({ ...t, i })).sort((a, b) => b.score - a.score);
-  const top = ranked[0];
-  const tied = ranked.filter((t) => t.score === top.score);
+function resultStandings() {
+  const sorted = S.teams.map((team, seat) => ({ ...team, seat })).sort((a, b) => b.score - a.score);
+  let rank = 0;
+  return sorted.map((team, index) => {
+    if (team.score !== sorted[index - 1]?.score) rank = index + 1;
+    return { ...team, rank };
+  });
+}
 
-  $("#winner-line").textContent = tied.length > 1
-    ? `It's a tie — ${tied.map((t) => t.name).join(" & ")}!`
-    : `Winner: ${top.name}`;
+function renderResults() {
+  const ranked = resultStandings();
+  const winners = ranked.filter(team => team.rank === 1);
+
+  $("#winner-line").textContent = winners.length > 1
+    ? `It's a tie — ${winners.map(team => team.name).join(" & ")}!`
+    : `Winner: ${winners[0].name}`;
 
   const list = $("#results-list");
   list.innerHTML = "";
@@ -1560,7 +1568,7 @@ function renderResults() {
     li.style.setProperty("--tc", t.color);
     li.style.setProperty("--d", idx * 110 + "ms");
     li.innerHTML = `
-      <span class="rank">${idx + 1}</span>
+      <span class="rank">${t.rank}</span>
       <span class="rname">${escapeHtml(t.name)}</span>
       <span class="rscore${t.score < 0 ? " neg" : ""}">${money(t.score)}</span>`;
     list.appendChild(li);

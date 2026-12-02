@@ -10,6 +10,10 @@ if (theme) document.documentElement.dataset.theme = theme;
 const form = document.querySelector("#join-form");
 const button = document.querySelector("#phone-buzz");
 const status = document.querySelector("#phone-status");
+const title = document.querySelector("#captain-title");
+const resultsPanel = document.querySelector("#phone-results");
+const resultsList = document.querySelector("#phone-standings");
+let renderedStandings;
 const key = "potluck-captain-" + room;
 let identity;
 let state;
@@ -99,15 +103,57 @@ wagerForm.addEventListener("submit", async event => {
   }
 });
 
+function renderStandings(standings) {
+  const version = JSON.stringify([identity.slot, standings]);
+  if (version === renderedStandings) return;
+  renderedStandings = version;
+
+  const winners = standings.filter(team => team.rank === 1);
+  document.querySelector("#phone-result-label").textContent = winners.length > 1 ? "Tied for first" : "Winner";
+  document.querySelector("#phone-result-label").hidden = !winners.length;
+  document.querySelector("#phone-winner").textContent = winners.length
+    ? winners.map(team => team.name).join(" & ")
+    : "Final scores";
+  document.querySelector("#phone-result-fallback").hidden = Boolean(winners.length);
+
+  resultsList.replaceChildren(...standings.map(team => {
+    const row = document.createElement("li");
+    row.value = team.rank;
+    const rank = document.createElement("span");
+    const name = document.createElement("span");
+    const score = document.createElement("span");
+    rank.className = "phone-standing-rank";
+    rank.textContent = team.rank;
+    name.className = "phone-standing-name";
+    name.textContent = team.name;
+    score.className = "phone-standing-score";
+    score.textContent = (team.score < 0 ? "-$" : "$") + Math.abs(team.score).toLocaleString();
+    if (team.seat === identity.slot) {
+      row.classList.add("is-your-team");
+      const badge = document.createElement("small");
+      badge.textContent = "Your team";
+      name.append(badge);
+    }
+    row.append(rank, name, score);
+    return row;
+  }));
+}
+
 function render() {
   if (Number.isInteger(state.slot)) identity.slot = state.slot;
-  const team = state.teams[identity.slot];
-  document.querySelector("#captain-title").textContent = team.name;
-  finalForm.hidden = !state.final;
-  wagerForm.hidden = !state.wager;
-  button.hidden = Boolean(state.final || state.wager || state.clue?.complete);
-  if (state.clue?.complete) {
-    status.textContent = "Game finished.";
+  const finished = Boolean(state.clue?.complete);
+  const showingResults = finished && resultsPanel.hidden;
+  const heading = finished ? "Game over" : state.teams[identity.slot].name;
+  if (title.textContent !== heading) title.textContent = heading;
+  finalForm.hidden = finished || !state.final;
+  wagerForm.hidden = finished || !state.wager;
+  button.hidden = finished || Boolean(state.final || state.wager);
+  status.hidden = finished;
+  resultsPanel.hidden = !finished;
+  if (finished) {
+    finalId = null;
+    renderStandings(state.clue.standings || []);
+    if (showingResults) title.focus();
     return;
   }
   if (state.wager) {

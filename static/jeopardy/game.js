@@ -7,7 +7,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 const SAVE_KEY = "potluck-jeopardy-v2";
 const LAYOUT_KEY = "potluck-jeopardy-layout-v2";
-const MAX_COLS = 6;
+const versionKey = (base) => selectedVersion === "thanksgiving" ? base : `${base}-${selectedVersion}`;
 
 /* Every category from every round, in one flat pool. The board is just a list
    of pool ids per round, which is what lets you move a Double Jeopardy
@@ -17,14 +17,8 @@ const MAX_COLS = 6;
    in questions.js doesn't silently repoint a saved layout at the wrong one. */
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const POOL = [];
-GAME.rounds.forEach((r, ri) =>
-  r.categories.forEach((c) =>
-    POOL.push({ id: c.id || slug(c.title), title: c.title, clues: c.clues, home: ri })));
-
-for (const category of GAME.optionalCategories || []) {
-  POOL.push({ ...category, id: category.id || slug(category.title) });
-}
+let GAME;
+let POOL = [];
 
 const poolById = (id) => POOL.find((p) => p.id === id);
 
@@ -38,12 +32,12 @@ function defaultLayout() {
 /* The board arrangement is remembered separately from the game, so starting a
    fresh game from the team screen doesn't throw away a layout you set up. */
 function saveLayout() {
-  try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(S.layout)); } catch (e) { /* noop */ }
+  try { localStorage.setItem(versionKey(LAYOUT_KEY), JSON.stringify(S.layout)); } catch (e) { /* noop */ }
 }
 
 function loadLayout() {
   try {
-    const raw = localStorage.getItem(LAYOUT_KEY);
+    const raw = localStorage.getItem(versionKey(LAYOUT_KEY));
     if (!raw) return null;
     const l = JSON.parse(raw);
     // ignore anything referring to categories that no longer exist
@@ -51,16 +45,18 @@ function loadLayout() {
       Array.isArray(l[ri]) && l[ri].every((id) => poolById(id)));
     if (!ok) return null;
     // Migrate the old default while keeping deliberately customized boards.
-    const defaults = defaultLayout();
-    const oldRound2 = defaults[1].map(id => id === "sing-it-back" ? "pairs-in-scripture" : id);
-    if (JSON.stringify(l[0]) === JSON.stringify(defaults[0]) &&
-        JSON.stringify(l[1]) === JSON.stringify(oldRound2)) return defaults;
+    if (selectedVersion === "thanksgiving") {
+      const defaults = defaultLayout();
+      const oldRound2 = defaults[1].map(id => id === "sing-it-back" ? "pairs-in-scripture" : id);
+      if (JSON.stringify(l[0]) === JSON.stringify(defaults[0]) &&
+          JSON.stringify(l[1]) === JSON.stringify(oldRound2)) return defaults;
+    }
     return l;
   } catch (e) { return null; }
 }
 
 function forgetLayout() {
-  try { localStorage.removeItem(LAYOUT_KEY); } catch (e) { /* noop */ }
+  try { localStorage.removeItem(versionKey(LAYOUT_KEY)); } catch (e) { /* noop */ }
 }
 const PALETTE = ["#4dd2ff", "#ff6b8a", "#7ee787", "#ffb04d", "#c9a3ff", "#ffe071", "#67e8d2", "#ffa1d4", "#9daaff", "#d5e981"];
 const DEFAULT_NAMES = PALETTE.map((_, i) => `Team ${i + 1}`);
@@ -78,6 +74,7 @@ function freshState(teams, settings) {
   return {
     teams,
     settings,
+    boardRevision: GAME.revision,
     round: 0,
     activeTeam: 0,
     layout: loadLayout() || defaultLayout(),   // round -> [pool id, ...] — the columns on that board
@@ -92,7 +89,7 @@ function freshState(teams, settings) {
 
 function defaultSettings() {
   return {
-    timer: true,
+    timer: false,
     timerSecs: 20,
     penalty: true,
     dailyDoubles: true,
@@ -107,16 +104,17 @@ function defaultSettings() {
    ========================================================================== */
 
 function save() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* private mode */ }
+  try { localStorage.setItem(versionKey(SAVE_KEY), JSON.stringify(S)); } catch (e) { /* private mode */ }
 }
 function load() {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    return raw ? JSON.parse(raw) : null;
+    const raw = localStorage.getItem(versionKey(SAVE_KEY));
+    const state = raw ? JSON.parse(raw) : null;
+    return state && GAME && state.boardRevision === GAME.revision ? state : null;
   } catch (e) { return null; }
 }
 function wipe() {
-  try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* noop */ }
+  try { localStorage.removeItem(versionKey(SAVE_KEY)); } catch (e) { /* noop */ }
 }
 
 /* ==========================================================================
@@ -131,10 +129,10 @@ function snapshot(label) {
 function undo() {
   const prev = history.pop();
   if (!prev) return toast("Nothing left to undo");
+  closeClue(true);
   S = prev.state;
   save();
-  closeClue(true);
-  renderAll();
+  startFromState();
   toast(prev.label ? `Undid: ${prev.label}` : "Undone");
 }
 
@@ -146,6 +144,7 @@ const money = (n) => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString();
 const key = (catId, row) => `${catId}-${row}`;
 const roundOf = (i) => GAME.rounds[i];
 const colsOf = (r) => (S.layout && S.layout[r]) || [];
+const hasFinal = () => GAME.finals.length > 0;
 
 function toast(msg) {
   const el = document.createElement("div");
@@ -175,25 +174,21 @@ function boardExhausted() {
 function rollDailyDoubles(r) {
   const round = roundOf(r);
   const ids = colsOf(r);
-  const weighted = [];
+  let weighted = [];
   ids.forEach((id) => {
     round.values.forEach((_, row) => {
       // row 0 is nearly never a DD; deeper rows are far more likely
       const weight = [1, 3, 5, 6, 5][row] ?? 3;
-      for (let w = 0; w < weight; w++) weighted.push(key(id, row));
+      for (let w = 0; w < weight; w++) weighted.push({ id, row });
     });
   });
 
   const picks = [];
-  const usedCats = new Set();
   const want = Math.min(round.dailyDoubles || 0, ids.length);
-  let guard = 0;
-  while (picks.length < want && guard++ < 400 && weighted.length) {
+  while (picks.length < want && weighted.length) {
     const pick = weighted[Math.floor(Math.random() * weighted.length)];
-    const catId = pick.slice(0, pick.lastIndexOf("-"));
-    if (picks.includes(pick) || usedCats.has(catId)) continue;  // one per column
-    picks.push(pick);
-    usedCats.add(catId);
+    picks.push(key(pick.id, pick.row));
+    weighted = weighted.filter(candidate => candidate.id !== pick.id);
   }
   S.dd[r] = picks;
 }
@@ -247,24 +242,41 @@ function initSetup() {
     SFX.select();
   });
 
-  const saved = load();
-  if (saved && saved.teams) {
-    const btn = $("#btn-resume");
-    btn.classList.remove("hidden");
-    btn.textContent = `Resume saved game (${saved.teams.map((t) => t.name).join(" vs ")})`;
-    btn.addEventListener("click", () => {
-      S = saved;
-      if (!S.settings) S.settings = defaultSettings();
-      SFX.setEnabled(S.settings.sound);
-      SFX.unlock();
-      startFromState();
-    });
-  }
-
+  $("#btn-resume").addEventListener("click", () => {
+    const saved = load();
+    if (!saved?.teams || captainLobby.active) return;
+    S = saved;
+    if (!S.settings) S.settings = defaultSettings();
+    SFX.setEnabled(S.settings.sound);
+    SFX.unlock();
+    startFromState();
+  });
   $("#btn-start").addEventListener("click", startNewGame);
 }
 
+function configureVersion() {
+  const version = JEOPARDY_VERSIONS[selectedVersion];
+  GAME = version.board;
+  POOL = (GAME?.rounds || []).flatMap((round, home) =>
+    round.categories.map(category => ({ ...category, id: category.id || slug(category.title), home })));
+  for (const category of GAME?.optionalCategories || []) {
+    POOL.push({ ...category, id: category.id || slug(category.title) });
+  }
+
+  $("#btn-start").disabled = !GAME;
+  $("#captain-open").disabled = !GAME || captainLobby.active;
+  const saved = load();
+  const resume = $("#btn-resume");
+  resume.classList.toggle("hidden", !saved?.teams);
+  if (saved?.teams) resume.textContent = `Resume saved game (${saved.teams.map(team => team.name).join(" vs ")})`;
+
+  const roundSelect = $("#set-round");
+  roundSelect.replaceChildren();
+  GAME?.rounds.forEach((round, index) => roundSelect.add(new Option(round.name, index)));
+}
+
 async function startNewGame() {
+  if (!GAME) return;
   if (captainLobby.active && !(await captainLobby.prepare())) return;
   const names = $$(".team-row input").map((inp, i) => inp.value.trim() || DEFAULT_NAMES[i]);
   const teams = names.map((name, i) => ({ name, color: PALETTE[i], score: 0 }));
@@ -281,9 +293,8 @@ async function startNewGame() {
 
   S = freshState(teams, settings);
   history = [];
-  rollDailyDoubles(0);
-  rollDailyDoubles(1);
-  S.finalIndex = Math.floor(Math.random() * GAME.finals.length);
+  GAME.rounds.forEach((_, index) => rollDailyDoubles(index));
+  if (hasFinal()) S.finalIndex = Math.floor(Math.random() * GAME.finals.length);
 
   SFX.setEnabled(settings.sound);
   SFX.unlock();
@@ -327,6 +338,7 @@ function renderBoard() {
   const ids = colsOf(S.round);
   const board = $("#board");
   board.style.setProperty("--cols", Math.max(1, ids.length));
+  board.style.setProperty("--rows", round.values.length);
   board.innerHTML = "";
 
   // Only cascade the tiles in when a board is genuinely new, otherwise the
@@ -358,6 +370,7 @@ function renderBoard() {
       tile.dataset.cat = id;
       tile.dataset.c = c;
       tile.dataset.row = row;
+      tile.setAttribute("aria-label", `${poolById(id).title}, $${val}`);
       tile.innerHTML = `<span class="stk-face"><span class="amt">$${val}</span></span>`;
       if (!S.used[k]) {
         const face = tile.firstElementChild;
@@ -380,7 +393,8 @@ function renderBoard() {
   const exhausted = boardExhausted();
   const nextBtn = $("#btn-next-round");
   nextBtn.classList.toggle("hidden", !exhausted);
-  nextBtn.textContent = S.round === 0 ? "On to Double Jeopardy! →" : "On to Final Jeopardy! →";
+  const next = roundOf(S.round + 1);
+  nextBtn.textContent = next ? `On to ${next.name} →` : hasFinal() ? "On to Final Jeopardy! →" : "See the results →";
 
   renderTurnHint(exhausted);
 }
@@ -490,6 +504,7 @@ function openClue(catId, row, tileEl) {
     value: round.values[row],
     q: data.q, a: data.a, note: data.note || "",
     media: data.media || null,
+    mediaPending: data.mediaPending,
     seconds: data.seconds || null,
     dd,
     wager: null,
@@ -521,6 +536,7 @@ function zoomFromTile(tileEl, done) {
   $("#dd-splash").classList.remove("show");
   $("#wager-panel").classList.remove("show");
   $("#answer-box").classList.remove("show");
+  $("#timer-strip").style.display = "none";
 
   card.classList.remove("animating", "full");
   card.style.left = r.left + "px";
@@ -556,6 +572,7 @@ function showClueBody() {
     ? "DAILY DOUBLE · " + money(clue.wager || 0)
     : "$" + clue.value.toLocaleString();
   $("#clue-text").textContent = clue.q;
+  $("#clue-media-pending").classList.toggle("hidden", !clue.mediaPending);
   $("#answer-text").textContent = clue.a;
   $("#answer-note").textContent = clue.note;
   $("#answer-box").classList.remove("show");
@@ -717,6 +734,7 @@ function renderClueActions() {
   $("#btn-correct").disabled = !has;
   $("#btn-wrong").disabled = !has;
   $("#btn-reveal").classList.toggle("hidden", clue?.revealed);
+  $("#btn-skip-clue").textContent = clue?.revealed ? "Back to board" : "Skip clue";
 }
 
 /* --- resolving -------------------------------------------------------- */
@@ -755,8 +773,10 @@ function markWrong() {
   const everyoneOut = clue.lockedOut.length >= S.teams.length;
   if (clue.dd || S.settings.strictTurns || everyoneOut) {
     clue.resolved = true;
+    clue.openForBuzz = false;
     stopTimer();
-    revealAnswer();
+    renderBuzzRow();
+    renderClueActions();
   } else {
     const next = clue.queue.shift();
     if (next !== undefined) buzzIn(next);
@@ -771,6 +791,8 @@ function markWrong() {
 function revealAnswer() {
   if (!clue) return;
   clue.revealed = true;
+  clue.resolved = true;
+  clue.openForBuzz = false;
   clue.queue = [];
   stopTimer();
   playAnswerClip();
@@ -797,18 +819,15 @@ function closeClue(instant) {
   const cur = clue;
   clue = null;
 
-  // Nobody scored on this clue, so nothing has snapshotted it yet — do it here
-  // so the square can still be reopened with undo.
-  if (!cur.touched) snapshot("skipped clue");
-
-  // If no one answered it correctly, board control moves on to the next team.
-  // That's the usual outcome of "nobody even attempted it".
-  if (cur.awardedTo === null && S.teams.length > 1) {
-    S.activeTeam = (S.activeTeam + 1) % S.teams.length;
+  if (!instant) {
+    if (!cur.touched) snapshot("skipped clue");
+    // If no one answered correctly, pass board control to the next team.
+    if (cur.awardedTo === null && S.teams.length > 1) {
+      S.activeTeam = (S.activeTeam + 1) % S.teams.length;
+    }
+    S.used[cur.k] = true;
+    save();
   }
-
-  S.used[cur.k] = true;
-  save();
 
   const layer = $("#clue-layer");
   const card = $("#clue-card");
@@ -819,8 +838,10 @@ function closeClue(instant) {
     $("#clue-body").classList.remove("show");
     $("#dd-splash").classList.remove("show");
     $("#wager-panel").classList.remove("show");
-    renderAll();
-    if (boardExhausted()) setTimeout(() => SFX.roundStart(), 260);
+    if (!instant) {
+      renderAll();
+      if (boardExhausted()) setTimeout(() => SFX.roundStart(), 260);
+    }
   };
 
   if (instant) return finish();
@@ -1143,9 +1164,6 @@ function stopTimer() {
 function onTimeUp() {
   if (!clue || clue.resolved) return;
   SFX.timeUp();
-  clue.resolved = true;
-  revealAnswer();
-  toast("Time's up!");
 }
 
 /* ==========================================================================
@@ -1167,14 +1185,18 @@ function splashRound(text, sub) {
 }
 
 function nextRound() {
-  if (S.round === 0) {
+  const next = roundOf(S.round + 1);
+  if (next) {
     snapshot("advance round");
-    S.round = 1;
+    S.round++;
     save();
     renderAll();
-    splashRound(roundOf(1).name, "All values doubled");
-  } else {
+    splashRound(next.name, "Pick a square to begin");
+  } else if (hasFinal()) {
     goToFinal();
+  } else {
+    snapshot("finish the board");
+    showResults();
   }
 }
 
@@ -1183,6 +1205,7 @@ function nextRound() {
    ========================================================================== */
 
 async function goToFinal() {
+  if (!hasFinal()) return;
   let phoneTeams = [];
   if (captainLobby.active) {
     try {
@@ -1343,6 +1366,10 @@ function finishFinal() {
     if (right === true) t.score += w;
     else if (right === false) t.score -= w;
   });
+  showResults();
+}
+
+function showResults() {
   S.phase = "results";
   save();
   document.body.dataset.view = "results";
@@ -1457,7 +1484,11 @@ function closeSettings() {
 function renderSettings() {
   renderScoreEditor();
   renderTeamEditor();
-  renderLayoutEditor();
+  const multipleRounds = GAME.rounds.length > 1;
+  $("#multi-round-settings").classList.toggle("hidden", !multipleRounds);
+  if (multipleRounds) renderLayoutEditor();
+  $("#set-goto-final").classList.toggle("hidden", !hasFinal());
+  $("#final-settings").classList.toggle("hidden", !hasFinal());
   renderBoardEditor();
 
   $("#set-timer").checked   = S.settings.timer;
@@ -1617,18 +1648,18 @@ function renderLayoutEditor() {
 
 function moveCategory(catId, to) {
   const target = to === "off" ? null : +to;
-  if (target !== null && !colsOf(target).includes(catId) && colsOf(target).length >= MAX_COLS) {
-    return toast(`A board holds at most ${MAX_COLS} categories`);
+  const maxColumns = JEOPARDY_VERSIONS[selectedVersion].maxColumns;
+  if (target !== null && !colsOf(target).includes(catId) && colsOf(target).length >= maxColumns) {
+    return toast(`A board holds at most ${maxColumns} categories`);
   }
   snapshot("move category");
 
   // pull it off both boards, then put it where it was asked for
-  [0, 1].forEach((r) => { S.layout[r] = colsOf(r).filter((id) => id !== catId); });
+  GAME.rounds.forEach((_, r) => { S.layout[r] = colsOf(r).filter((id) => id !== catId); });
   if (target !== null) S.layout[target].push(catId);
 
   // a Daily Double belongs to a board, so re-hide them wherever the columns moved
-  rollDailyDoubles(0);
-  rollDailyDoubles(1);
+  GAME.rounds.forEach((_, index) => rollDailyDoubles(index));
 
   lastBoardShown = null;   // let the new board cascade in
   save();
@@ -1755,7 +1786,7 @@ function initSettings() {
     S.ddHit = {};
     forgetLayout();              // an explicit reset really does reset
     S.layout = defaultLayout();
-    rollDailyDoubles(0); rollDailyDoubles(1);
+    GAME.rounds.forEach((_, index) => rollDailyDoubles(index));
     S.round = 0;
     S.phase = "board";
     lastBoardShown = null;   // let the tiles cascade back in
@@ -1796,6 +1827,7 @@ function initChrome() {
   $("#btn-correct").addEventListener("click", markCorrect);
   $("#btn-wrong").addEventListener("click", markWrong);
   $("#btn-reveal").addEventListener("click", revealAndHold);
+  $("#btn-skip-clue").addEventListener("click", () => closeClue());
   $("#btn-clue-x").addEventListener("click", () => closeClue());
 
   $("#final-lock").addEventListener("click", lockFinalWagers);
@@ -1823,6 +1855,7 @@ function initChrome() {
   helpScrim.addEventListener("click", hideHelp);
 
   document.addEventListener("keydown", (e) => {
+    if ($("#version-dialog").open) return;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     const k = e.key.toLowerCase();
 
@@ -1838,7 +1871,7 @@ function initChrome() {
     if (typing) return;
 
     if (k === "?" || (e.shiftKey && k === "/")) { e.preventDefault(); showHelp(); return; }
-    if (k === "s") { e.preventDefault(); $("#settings").classList.contains("open") ? closeSettings() : openSettings(); return; }
+    if (k === "s" && S) { e.preventDefault(); $("#settings").classList.contains("open") ? closeSettings() : openSettings(); return; }
     if (k === "f") { e.preventDefault(); toggleFullscreen(); return; }
     if (k === "z") { e.preventDefault(); undo(); return; }
     if (k === "+" || k === "=") { e.preventDefault(); applyZoom(uiZoom + ZOOM_STEP); return; }
@@ -1846,6 +1879,7 @@ function initChrome() {
     if (k === "0" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); applyZoom(100, true); return; }
 
     if (!clue) return;
+    if ((k === "enter" || k === " ") && e.target.closest("#clue-layer button")) return;
     if (/^[0-9]$/.test(k)) {
       const seat = k === "0" ? 9 : Number(k) - 1;
       e.preventDefault();
@@ -1920,6 +1954,7 @@ function toggleFullscreen() {
    ========================================================================== */
 
 initSetup();
+initVersions(configureVersion);
 initSettings();
 initChrome();
 initMedia();

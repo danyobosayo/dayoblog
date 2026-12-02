@@ -9,7 +9,8 @@
 <!-- ?v= is a cache buster. Bump it after editing css/js or browsers serve stale files. -->
 <link rel="stylesheet" href="vendor/bencho/context-meter.css">
 <link rel="stylesheet" href="vendor/bencho/game-components.css">
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="versions.css?v=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23221a16'/><text y='72' x='50' text-anchor='middle' font-size='64' font-family='Impact,sans-serif' fill='%23d8a04a'>J</text></svg>">
 </head>
 <body data-view="setup">
@@ -26,8 +27,30 @@
   <div class="setup-card">
     <div class="setup-logo">
       <span class="logo-jeop">JEOPARDY!</span>
-      <span class="logo-sub">Thanksgiving Potluck</span>
+      <span class="logo-sub" id="game-version-label">Thanksgiving Potluck</span>
     </div>
+    <button id="version-settings" class="btn btn-ghost btn-sm version-trigger" type="button" aria-haspopup="dialog">
+      <span aria-hidden="true">⚙</span> Versions &amp; themes
+    </button>
+
+    <dialog id="version-dialog" class="version-dialog" aria-labelledby="version-dialog-title">
+      <form method="dialog">
+        <header>
+          <h2 id="version-dialog-title">Game version</h2>
+          <button class="icon-btn" aria-label="Close version settings">✕</button>
+        </header>
+        <fieldset class="version-list" id="game-versions" aria-label="Game version"></fieldset>
+        <label class="theme-picker" for="setup-theme">Theme
+          <select id="setup-theme"></select>
+        </label>
+        <div id="ignite-board-import" class="board-import hidden">
+          <label for="ignite-board-file">Ignite board file</label>
+          <input id="ignite-board-file" type="file" accept=".json,application/json">
+          <p id="ignite-board-status" role="status"></p>
+        </div>
+        <button class="btn btn-primary" id="version-done">Done</button>
+      </form>
+    </dialog>
 
     <div class="team-count">
       <span class="field-label">How many teams?</span>
@@ -49,8 +72,8 @@
     <details class="setup-options">
       <summary>Game options</summary>
       <div class="opt-grid">
-        <label class="opt"><input type="checkbox" id="opt-timer" checked><span>Countdown timer on each clue</span></label>
-        <label class="opt opt-inline">Seconds to answer
+        <label class="opt"><input type="checkbox" id="opt-timer"><span>Show a clue countdown</span></label>
+        <label class="opt opt-inline">Countdown seconds
           <input type="number" id="opt-timer-secs" min="5" max="120" step="5" value="20">
         </label>
         <label class="opt"><input type="checkbox" id="opt-penalty" checked><span>Wrong answers lose points</span></label>
@@ -143,6 +166,7 @@
       </div>
 
       <p id="clue-text" class="clue-text csw-card"></p>
+      <p id="clue-media-pending" class="media-cover-label hidden">Host plays this clip separately.</p>
 
       <!-- audio clip, only shown when a clue defines `media`.
            The YouTube iframe is what produces the sound, so it has to exist —
@@ -176,6 +200,7 @@
           <button class="btn btn-good" id="btn-correct">Correct <kbd>&crarr;</kbd></button>
           <button class="btn btn-bad" id="btn-wrong">Wrong <kbd>X</kbd></button>
           <button class="btn btn-ghost" id="btn-reveal">Reveal answer <kbd>space</kbd></button>
+          <button class="btn btn-ghost" id="btn-skip-clue">Skip clue</button>
         </div>
       </div>
     </div>
@@ -278,15 +303,14 @@
 
     <section class="set-group">
       <h3>Board</h3>
-      <label class="set-field">Current round
-        <select id="set-round">
-          <option value="0">Round 1 — Jeopardy!</option>
-          <option value="1">Round 2 — Double Jeopardy!</option>
-        </select>
-      </label>
-      <p class="set-hint">Put any category on either board, or take it off entirely. Changes apply straight away &mdash; scores and played squares are kept.</p>
-      <div id="layout-editor" class="layout-editor"></div>
-      <p class="set-hint" id="layout-count"></p>
+      <div id="multi-round-settings">
+        <label class="set-field">Current round
+          <select id="set-round"></select>
+        </label>
+        <p class="set-hint">Put any category on either board, or take it off entirely. Changes apply straight away &mdash; scores and played squares are kept.</p>
+        <div id="layout-editor" class="layout-editor"></div>
+        <p class="set-hint" id="layout-count"></p>
+      </div>
 
       <p class="set-hint">Tap any square below to flip it between used and available.</p>
       <div id="board-editor" class="board-editor"></div>
@@ -302,6 +326,7 @@
 
     <section class="set-group">
       <h3>Display</h3>
+      <label class="set-field">Theme <select id="set-theme"></select></label>
       <label class="set-field">Interface size
         <span class="zoom-readout" id="zoom-readout">100%</span>
       </label>
@@ -311,8 +336,8 @@
 
     <section class="set-group">
       <h3>Gameplay</h3>
-      <label class="opt"><input type="checkbox" id="set-timer"><span>Countdown timer</span></label>
-      <label class="set-field">Seconds per clue
+      <label class="opt"><input type="checkbox" id="set-timer"><span>Show a clue countdown</span></label>
+      <label class="set-field">Countdown seconds
         <input type="number" id="set-timer-secs" min="5" max="120" step="5">
       </label>
       <label class="opt"><input type="checkbox" id="set-penalty"><span>Wrong answers lose points</span></label>
@@ -322,7 +347,7 @@
       <label class="opt"><input type="checkbox" id="set-autoturn"><span>Correct answer takes control of the board</span></label>
     </section>
 
-    <section class="set-group">
+    <section class="set-group" id="final-settings">
       <h3>Final Jeopardy</h3>
       <label class="set-field">Question
         <select id="set-final-pick"></select>
@@ -362,11 +387,13 @@
 <!-- ================= TOASTS ================= -->
 <div id="toasts" class="toasts" aria-live="polite"></div>
 
-<script src="questions.js?v=35"></script>
+<script src="questions.js?v=36"></script>
+<script src="college-questions.js?v=1"></script>
+<script src="versions.js?v=1"></script>
 <script src="sfx.js?v=30"></script>
 <script src="vendor/qr/qrcode.js"></script>
 <script src="captain-config.js?v=31"></script>
-<script src="captain-host.js?v=36"></script>
-<script src="game.js?v=36"></script>
+<script src="captain-host.js?v=37"></script>
+<script src="game.js?v=37"></script>
 </body>
 </html>

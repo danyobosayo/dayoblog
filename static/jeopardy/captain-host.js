@@ -52,7 +52,9 @@ const captainLobby = (() => {
         if (!moving && !closing && !started && revision === layoutRevision) syncNames(state);
       } else {
         const current = clue;
-        const remoteClue = current?.openForBuzz && !current.dd && !current.resolved && !current.revealed
+        const remoteClue = S.phase === "results" && !hasFinal()
+          ? { id: "game-complete", eligible: [], complete: true }
+          : current?.openForBuzz && !current.dd && !current.resolved && !current.revealed
           ? {
               id: current.buzzId,
               eligible: S.teams.flatMap((_, i) =>
@@ -110,6 +112,8 @@ const captainLobby = (() => {
       }
       const url = new URL("captain.html", base);
       url.searchParams.set("room", room.code);
+      url.searchParams.set("edition", JEOPARDY_VERSIONS[selectedVersion].name);
+      url.searchParams.set("theme", document.documentElement.dataset.theme);
       const qr = qrcode(0, "M");
       qr.addData(url.href);
       qr.make();

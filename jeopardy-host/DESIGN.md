@@ -28,3 +28,27 @@ faces and the original lift behavior in a fixed grid. The clue and answer
 use [Card Swap](https://github.com/cabralorenzo/bencho/tree/main/blocks/card-swap)
 surfaces, with the answer entering as a second card after Reveal. The game
 keeps the source styles and adapts interaction to click and keyboard input.
+
+## Game versions
+
+Choose a version and theme under **Versions & themes** on the host setup
+screen. College Group uses the original Bible study question bank.
+Thanksgiving Potluck uses its existing boards and Final Jeopardy.
+Ignite loads a private host JSON file with eight categories and five
+clues per category. It has five Daily Doubles, one board, and a direct
+transition to scores. Version selection and theme choices are remembered
+in that browser. Saved games and board layouts are separate by version.
+
+Imports stay on the host browser. Store the event's board outside the
+public repository and test the import before opening a captain lobby.
+The file has version `1`, a fresh `revision` whenever its contents change,
+`values` of `[200, 400, 600, 800, 1000]` and eight category objects with
+`title` and `clues`. Clues have `q`, `a`, and optional `note`. For music,
+`media` can specify `type: "audio"`, a same-site `clips/ignite/*.mp3` path,
+and optional `start` and `end` times in seconds. Use `mediaPending: true`
+while playback is manual and remove it when the clip is ready.
+
+The seven-second post-buzz bar is a cue for the host. An optional clue
+countdown also leaves the clue open. Hosts decide when to rule, skip, or
+reveal. When spelling comes up, read the word from a separate host copy
+and show the spelling with **Reveal answer** after the team attempts it.

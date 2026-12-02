@@ -1,4 +1,12 @@
-const room = new URLSearchParams(location.search).get("room");
+const joinParameters = new URLSearchParams(location.search);
+const room = joinParameters.get("room");
+const edition = joinParameters.get("edition")?.trim().slice(0, 35);
+if (edition) {
+  document.querySelector("#captain-edition").textContent = edition;
+  document.title = `Team Captain · ${edition} Jeopardy`;
+}
+const theme = joinParameters.get("theme");
+if (theme) document.documentElement.dataset.theme = theme;
 const form = document.querySelector("#join-form");
 const button = document.querySelector("#phone-buzz");
 const status = document.querySelector("#phone-status");
@@ -97,7 +105,11 @@ function render() {
   document.querySelector("#captain-title").textContent = team.name;
   finalForm.hidden = !state.final;
   wagerForm.hidden = !state.wager;
-  button.hidden = Boolean(state.final || state.wager);
+  button.hidden = Boolean(state.final || state.wager || state.clue?.complete);
+  if (state.clue?.complete) {
+    status.textContent = "Game finished.";
+    return;
+  }
   if (state.wager) {
     const { category, max, submitted } = state.wager;
     document.querySelector("#phone-wager-category").textContent = "Final category: " + category;

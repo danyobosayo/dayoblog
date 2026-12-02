@@ -145,6 +145,7 @@ const key = (catId, row) => `${catId}-${row}`;
 const roundOf = (i) => GAME.rounds[i];
 const colsOf = (r) => (S.layout && S.layout[r]) || [];
 const hasFinal = () => GAME.finals.length > 0;
+const clueRows = (round, id) => Math.min(roundOf(round).values.length, poolById(id)?.clues.length || 0);
 
 function toast(msg) {
   const el = document.createElement("div");
@@ -158,12 +159,13 @@ function toast(msg) {
 }
 
 function clueCount(r) {
-  return colsOf(r).length * roundOf(r).values.length;
+  return colsOf(r).reduce((total, id) => total + clueRows(r, id), 0);
 }
 function usedCount(r) {
   let n = 0;
-  colsOf(r).forEach((id) =>
-    roundOf(r).values.forEach((_, row) => { if (S.used[key(id, row)]) n++; }));
+  colsOf(r).forEach((id) => {
+    for (let row = 0; row < clueRows(r, id); row++) if (S.used[key(id, row)]) n++;
+  });
   return n;
 }
 function boardExhausted() {
@@ -176,11 +178,11 @@ function rollDailyDoubles(r) {
   const ids = colsOf(r);
   let weighted = [];
   ids.forEach((id) => {
-    round.values.forEach((_, row) => {
+    for (let row = 0; row < clueRows(r, id); row++) {
       // row 0 is nearly never a DD; deeper rows are far more likely
       const weight = [1, 3, 5, 6, 5][row] ?? 3;
       for (let w = 0; w < weight; w++) weighted.push({ id, row });
-    });
+    }
   });
 
   const picks = [];
@@ -263,18 +265,22 @@ function configureVersion() {
     POOL.push({ ...category, id: category.id || slug(category.title) });
   }
 
-  $("#btn-start").disabled = !GAME;
+  $("#btn-start").disabled = !GAME && selectedVersion !== "custom";
+  $("#btn-start").textContent = !GAME && selectedVersion === "custom" ? "Build a board" : "Start Game";
   $("#captain-open").disabled = !GAME || captainLobby.active;
   const saved = load();
   const resume = $("#btn-resume");
   resume.classList.toggle("hidden", !saved?.teams);
   if (saved?.teams) resume.textContent = `Resume saved game (${saved.teams.map(team => team.name).join(" vs ")})`;
 
-  $("#set-round").setOptions(GAME.rounds.map((round, index) => [index, round.name]));
+  $("#set-round").setOptions((GAME?.rounds || []).map((round, index) => [index, round.name]));
 }
 
 async function startNewGame() {
-  if (!GAME) return;
+  if (!GAME) {
+    if (selectedVersion === "custom") await openCustomBoardBuilder();
+    return;
+  }
   if (captainLobby.active && !(await captainLobby.prepare())) return;
   const names = $$(".team-row input").map((inp, i) => inp.value.trim() || DEFAULT_NAMES[i]);
   const teams = names.map((name, i) => ({ name, color: PALETTE[i], score: 0 }));
@@ -359,6 +365,7 @@ function renderBoard() {
 
   ids.forEach((id, c) => {
     round.values.forEach((val, row) => {
+      if (row >= clueRows(S.round, id)) return;
       const k = key(id, row);
       const tile = document.createElement("button");
       tile.className = "tile" + (S.used[k] ? " used" : "") + (S.ddHit[k] ? " was-dd" : "");
@@ -491,18 +498,20 @@ function openClue(catId, row, tileEl) {
   const round = roundOf(S.round);
   const cat = poolById(catId);
   const k = key(catId, row);
-  if (!cat || S.used[k]) return;
+  if (!cat || !cat.clues[row] || S.used[k]) return;
 
   const data = cat.clues[row];
   const dd = isDD(S.round, catId, row);
+  const previewAudio = data.media?.previewOnly && location.hostname.endsWith(".pages.dev");
 
   clue = {
     catId, row, k, tileEl,
     cat: cat.title,
     value: round.values[row],
     q: data.q, a: data.a, note: data.note || "",
-    media: data.media || null,
-    mediaPending: data.mediaPending,
+    image: data.image || null,
+    media: previewAudio ? null : data.media || null,
+    mediaPending: previewAudio ? "Play this recording on the Air preview." : data.mediaPending ? "Host plays this clip separately." : "",
     seconds: data.seconds || null,
     dd,
     wager: null,
@@ -570,7 +579,12 @@ function showClueBody() {
     ? "DAILY DOUBLE · " + money(clue.wager || 0)
     : "$" + clue.value.toLocaleString();
   $("#clue-text").textContent = clue.q;
+  $("#clue-media-pending").textContent = clue.mediaPending;
   $("#clue-media-pending").classList.toggle("hidden", !clue.mediaPending);
+  const image = $("#clue-image");
+  image.classList.toggle("hidden", !clue.image);
+  if (clue.image) { image.src = clue.image.src; image.alt = clue.image.alt; }
+  else { image.removeAttribute("src"); image.alt = ""; }
   $("#answer-text").textContent = clue.a;
   $("#answer-note").textContent = clue.note;
   $("#answer-box").classList.remove("show");
@@ -896,7 +910,7 @@ function ytListen() {
    time the window ourselves, starting the clock only once the video is really
    playing (it can take a second or two to load). */
 function armClipWindow() {
-  if (clipArmed || !curMedia || curMedia.end == null) return;
+  if (clipArmed || !curMedia || curMedia.type !== "youtube" || curMedia.end == null) return;
   clipArmed = true;
   const ms = Math.max(0, (curMedia.end - (curMedia.start || 0)) * 1000);
   clearTimeout(clipTimer);
@@ -984,6 +998,28 @@ function startMedia(media) {
   } else {
     audioEl = new Audio(media.src);
     audioEl.preload = "auto";
+    $("#media-timing").classList.remove("hidden");
+    const update = () => {
+      if (!audioEl || curMedia !== media) return;
+      const seek = $("#media-seek");
+      seek.max = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+      seek.value = audioEl.currentTime;
+      $("#media-clock").textContent = clipTime(audioEl.currentTime) + " / " + clipTime(audioEl.duration);
+      if (!audioEl.paused && !clipStopped && media.end != null && audioEl.currentTime >= media.end) {
+        clipStopped = true;
+        audioEl.pause();
+        audioEl.currentTime = media.end;
+        setPausedUI(true);
+        if (!clue.openForBuzz) startTimer();
+      }
+    };
+    audioEl.addEventListener("loadedmetadata", update);
+    audioEl.addEventListener("timeupdate", update);
+    audioEl.addEventListener("ended", () => {
+      if (curMedia !== media) return;
+      setPausedUI(true);
+      if (clue && !clue.openForBuzz && !clue.revealed) startTimer();
+    });
     // A seek set before the file has metadata can be discarded, which would
     // start the clip in the wrong place — so re-apply it once it loads.
     const seekTo = media.start || 0;
@@ -995,10 +1031,13 @@ function startMedia(media) {
         }
       }, { once: true });
     }
-    audioEl.addEventListener("playing", armClipWindow, { once: true });
     // If the mp3 is missing or won't decode, quietly stream from YouTube
     // instead of leaving the host with a dead clue.
-    audioEl.addEventListener("error", () => useFallback(media), { once: true });
+    audioEl.addEventListener("error", () => {
+      if (curMedia !== media) return;
+      if (media.fallback) useFallback(media);
+      else $("#media-label").textContent = "This recording could not be loaded.";
+    }, { once: true });
   }
 
   // Nothing plays on its own — the host presses play when the room is ready,
@@ -1013,6 +1052,10 @@ function stopMedia() {
   if (audioEl) { audioEl.pause(); audioEl.src = ""; audioEl = null; }
   $("#media-frame").innerHTML = "";   // unloading the iframe stops YouTube
   $("#clue-media").classList.remove("show", "paused");
+  $("#media-timing").classList.add("hidden");
+  $("#media-seek").max = 0;
+  $("#media-seek").value = 0;
+  $("#media-clock").textContent = "0:00.0 / 0:00.0";
   curMedia = null;
 }
 
@@ -1045,6 +1088,9 @@ function setPausedUI(paused) {
 }
 
 function initMedia() {
+  $("#media-seek").addEventListener("input", event => {
+    if (audioEl && Number.isFinite(audioEl.duration)) audioEl.currentTime = Number(event.target.value);
+  });
   // Works for both kinds. For YouTube this doubles as the rescue button when
   // the browser refuses to autoplay the iframe.
   $("#media-play").addEventListener("click", () => {
@@ -1068,7 +1114,7 @@ function initMedia() {
           // windowed clue ($800): the countdown waits for the clip to cut out,
           // which armClipWindow handles. This is just a backstop in case the
           // player never reports that it started.
-          setTimeout(armClipWindow, 2500);
+          if (isYT) setTimeout(armClipWindow, 2500);
         } else if (!curMedia.manualCutoff) {
           // guessing clue: the countdown runs alongside the music
           startTimer();
@@ -1080,7 +1126,7 @@ function initMedia() {
       if (isYT) { ytCommand("pauseVideo"); ytPaused = true; }
       else if (audioEl) audioEl.pause();
       setPausedUI(true);
-      if (curMedia.manualCutoff && clue && !clue.openForBuzz && !clue.revealed) startTimer();
+      if ((curMedia.manualCutoff || curMedia.end != null) && clue && !clue.openForBuzz && !clue.revealed) startTimer();
     }
   });
 
@@ -1484,7 +1530,11 @@ function renderSettings() {
   renderTeamEditor();
   const multipleRounds = GAME.rounds.length > 1;
   $("#multi-round-settings").classList.toggle("hidden", !multipleRounds);
-  if (multipleRounds) renderLayoutEditor();
+  const moveCategories = multipleRounds && selectedVersion !== "custom";
+  $("#layout-editor").classList.toggle("hidden", !moveCategories);
+  $("#layout-count").classList.toggle("hidden", !moveCategories);
+  $("#layout-move-hint").classList.toggle("hidden", !moveCategories);
+  if (moveCategories) renderLayoutEditor();
   $("#set-goto-final").classList.toggle("hidden", !hasFinal());
   $("#final-settings").classList.toggle("hidden", !hasFinal());
   renderBoardEditor();
@@ -1578,6 +1628,10 @@ function renderBoardEditor() {
 
   round.values.forEach((val, row) => {
     ids.forEach((id) => {
+      if (row >= clueRows(S.round, id)) {
+        wrap.appendChild(document.createElement("span"));
+        return;
+      }
       const cat = poolById(id);
       const k = key(id, row);
       const isDaily = isDD(S.round, id, row);
@@ -1720,15 +1774,17 @@ function initSettings() {
 
   $("#set-open-all").addEventListener("click", () => {
     snapshot("reopen board");
-    colsOf(S.round).forEach((id) =>
-      roundOf(S.round).values.forEach((_, row) => delete S.used[key(id, row)]));
+    colsOf(S.round).forEach((id) => {
+      for (let row = 0; row < clueRows(S.round, id); row++) delete S.used[key(id, row)];
+    });
     save(); renderAll(); renderBoardEditor();
     toast("Every clue is available again");
   });
   $("#set-close-all").addEventListener("click", () => {
     snapshot("clear board");
-    colsOf(S.round).forEach((id) =>
-      roundOf(S.round).values.forEach((_, row) => { S.used[key(id, row)] = true; }));
+    colsOf(S.round).forEach((id) => {
+      for (let row = 0; row < clueRows(S.round, id); row++) S.used[key(id, row)] = true;
+    });
     save(); renderAll(); renderBoardEditor();
   });
 
@@ -1842,7 +1898,7 @@ function initChrome() {
   helpScrim.addEventListener("click", hideHelp);
 
   document.addEventListener("keydown", (e) => {
-    if ($("#version-dialog").open) return;
+    if ($("#version-dialog").open || document.body.dataset.view === "builder" || $("#board-library").open) return;
     if (e.target.closest("game-picker") && e.key !== "Escape") return;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     const k = e.key.toLowerCase();
@@ -1943,6 +1999,7 @@ function toggleFullscreen() {
 
 initSetup();
 initVersions(configureVersion);
+initBoardBuilder();
 initSettings();
 initChrome();
 initMedia();

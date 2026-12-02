@@ -1,0 +1,49 @@
+body[data-view="builder"] #view-builder { display: flex; overflow-y: auto; align-items: flex-start; }
+.builder-workspace { display: grid; gap: 1.25rem; width: min(100%, 72rem); margin: 0 auto; padding: clamp(.6rem, 2vw, 2rem); }
+.builder-head, .builder-footer, .builder-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.builder-head { padding-bottom: .9rem; border-bottom: 1px solid var(--control-edge); }
+.builder-head h1 { font: 700 clamp(1.65rem, 3.2vw, 2.5rem)/1.15 var(--f-clue); color: var(--gold-pale); }
+.builder-basics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6rem, 8rem); gap: .75rem; }
+.builder-field { display: grid; align-content: start; gap: .35rem; min-width: 0; color: var(--control-muted); font-size: .875rem; font-weight: 600; }
+.builder-field :is(input,textarea) {
+  width: 100%; min-height: 2.65rem; border: 1px solid var(--control-edge);
+  border-radius: var(--control-radius); padding: .5rem .65rem;
+  background: var(--control-fill); color: var(--white); font: .95rem/1.4 var(--f-ui);
+}
+.builder-field textarea { min-height: 4rem; resize: vertical; }
+.builder-field :is(input,textarea):focus-visible { outline: 2px solid var(--gold-lit); outline-offset: 2px; }
+.builder-navigation { display: flex; flex-wrap: wrap; gap: .45rem; padding-bottom: .8rem; border-bottom: 1px solid var(--control-edge); }
+.builder-navigation [aria-pressed="true"], .builder-tile[aria-pressed="true"] {
+  color: var(--ink); background: var(--gold-lit); border-color: var(--gold-lit);
+}
+.builder-round-settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.builder-editor { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(17rem, 1fr); gap: 1rem; align-items: start; }
+.builder-grid { display: grid; grid-template-columns: repeat(var(--builder-cols, 2), minmax(3.7rem, 1fr)); gap: .35rem; overflow-x: auto; padding: .25rem .3rem .6rem; align-items: start; }
+.builder-column { display: grid; gap: .35rem; min-width: 0; }
+.builder-column > .btn, .builder-tile { min-width: 0; padding-inline: .25rem; overflow-wrap: anywhere; }
+.builder-column > .btn:first-child[aria-pressed="true"] { color: var(--gold-lit); border-color: var(--gold-lit); }
+.builder-tile { font-variant-numeric: tabular-nums; }
+.builder-tile.is-written:not([aria-pressed="true"]) { border-color: var(--gold); }
+.builder-clue, #builder-final { display: grid; gap: .75rem; padding: 1rem; background: var(--navy); border: 1px solid var(--control-edge); border-radius: var(--control-radius); }
+.builder-clue h2 { font-size: 1.05rem; color: var(--gold-pale); }
+.builder-inline { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.builder-inline .builder-field { flex: 1 1 6rem; }
+.builder-file { display: grid; gap: .45rem; padding-block: .65rem; border-top: 1px solid var(--control-edge); }
+.builder-file p { font-size: .85rem; color: var(--control-muted); overflow-wrap: anywhere; }
+.builder-file input[type="file"] { width: 100%; font-size: .85rem; color: var(--control-muted); }
+.builder-file input[type="file"]::file-selector-button { font: inherit; color: var(--white); background: var(--control-fill); border-radius: var(--control-radius); border: 1px solid var(--control-edge); padding: .55rem .65rem; margin-inline-end: .55rem; cursor: pointer; }
+.builder-file img { width: 100%; max-height: 12rem; object-fit: contain; }
+.builder-audio { width: 100%; height: 2.6rem; }
+.builder-audio-time { font-variant-numeric: tabular-nums; }
+.builder-footer { border-top: 1px solid var(--control-edge); padding-top: .85rem; }
+.builder-footer p { color: var(--gold-pale); flex: 1; }
+.builder-dialog { width: min(34rem, calc(100% - 2rem)); }
+.builder-dialog p { line-height: 1.5; color: var(--control-muted); }
+.builder-dialog a { color: var(--gold-lit); overflow-wrap: anywhere; }
+.library-results { display: grid; gap: .5rem; }
+.library-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding-top: .6rem; border-top: 1px solid var(--control-edge); }
+.library-row p { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .builder-editor { grid-template-columns: minmax(0, 1fr); }
+  .builder-round-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

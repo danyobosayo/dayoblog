@@ -55,3 +55,21 @@ Buttons use the compact rounded-rectangle silhouette and filled/outlined
 hierarchy in [Primer’s Button reference](https://primer.style/product/components/button/).
 Game colors come from the current theme. Group setup controls by task,
 and reuse the keyboard-accessible picker for every select-only menu.
+
+## Custom boards
+
+Use the setup cog and choose Custom to build a board or browse published boards.
+The editor separates board structure, clue selection, and the current clue.
+Each board has its own category count, point increment, and Daily Doubles.
+Each category has its own clue count. The optional Final clue is defined once
+for the game. Drafts, including media, save in the browser.
+
+Clues accept text, images, and MP3 audio. Scrub or play the MP3, capture the
+current position with **Set start here** and **Set end here**, and audition the
+result with **Preview clip**. Built-in music clues show the source recording
+position. For the Ignite lyric rehearsals, **Pause for guesses** stops playback
+and opens buzzing. Record the displayed time from the start of the excerpt.
+
+Published boards are immutable snapshots. The public library and share links
+use the same game engine as built-in boards. Selecting a public board loads
+the copy for play and keeps the editor's local draft available.

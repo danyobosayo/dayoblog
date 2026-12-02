@@ -184,3 +184,42 @@ game-picker { display: block; min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   :is(.btn, .icon-btn, .game-picker-trigger, .phone-card button) { transition: none; }
 }
+
+.setup-heading { position: relative; }
+.setup-heading .version-trigger { position: absolute; inset: 0 0 auto auto; }
+.setup-heading .setup-logo { padding-inline: 2.75rem; }
+.version-trigger svg, #captain-open svg { width: 1.18rem; height: 1.18rem; flex: none; }
+#captain-open { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; }
+.version-list legend { margin-bottom: .45rem; font-size: .875rem; font-weight: 650; color: var(--control-muted); }
+.version-dialog .setup-options { margin-top: .25rem; }
+.custom-entry { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-inline); }
+.clue-body.show { gap: clamp(.75rem, 2vh, 1.25rem); }
+.clue-body .buzz-status, .clue-body .clue-media { margin-block: 0; }
+.clue-image {
+  max-width: min(100%, 38rem);
+  max-height: 35vh;
+  object-fit: contain;
+  align-self: center;
+  border-radius: var(--control-radius);
+}
+.settings-body .set-row + .picker-field { margin-block-start: 1rem; }
+.media-timing { display: flex; align-items: center; gap: .65rem; width: 100%; }
+.media-timing input { flex: 1; min-width: 0; accent-color: var(--gold-lit); }
+.media-timing output { font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+html[data-theme="christmas"] :is(.settings-head, .answer-box) { background: #502a31; }
+html[data-theme="christmas"] .clue-body .answer-box { --fill-slab: #502a31; }
+html[data-theme="christmas"] :is(.board-chrome-top, .board-chrome-bottom) {
+  background: linear-gradient(90deg, #6e202d, #db6b70, #6e202d);
+}
+html[data-theme="christmas"] .board .cat:nth-child(even) { background: #7d2938; color: #fff8ef; }
+html[data-theme="christmas"] :is(#btn-start, #version-done, .team-count-button[aria-pressed="true"]) {
+  background: #a73746;
+  border-color: #d57a82;
+  color: #fff8ef;
+}
+
+@media (max-width: 520px) {
+  .setup-heading .setup-logo { padding-inline: .25rem; padding-top: 1.65rem; }
+  .setup-heading .version-trigger { inset: -.15rem -.05rem auto auto; }
+}

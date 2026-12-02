@@ -4,10 +4,14 @@ import { readFile } from "node:fs/promises";
 import { networkInterfaces } from "node:os";
 import { resolve, extname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { customBoards } from "./custom-boards.mjs";
+import { serveMedia } from "./media.mjs";
 
 const bind = process.env.CAPTAIN_BIND || "0.0.0.0";
 const allowedOrigin = process.env.CAPTAIN_ALLOWED_ORIGIN;
 const databaseURL = process.env.CAPTAIN_DATABASE_URL;
+const previewAudioDir = !allowedOrigin && bind === "127.0.0.1" ? process.env.CAPTAIN_PREVIEW_AUDIO_DIR : null;
+const boardRoute = customBoards(process.env.CAPTAIN_CUSTOM_BOARD_DIR);
 let database;
 if (databaseURL) {
   let url;
@@ -33,7 +37,7 @@ if (allowedOrigin) {
 
 const root = fileURLToPath(new URL("../static/jeopardy", import.meta.url));
 const rooms = new Map();
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".mp3": "audio/mpeg" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".mp3": "audio/mpeg" };
 
 async function body(req) {
   let input = "";
@@ -106,9 +110,19 @@ createServer(async (req, res) => {
       return send(200, { status: "ok" });
     }
     if (url.pathname === "/") { res.writeHead(302, { Location: "/jeopardy/" }); return res.end(); }
+    if (url.pathname.startsWith("/jeopardy/preview-audio/")) {
+      const name = url.pathname.slice("/jeopardy/preview-audio/".length);
+      if (previewAudioDir && /^[a-z0-9-]+\.mp3$/.test(name) && ["GET", "HEAD"].includes(req.method) &&
+          await serveMedia(req, res, resolve(previewAudioDir, name), "audio/mpeg")) return;
+      return send(404, { error: "Recording unavailable in this preview" });
+    }
     if (url.pathname.startsWith("/jeopardy/")) {
       const file = resolve(root, decodeURIComponent(url.pathname.slice(10)) || "index.html");
       if (!file.startsWith(root + "/") || !types[extname(file)]) return send(404, { error: "Not found" });
+      if (extname(file) === ".mp3" && ["GET", "HEAD"].includes(req.method)) {
+        if (await serveMedia(req, res, file, "audio/mpeg")) return;
+        return send(404, { error: "Not found" });
+      }
       const data = await readFile(file).catch(() => null);
       if (!data) return send(404, { error: "Not found" });
       res.writeHead(200, { "Content-Type": types[extname(file)], "Cache-Control": "no-store" });
@@ -126,6 +140,9 @@ createServer(async (req, res) => {
         res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
       }
       if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
+    }
+    if (url.pathname === "/captain-api/boards" || url.pathname.startsWith("/captain-api/boards/")) {
+      return await boardRoute(req, res, url, send);
     }
     if (!["GET", "POST"].includes(req.method)) return send(405, { error: "Method not allowed" });
     const action = url.pathname.split("/").pop();

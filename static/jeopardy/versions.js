@@ -11,6 +11,7 @@ const JEOPARDY_VERSIONS = {
   college: { name: "College Group", theme: "original", board: COLLEGE_BOARD, maxColumns: 6 },
   thanksgiving: { name: "Thanksgiving Potluck", theme: "thanksgiving", board: THANKSGIVING_BOARD, maxColumns: 6 },
   ignite: { name: "Ignite", theme: "ignite", board: IGNITE_BOARD, maxColumns: 8 },
+  custom: { name: "Custom", theme: "original", maxColumns: 8 },
 };
 
 function readPreference(name) {
@@ -24,6 +25,14 @@ function writePreference(name, value) {
 const VERSION_KEY = "jeopardy-version-v1";
 const savedVersion = readPreference(VERSION_KEY);
 let selectedVersion = Object.hasOwn(JEOPARDY_VERSIONS, savedVersion) ? savedVersion : "thanksgiving";
+let refreshVersion;
+
+function setCustomBoard(board) {
+  JEOPARDY_VERSIONS.custom.board = board;
+  selectedVersion = "custom";
+  writePreference(VERSION_KEY, selectedVersion);
+  refreshVersion();
+}
 
 function themeForVersion() {
   const theme = readPreference(`jeopardy-theme-${selectedVersion}`);
@@ -44,8 +53,10 @@ function initVersions(onVersionChange) {
 
   function selectVersion() {
     const version = JEOPARDY_VERSIONS[selectedVersion];
-    document.querySelector("#game-version-label").textContent = version.name;
-    document.title = `${version.name} Jeopardy`;
+    document.querySelector("#game-version-label").textContent = version.board?.title || version.name;
+    document.title = version.board?.title || `${version.name} Jeopardy`;
+    document.querySelector("#custom-entry").classList.toggle("hidden", selectedVersion !== "custom");
+    versionList.querySelectorAll("input").forEach(input => { input.checked = input.value === selectedVersion; });
     applyTheme(themeForVersion());
     onVersionChange();
   }
@@ -76,5 +87,6 @@ function initVersions(onVersionChange) {
     });
   }
   document.querySelector("#version-settings").addEventListener("click", () => dialog.showModal());
+  refreshVersion = selectVersion;
   selectVersion();
 }

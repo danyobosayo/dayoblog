@@ -77,3 +77,23 @@ endpoint checks database access when persistence is configured. Keep the
 Pages API setting pointed to its current origin until the tunnel, public
 CORS and lobby flows pass rehearsal. The Node service uses PostgreSQL row
 locks to persist concurrent lobby updates and retain lobbies across restarts.
+
+## Custom board library
+
+Set `CAPTAIN_CUSTOM_BOARD_DIR` to a dedicated absolute writable directory to
+enable public board publishing under `/captain-api/boards`. Serve the game from
+the same origin or use the configured Pages origin through the existing API
+tunnel. Configure the directory under the service account's own storage and
+include it in the recovery plan. Keep it separate from the source checkout,
+private database dumps, and preview recordings.
+
+The service stores each board and its media as one committed directory.
+Identical retries return the same link. The store caps the library at 100
+boards and each published board at 24 MiB of media. Published images and audio
+have fixed content types, and audio supports browser byte ranges. The game
+editor blocks publishing when the feature is unavailable.
+
+For private audio auditions, set `CAPTAIN_PREVIEW_AUDIO_DIR` on a loopback
+rehearsal server. This setting is disabled when a public Pages origin is
+configured. The Ignite preview uses this directory for the three supplied
+full recordings. The two reused Potluck excerpts are in the static site.

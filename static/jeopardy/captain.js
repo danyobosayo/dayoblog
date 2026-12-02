@@ -173,11 +173,13 @@ function render() {
   const position = state.queue.indexOf(identity.slot);
   const eligible = state.clue?.eligible.includes(identity.slot);
   const answering = state.clue?.answering === identity.slot;
-  button.disabled = pending || !eligible || position >= 0;
-  button.textContent = answering ? "Your turn" : position >= 0 && eligible ? "In the queue" : "Buzz in";
+  button.disabled = pending || answering || !eligible || position >= 0;
+  const queued = position >= 0 && eligible;
+  button.dataset.state = answering ? "answering" : queued ? "queued" : eligible ? "ready" : "waiting";
+  button.textContent = answering ? "Your turn" : queued ? "In the queue" : "Buzz in";
   status.textContent = answering ? "Answer out loud."
     : state.stage === "lobby" ? "Waiting for the host to start."
-    : position >= 0 && eligible ? "Wait for the host to call your team."
+    : queued ? "Wait for the host to call your team."
     : eligible ? "Buzz when your team is ready."
     : state.clue ? "Your team can’t buzz on this turn." : "Waiting for the next clue.";
 }

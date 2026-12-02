@@ -7,36 +7,68 @@
 <title>Thanksgiving Potluck Jeopardy</title>
 <meta name="theme-color" content="#221a16">
 <!-- ?v= is a cache buster. Bump it after editing css/js or browsers serve stale files. -->
-<link rel="stylesheet" href="vendor/bencho/context-meter.css">
-<link rel="stylesheet" href="vendor/bencho/game-components.css">
-<link rel="stylesheet" href="style.css?v=40">
-<link rel="stylesheet" href="versions.css?v=3">
-<link rel="stylesheet" href="controls.css?v=3">
-<link rel="stylesheet" href="builder.css?v=1">
-<link rel="stylesheet" href="how-to-play.css?v=2">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23221a16'/><text y='72' x='50' text-anchor='middle' font-size='64' font-family='Impact,sans-serif' fill='%23d8a04a'>J</text></svg>">
+<link rel="stylesheet" href="style.css?v=42">
+<link rel="stylesheet" href="identity.css?v=1">
+<link rel="stylesheet" href="versions.css?v=4">
+<link rel="stylesheet" href="controls.css?v=7">
+<link rel="stylesheet" href="builder.css?v=2">
+<link rel="stylesheet" href="how-to-play.css?v=3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='9' fill='%23201813'/><path d='M10 13h44v38H10zm0 12h44M25 13v38m14-38v38M10 38h44' fill='none' stroke='%23fff5e7' stroke-width='2'/><path d='M39 38h15v13H39z' fill='%23dfa45d'/></svg>">
 </head>
 <body data-view="setup">
-
-<!-- ================= AMBIENT BACKDROP ================= -->
-<div class="stage-bg" aria-hidden="true">
-  <div class="stage-glow"></div>
-  <div class="light-column left"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="light-column right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</div>
 
 <!-- ================= SETUP ================= -->
 <section id="view-setup" class="view">
   <div class="setup-card">
-    <div class="setup-heading">
-      <div class="setup-logo">
-        <span class="logo-jeop">JEOPARDY!</span>
-        <span class="logo-sub" id="game-version-label">Thanksgiving Potluck</span>
+    <header class="setup-program">
+      <div class="setup-title">
+        <h1>Jeopardy!</h1>
+        <p id="game-version-label">Thanksgiving Potluck</p>
       </div>
-      <button id="version-settings" class="icon-btn version-trigger" type="button" aria-label="Game setup" title="Game setup" aria-haspopup="dialog">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5l.6 2.2a7.3 7.3 0 0 1 1.6.9l2.2-.6 2.5 4.3-1.6 1.6a7.3 7.3 0 0 1 0 1.8l1.6 1.6-2.5 4.3-2.2-.6a7.3 7.3 0 0 1-1.6.9l-.6 2.2h-5l-.6-2.2a7.3 7.3 0 0 1-1.6-.9l-2.2.6-2.5-4.3 1.6-1.6a7.3 7.3 0 0 1 0-1.8l-1.6-1.6L5.1 6l2.2.6a7.3 7.3 0 0 1 1.6-.9Z"/><circle cx="12" cy="12.8" r="3"/></svg>
-      </button>
-    </div>
+      <svg class="setup-illustration" aria-hidden="true">
+        <g class="program-grid">
+          <rect x="5%" y="10%" width="90%" height="76%"/>
+          <line x1="5%" x2="95%" y1="34%" y2="34%"/>
+          <line x1="5%" x2="95%" y1="60%" y2="60%"/>
+          <line x1="27.5%" x2="27.5%" y1="10%" y2="86%"/>
+          <line x1="50%" x2="50%" y1="10%" y2="86%"/>
+          <line x1="72.5%" x2="72.5%" y1="10%" y2="86%"/>
+          <line x1="8%" x2="20%" y1="19%" y2="19%"/>
+          <line x1="8%" x2="15%" y1="24%" y2="24%"/>
+          <line x1="30.5%" x2="42.5%" y1="19%" y2="19%"/>
+          <line x1="30.5%" x2="37.5%" y1="24%" y2="24%"/>
+          <line x1="53%" x2="65%" y1="19%" y2="19%"/>
+          <line x1="53%" x2="60%" y1="24%" y2="24%"/>
+          <line x1="75.5%" x2="87.5%" y1="19%" y2="19%"/>
+          <line x1="75.5%" x2="82.5%" y1="24%" y2="24%"/>
+        </g>
+        <g class="program-marks">
+          <line x1="12%" x2="21%" y1="47%" y2="47%"/>
+          <line x1="34.5%" x2="43.5%" y1="47%" y2="47%"/>
+          <line x1="57%" x2="66%" y1="47%" y2="47%"/>
+          <line x1="79.5%" x2="88.5%" y1="47%" y2="47%"/>
+          <line x1="12%" x2="21%" y1="73%" y2="73%"/>
+          <line x1="34.5%" x2="43.5%" y1="73%" y2="73%"/>
+          <line x1="79.5%" x2="88.5%" y1="73%" y2="73%"/>
+        </g>
+        <g class="program-register">
+          <line x1="2%" x2="5%" y1="4%" y2="4%"/>
+          <line x1="2%" x2="2%" y1="4%" y2="10%"/>
+          <line x1="94%" x2="98%" y1="4%" y2="4%"/>
+          <line x1="96%" x2="96%" y1="1%" y2="7%"/>
+          <line x1="3%" x2="7%" y1="93%" y2="93%"/>
+          <line x1="5%" x2="5%" y1="89%" y2="97%"/>
+          <line x1="95%" x2="98%" y1="86%" y2="86%"/>
+          <line x1="98%" x2="98%" y1="80%" y2="86%"/>
+        </g>
+        <svg x="45%" y="53%" width="30%" height="43%" viewBox="0 0 140 84" preserveAspectRatio="xMidYMax meet">
+          <g class="program-selection">
+            <rect x="11" y="10" width="118" height="64" class="program-tile"/>
+            <text x="70" y="53" text-anchor="middle">$400</text>
+          </g>
+        </svg>
+      </svg>
+    </header>
 
     <dialog id="version-dialog" class="version-dialog" aria-labelledby="version-dialog-title">
       <form method="dialog">
@@ -61,7 +93,7 @@
               <input type="number" id="opt-timer-secs" min="5" max="120" step="5" value="20">
             </label>
             <label class="opt"><input type="checkbox" id="opt-penalty" checked><span>Wrong answers lose points</span></label>
-            <label class="opt"><input type="checkbox" id="opt-dd" checked><span>Hide Daily Doubles on the board</span></label>
+            <label class="opt"><input type="checkbox" id="opt-dd" checked><span>Use Daily Doubles</span></label>
             <label class="opt"><input type="checkbox" id="opt-sound" checked><span>Sound effects</span></label>
             <label class="opt"><input type="checkbox" id="opt-freeforall"><span>Strict turns &mdash; only the active team may answer</span></label>
           </div>
@@ -70,43 +102,50 @@
       </form>
     </dialog>
 
-    <div class="setup-teams">
-      <div class="team-count">
-        <span class="field-label">How many teams?</span>
-        <div class="team-count-grid" id="team-count-seg" role="group" aria-label="Number of teams">
-          <button type="button" class="btn team-count-button" data-n="2" aria-pressed="true">2</button>
-          <button type="button" class="btn team-count-button" data-n="3" aria-pressed="false">3</button>
-          <button type="button" class="btn team-count-button" data-n="4" aria-pressed="false">4</button>
-          <button type="button" class="btn team-count-button" data-n="5" aria-pressed="false">5</button>
-          <button type="button" class="btn team-count-button" data-n="6" aria-pressed="false">6</button>
-          <button type="button" class="btn team-count-button" data-n="7" aria-pressed="false">7</button>
-          <button type="button" class="btn team-count-button" data-n="8" aria-pressed="false">8</button>
-          <button type="button" class="btn team-count-button" data-n="9" aria-pressed="false">9</button>
-          <button type="button" class="btn team-count-button" data-n="10" aria-pressed="false">10</button>
+    <div class="setup-console">
+      <div class="setup-teams">
+        <div class="team-count">
+          <div class="setup-toolbar">
+            <span class="field-label">How many teams?</span>
+            <button id="version-settings" class="icon-btn version-trigger" type="button" aria-label="Game setup" title="Game setup" aria-haspopup="dialog">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5l.6 2.2a7.3 7.3 0 0 1 1.6.9l2.2-.6 2.5 4.3-1.6 1.6a7.3 7.3 0 0 1 0 1.8l1.6 1.6-2.5 4.3-2.2-.6a7.3 7.3 0 0 1-1.6.9l-.6 2.2h-5l-.6-2.2a7.3 7.3 0 0 1-1.6-.9l-2.2.6-2.5-4.3 1.6-1.6a7.3 7.3 0 0 1 0-1.8l-1.6-1.6L5.1 6l2.2.6a7.3 7.3 0 0 1 1.6-.9Z"/><circle cx="12" cy="12.8" r="3"/></svg>
+            </button>
+          </div>
+          <div class="team-count-grid" id="team-count-seg" role="group" aria-label="Number of teams">
+            <button type="button" class="btn team-count-button" data-n="2" aria-pressed="true">2</button>
+            <button type="button" class="btn team-count-button" data-n="3" aria-pressed="false">3</button>
+            <button type="button" class="btn team-count-button" data-n="4" aria-pressed="false">4</button>
+            <button type="button" class="btn team-count-button" data-n="5" aria-pressed="false">5</button>
+            <button type="button" class="btn team-count-button" data-n="6" aria-pressed="false">6</button>
+            <button type="button" class="btn team-count-button" data-n="7" aria-pressed="false">7</button>
+            <button type="button" class="btn team-count-button" data-n="8" aria-pressed="false">8</button>
+            <button type="button" class="btn team-count-button" data-n="9" aria-pressed="false">9</button>
+            <button type="button" class="btn team-count-button" data-n="10" aria-pressed="false">10</button>
+          </div>
         </div>
+        <div id="team-inputs" class="team-inputs"></div>
       </div>
-      <div id="team-inputs" class="team-inputs"></div>
-    </div>
 
-    <div class="setup-actions">
-      <button id="btn-start" class="btn btn-primary btn-lg">Start Game</button>
-      <button id="captain-open" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="captain-lobby">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg> Open mobile lobby
-      </button>
-      <section id="captain-lobby" class="captain-lobby" hidden aria-label="Mobile lobby">
-        <p id="captain-lobby-status" role="status"></p>
-        <img id="captain-qr" alt="Scan to join as a team captain">
-        <a id="captain-link"></a>
-      </section>
-      <button id="btn-resume" class="btn btn-ghost hidden">Resume saved game</button>
-    </div>
+      <div class="setup-actions">
+        <button id="btn-start" class="btn btn-primary btn-lg">Start Game</button>
+        <button id="captain-open" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="captain-lobby">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg> Open mobile lobby
+        </button>
+        <section id="captain-lobby" class="captain-lobby" hidden aria-label="Mobile lobby">
+          <p id="captain-lobby-status" role="status"></p>
+          <img id="captain-qr" alt="Scan to join as a team captain">
+          <a id="captain-link"></a>
+        </section>
+        <button id="btn-resume" class="btn btn-ghost hidden">Resume saved game</button>
+      </div>
 
-    <div class="setup-resources">
-      <button id="open-play-guide" class="btn btn-ghost btn-sm" type="button" aria-haspopup="dialog">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M9 20h6m-3-3v3m-1.7-12.7 4.9 3.2-4.9 3.2Z"/></svg>
-        How to play
-      </button>
-      <p class="setup-foot">Press <kbd>?</kbd> any time for keyboard shortcuts.</p>
+      <div class="setup-resources">
+        <button id="open-play-guide" class="btn btn-ghost btn-sm" type="button" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M9 20h6m-3-3v3m-1.7-12.7 4.9 3.2-4.9 3.2Z"/></svg>
+          How to play
+        </button>
+        <button class="btn btn-ghost btn-sm" id="open-shortcuts" type="button" aria-haspopup="dialog"><kbd>?</kbd> Keyboard shortcuts</button>
+      </div>
     </div>
   </div>
 </section>
@@ -330,7 +369,7 @@
       <span id="round-name" class="round-name">Jeopardy!</span>
       <div class="round-meter">
         <span id="round-progress" class="round-progress"></span>
-        <div id="round-meter" class="ctx-grid" aria-hidden="true"></div>
+        <progress id="round-meter" max="1" value="0" aria-hidden="true"></progress>
       </div>
     </div>
     <div class="topbar-right">
@@ -339,16 +378,14 @@
         <button class="zoom-val" id="zoom-val" title="Reset to 100%">100%</button>
         <button class="icon-btn" id="zoom-up" title="Bigger (+)" aria-label="Bigger">+</button>
       </div>
-      <button class="icon-btn" id="btn-undo" title="Undo last action (Z)" aria-label="Undo">↶</button>
-      <button class="icon-btn" id="btn-fullscreen" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
-      <button class="icon-btn" id="btn-settings" title="Settings (S)" aria-label="Settings">⚙</button>
+      <button class="icon-btn" id="btn-undo" title="Undo last action (Z)" aria-label="Undo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8H3.5m0 0V3.5m0 4.5 2.8-2.7a7 7 0 1 1 .1 9.8"/></svg></button>
+      <button class="icon-btn" id="btn-fullscreen" title="Fullscreen (F)" aria-label="Fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+      <button class="icon-btn" id="btn-settings" title="Settings (S)" aria-label="Settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5l.6 2.2a7.3 7.3 0 0 1 1.6.9l2.2-.6 2.5 4.3-1.6 1.6a7.3 7.3 0 0 1 0 1.8l1.6 1.6-2.5 4.3-2.2-.6a7.3 7.3 0 0 1-1.6.9l-.6 2.2h-5l-.6-2.2a7.3 7.3 0 0 1-1.6-.9l-2.2.6-2.5-4.3 1.6-1.6a7.3 7.3 0 0 1 0-1.8l-1.6-1.6L5.1 6l2.2.6a7.3 7.3 0 0 1 1.6-.9Z"/><circle cx="12" cy="12.8" r="3"/></svg></button>
     </div>
   </header>
 
   <div class="board-frame">
-    <div class="board-chrome-top"></div>
     <div id="board" class="board" role="grid" aria-label="Jeopardy board"></div>
-    <div class="board-chrome-bottom"></div>
   </div>
 
   <div id="podiums" class="podiums"></div>
@@ -390,7 +427,7 @@
         <span id="clue-val" class="clue-val"></span>
       </div>
 
-      <p id="clue-text" class="clue-text csw-card"></p>
+      <p id="clue-text" class="clue-text"></p>
       <p id="clue-media-pending" class="media-cover-label hidden">Host plays this clip separately.</p>
       <img id="clue-image" class="clue-image hidden" alt="">
 
@@ -415,7 +452,7 @@
         </div>
       </div>
 
-      <div id="answer-box" class="answer-box csw-card">
+      <div id="answer-box" class="answer-box">
         <span class="answer-eyebrow">Correct response</span>
         <p id="answer-text" class="answer-text"></p>
         <p id="answer-note" class="answer-note"></p>
@@ -603,8 +640,8 @@
 
 <!-- ================= SHORTCUTS ================= -->
 <div id="help-scrim" class="scrim"></div>
-<div id="help" class="help-modal" aria-hidden="true">
-  <h2>Keyboard shortcuts</h2>
+<div id="help" class="help-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" aria-hidden="true">
+  <h2 id="shortcuts-title">Keyboard shortcuts</h2>
   <dl class="shortcuts">
     <dt><kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd></dt><dd>Buzz in a team (0 for Team 10)</dd>
     <dt><kbd>&crarr;</kbd></dt><dd>Correct</dd>
@@ -634,6 +671,6 @@
 <script src="captain-config.js?v=31"></script>
 <script src="captain-host.js?v=39"></script>
 <script src="how-to-play.js?v=1"></script>
-<script src="game.js?v=44"></script>
+<script src="game.js?v=47"></script>
 </body>
 </html>

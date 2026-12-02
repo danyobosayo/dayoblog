@@ -1,33 +1,25 @@
-# Thanksgiving Potluck Jeopardy
+# Jeopardy design
 
-The board is meant to be read across a room. Use the cream category headers
-to anchor each column, copper values on dark tiles for available clues, and
-an empty recessed tile for clues already played. Team names and scores sit
-below the grid. Keep the existing zoom controls for projector adjustment.
+The welcome screen takes its layout from a printed game-night program. A
+paper cover carries the edition name and an illustration of the clue grid.
+The setup controls sit beside it on a dark console. On a narrow screen, the
+cover becomes a short header. The phone lobby repeats that paper header and
+keeps the buzzer as the largest target when it is available.
 
-Use a serif display face for the welcome screen and clues, and a system sans
-with tabular numerals for the board and scores. The card press and short board
-entrance borrow from [Bencho’s component catalog](https://bencho.dev/) and
-[60fps’s motion library](https://60fps.design/). The emphasis on large type
-and simple grids draws from [Regards’ section examples](https://www.regards.design/examples).
-The game uses its own CSS and retains the existing controls and shortcuts.
+The board is built for projection. Light category headers identify the
+columns, upright numbers carry clue values, and a flat score rail shows
+team colors and board control. Played clues become empty squares. The opening
+title and the selected clue can move briefly. Scores, the podiums, and the
+background stay still during play. Keep the zoom controls and keyboard focus
+visible.
+
+The shared palette and Newsreader font live in `static/jeopardy/identity.css`.
+Each edition's theme changes the surfaces and accent together. Use the display
+serif for the title, clue, and winner. Keep controls, category labels,
+and scores in the system sans. The font ships with the game. [Newsreader by Production Type](https://github.com/productiontype/Newsreader)
 
 Seat mixed ages together, let them confer, and have teams rotate who speaks.
-For rulings, see [the answer sheet](ANSWER-SHEET.md). Parentheses mark a word
-or unit the team can omit. The notes cover exceptions and alternate wording.
-
-The round header uses the dot field from Bencho’s MIT-licensed
-[Context Meter](https://github.com/cabralorenzo/bencho/tree/main/blocks/context-meter).
-The game feeds it the played clue count and retains its plain-text counter.
-The component styles and license ship with the page. The React demo’s
-rendering is adapted to native DOM so the Hugo page needs no build step.
-
-The team count uses a grid of toggle buttons with a visible selected state.
-The board uses [Card Stack](https://github.com/cabralorenzo/bencho/tree/main/blocks/card-stack)
-faces and the original lift behavior in a fixed grid. The clue and answer
-use [Card Swap](https://github.com/cabralorenzo/bencho/tree/main/blocks/card-swap)
-surfaces, with the answer entering as a second card after Reveal. The game
-keeps the source styles and adapts interaction to click and keyboard input.
+For rulings, see the answer sheet. [Answer sheet](ANSWER-SHEET.md)
 
 ## Game versions
 

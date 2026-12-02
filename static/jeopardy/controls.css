@@ -76,8 +76,8 @@
 
 .setup-program {
   display: grid;
-  grid-template: auto 1fr / minmax(0, 1fr);
-  align-content: start;
+  grid-template: auto minmax(9rem, 1fr) / minmax(0, 1fr);
+  row-gap: clamp(1rem, 2.6vw, 2.2rem);
   min-width: 0;
   min-height: 28rem;
   overflow: hidden;
@@ -108,11 +108,11 @@
 }
 
 .setup-illustration {
-  align-self: end;
   display: block;
   width: 100%;
+  height: 100%;
   min-width: 0;
-  margin-top: clamp(.75rem, 3.75vw, 2.6rem);
+  min-height: 0;
 }
 
 .program-grid, .program-marks, .program-register {
@@ -123,7 +123,7 @@
 .program-marks { opacity: .42; stroke-width: 1.4; }
 .program-register { opacity: .6; stroke-width: 1.2; }
 
-.program-selection { transform: rotate(-7deg); transform-origin: 277px 139px; }
+.program-selection { transform: rotate(-7deg); transform-origin: 70px 42px; }
 .program-tile { fill: var(--gold); stroke: var(--paper-ink); stroke-width: 1.8; }
 .program-selection text { fill: var(--paper-ink); font: 800 32px var(--f-ui); }
 
@@ -222,7 +222,8 @@
     border-radius: calc(var(--surface-radius) - 1px) calc(var(--surface-radius) - 1px) 0 0;
   }
   .setup-program p { font-size: .82rem; }
-  .setup-illustration { align-self: center; margin: 0; }
+  .setup-illustration { align-self: center; height: auto; aspect-ratio: 450 / 188; }
+  :is(.program-grid, .program-marks, .program-register) { stroke-width: .65; }
   .setup-console { padding: .95rem; }
 }
 

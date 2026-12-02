@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css?v=42">
 <link rel="stylesheet" href="identity.css?v=1">
 <link rel="stylesheet" href="versions.css?v=4">
-<link rel="stylesheet" href="controls.css?v=6">
+<link rel="stylesheet" href="controls.css?v=7">
 <link rel="stylesheet" href="builder.css?v=2">
 <link rel="stylesheet" href="how-to-play.css?v=3">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='9' fill='%23201813'/><path d='M10 13h44v38H10zm0 12h44M25 13v38m14-38v38M10 38h44' fill='none' stroke='%23fff5e7' stroke-width='2'/><path d='M39 38h15v13H39z' fill='%23dfa45d'/></svg>">
@@ -25,17 +25,48 @@
         <h1>Jeopardy!</h1>
         <p id="game-version-label">Thanksgiving Potluck</p>
       </div>
-      <svg class="setup-illustration" viewBox="0 0 450 188" aria-hidden="true">
+      <svg class="setup-illustration" aria-hidden="true">
         <g class="program-grid">
-          <path d="M24 32h401v131H24zM24 72h401M24 115h401M124 32v131M224 32v131M324 32v131"/>
-          <path d="M38 47h54m-54 9h33m67-9h54m-54 9h33m67-9h54m-54 9h33m67-9h54m-54 9h33"/>
+          <rect x="5%" y="10%" width="90%" height="76%"/>
+          <line x1="5%" x2="95%" y1="34%" y2="34%"/>
+          <line x1="5%" x2="95%" y1="60%" y2="60%"/>
+          <line x1="27.5%" x2="27.5%" y1="10%" y2="86%"/>
+          <line x1="50%" x2="50%" y1="10%" y2="86%"/>
+          <line x1="72.5%" x2="72.5%" y1="10%" y2="86%"/>
+          <line x1="8%" x2="20%" y1="19%" y2="19%"/>
+          <line x1="8%" x2="15%" y1="24%" y2="24%"/>
+          <line x1="30.5%" x2="42.5%" y1="19%" y2="19%"/>
+          <line x1="30.5%" x2="37.5%" y1="24%" y2="24%"/>
+          <line x1="53%" x2="65%" y1="19%" y2="19%"/>
+          <line x1="53%" x2="60%" y1="24%" y2="24%"/>
+          <line x1="75.5%" x2="87.5%" y1="19%" y2="19%"/>
+          <line x1="75.5%" x2="82.5%" y1="24%" y2="24%"/>
         </g>
-        <path class="program-marks" d="M54 93h40m60 0h40m60 0h40m60 0h40M54 137h40m60 0h40m160 0h40"/>
-        <g class="program-selection">
-          <path d="M219 107h117v64H219z" class="program-tile"/>
-          <text x="277.5" y="149" text-anchor="middle">$400</text>
+        <g class="program-marks">
+          <line x1="12%" x2="21%" y1="47%" y2="47%"/>
+          <line x1="34.5%" x2="43.5%" y1="47%" y2="47%"/>
+          <line x1="57%" x2="66%" y1="47%" y2="47%"/>
+          <line x1="79.5%" x2="88.5%" y1="47%" y2="47%"/>
+          <line x1="12%" x2="21%" y1="73%" y2="73%"/>
+          <line x1="34.5%" x2="43.5%" y1="73%" y2="73%"/>
+          <line x1="79.5%" x2="88.5%" y1="73%" y2="73%"/>
         </g>
-        <path class="program-register" d="M8 24V12h12m406 151h12v-12M14 174h16m-8-8v16M420 16h16m-8-8v16"/>
+        <g class="program-register">
+          <line x1="2%" x2="5%" y1="4%" y2="4%"/>
+          <line x1="2%" x2="2%" y1="4%" y2="10%"/>
+          <line x1="94%" x2="98%" y1="4%" y2="4%"/>
+          <line x1="96%" x2="96%" y1="1%" y2="7%"/>
+          <line x1="3%" x2="7%" y1="93%" y2="93%"/>
+          <line x1="5%" x2="5%" y1="89%" y2="97%"/>
+          <line x1="95%" x2="98%" y1="86%" y2="86%"/>
+          <line x1="98%" x2="98%" y1="80%" y2="86%"/>
+        </g>
+        <svg x="45%" y="53%" width="30%" height="43%" viewBox="0 0 140 84" preserveAspectRatio="xMidYMax meet">
+          <g class="program-selection">
+            <rect x="11" y="10" width="118" height="64" class="program-tile"/>
+            <text x="70" y="53" text-anchor="middle">$400</text>
+          </g>
+        </svg>
       </svg>
     </header>
 

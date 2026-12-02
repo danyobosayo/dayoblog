@@ -53,8 +53,13 @@ const captainLobby = (() => {
       } else {
         const current = clue;
         const rulings = current?.lockedOut.length;
-        const remoteClue = S.phase === "results" && !hasFinal()
-          ? { id: "game-complete", eligible: [], complete: true }
+        const remoteClue = S.phase === "results"
+          ? {
+              id: "game-complete",
+              eligible: [],
+              complete: true,
+              standings: resultStandings().map(({ seat, name, score, rank }) => ({ seat, name, score, rank })),
+            }
           : current?.openForBuzz && !current.dd && !current.resolved && !current.revealed
           ? {
               id: current.buzzId,

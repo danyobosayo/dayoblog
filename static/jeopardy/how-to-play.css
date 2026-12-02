@@ -1,0 +1,158 @@
+.setup-resources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem 1rem;
+}
+
+#open-play-guide { gap: .45rem; }
+#open-play-guide svg, #guide-close svg { width: 1.1rem; height: 1.1rem; }
+
+.play-guide {
+  width: min(62rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--control-edge);
+  border-radius: .875rem;
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 1rem 3.5rem #0008;
+}
+
+.play-guide::backdrop { background: #100b08b8; }
+
+.guide-frame {
+  display: grid;
+  gap: clamp(.75rem, 2.3vh, 1.5rem);
+  padding: clamp(.95rem, 3vw, 1.85rem);
+}
+
+.guide-header, .guide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.guide-header h2 { font-size: 1.08rem; font-weight: 700; }
+.guide-header .icon-btn { width: 2.75rem; height: 2.75rem; }
+
+.guide-slide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(1rem, 3.2vw, 2.5rem);
+  min-height: min(21rem, 51svh);
+  padding: clamp(1rem, 3vw, 2rem);
+  border-block: 1px solid var(--control-edge);
+  background: color-mix(in srgb, var(--gold-lit) 7%, var(--navy));
+}
+
+.guide-slide[hidden] { display: none; }
+.guide-copy h3 {
+  font-family: var(--f-clue, Georgia, serif);
+  font-size: clamp(1.9rem, 4.6vw, 3.7rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.guide-copy p {
+  max-width: 33ch;
+  margin-top: .75rem;
+  color: color-mix(in srgb, var(--white) 86%, var(--navy));
+  font-size: clamp(1rem, 2.05vw, 1.28rem);
+  line-height: 1.5;
+}
+
+.guide-art {
+  display: block;
+  width: 100%;
+  max-height: min(18rem, 43svh);
+  overflow: visible;
+  color: var(--white);
+}
+
+.guide-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.guide-gold { stroke: var(--gold-lit); }
+.guide-seam { opacity: .42; }
+.guide-shadow { fill: #0004; }
+.guide-panel { fill: var(--navy); stroke: var(--control-edge); stroke-width: 4; }
+.guide-floor { fill: color-mix(in srgb, var(--white) 17%, var(--navy)); }
+.guide-accent { fill: var(--gold-lit); }
+.guide-paper { fill: var(--white); stroke: var(--navy); stroke-width: 4; stroke-linejoin: round; }
+.guide-ink { fill: var(--ink); }
+.guide-amount { font: 750 24px system-ui, sans-serif; }
+.guide-scan { stroke: var(--gold-lit); stroke-width: 4; stroke-linecap: round; }
+.guide-pick { transform-box: fill-box; transform-origin: center; }
+
+.guide-nav .btn { min-width: 5.75rem; min-height: 2.75rem; }
+.guide-counter { font-size: .9rem; color: var(--control-muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 34rem) {
+  .guide-slide { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .guide-art { max-height: min(13rem, 32svh); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .guide-scan { animation: guide-scan 950ms 150ms ease-in-out both; }
+  .guide-pick { animation: guide-pick 650ms 100ms ease-out both; }
+}
+
+@keyframes guide-scan {
+  from { transform: translateY(-25px); opacity: .6; }
+  to { transform: translateY(22px); opacity: 1; }
+}
+
+@keyframes guide-pick {
+  45% { transform: scale(1.08); }
+}
+
+.guide-button-shine { stroke: var(--ink); opacity: .38; }
+.guide-score-number { font-size: 32px; }
+.guide-card {
+  fill: color-mix(in srgb, var(--white) 89%, var(--gold-lit));
+  stroke: var(--control-edge);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.guide-line.guide-ink { fill: none; stroke: var(--ink); }
+.guide-pencil-mark { stroke: var(--ink); }
+.guide-wager { transform: rotate(8deg); transform-origin: 302px 144px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .guide-signal { animation: guide-signal 540ms 150ms ease-out both; }
+  .guide-score { animation: guide-score 650ms 120ms cubic-bezier(.2,.8,.25,1) both; }
+  .guide-wager { animation: guide-wager 560ms 110ms ease-out both; }
+  .guide-pencil-mark { animation: guide-pencil 600ms 150ms ease-out both; }
+}
+
+@keyframes guide-signal {
+  from { opacity: .3; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes guide-score {
+  from { opacity: .6; transform: translateY(21px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes guide-wager {
+  from { transform: rotate(0deg) translateX(-18px); }
+  to { transform: rotate(8deg) translateX(0); }
+}
+
+@keyframes guide-pencil {
+  from { stroke-dasharray: 1 100; }
+  to { stroke-dasharray: 100 0; }
+}

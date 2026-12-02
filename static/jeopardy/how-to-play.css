@@ -90,9 +90,10 @@
 .guide-panel { fill: var(--navy); stroke: var(--control-edge); stroke-width: 4; }
 .guide-floor { fill: color-mix(in srgb, var(--white) 17%, var(--navy)); }
 .guide-accent { fill: var(--gold-lit); }
-.guide-paper { fill: var(--white); stroke: var(--navy); stroke-width: 4; stroke-linejoin: round; }
 .guide-ink { fill: var(--ink); }
 .guide-amount { font: 750 24px system-ui, sans-serif; }
+.guide-board-label { fill: var(--white); font: 750 15px system-ui, sans-serif; }
+.guide-board-value { fill: var(--control-muted); }
 .guide-scan { stroke: var(--gold-lit); stroke-width: 4; stroke-linecap: round; }
 .guide-pick { transform-box: fill-box; transform-origin: center; }
 
@@ -155,4 +156,48 @@
 @keyframes guide-pencil {
   from { stroke-dasharray: 1 100; }
   to { stroke-dasharray: 100 0; }
+}
+
+
+.guide-faq {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(.7rem, 2vw, 1.2rem);
+}
+
+.guide-faq h3 {
+  font-size: clamp(1.8rem, 3.7vw, 3.1rem);
+  text-wrap: wrap;
+}
+
+.guide-questions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+.guide-questions > div {
+  padding-block: .65rem;
+  border-top: 1px solid var(--control-edge);
+}
+
+.guide-questions dt {
+  margin-bottom: .25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.guide-questions dd {
+  margin: 0;
+  color: color-mix(in srgb, var(--white) 86%, var(--navy));
+  font-size: clamp(.95rem, 1.6vw, 1.1rem);
+  line-height: 1.43;
+}
+
+@media (max-width: 34rem) {
+  .guide-faq { gap: .5rem; padding: .65rem .75rem .35rem; }
+  .guide-questions { grid-template-columns: minmax(0, 1fr); }
+  .guide-questions > div { padding-block: .3rem; }
+  .guide-questions dt { margin-bottom: .2rem; font-size: .95rem; }
+  .guide-questions dd { line-height: 1.38; }
 }

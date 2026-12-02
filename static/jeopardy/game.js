@@ -325,22 +325,6 @@ function startFromState() {
 
 let lastBoardShown = null;   // which round the cascade last played for
 
-/* Bencho Context Meter field, adapted to the board’s played clue count. */
-function renderRoundMeter(played, total) {
-  const meter = $("#round-meter");
-  if (meter.childElementCount !== total) {
-    meter.replaceChildren();
-    for (let i = 0; i < total; i++) {
-      const dot = document.createElement("span");
-      dot.className = "ctx-dot";
-      meter.append(dot);
-    }
-  }
-  for (const [i, dot] of Array.from(meter.children).entries()) {
-    dot.classList.toggle("is-played", i < played);
-  }
-}
-
 function renderBoard() {
   const round = roundOf(S.round);
   const ids = colsOf(S.round);
@@ -380,14 +364,11 @@ function renderBoard() {
       tile.dataset.c = c;
       tile.dataset.row = row;
       tile.setAttribute("aria-label", `${poolById(id).title}, $${val}`);
-      tile.innerHTML = `<span class="stk-face"><span class="amt">$${val}</span></span>`;
-      if (!S.used[k]) {
-        const face = tile.firstElementChild;
-        tile.addEventListener("pointerenter", () => face.setAttribute("data-lift", ""));
-        tile.addEventListener("pointerleave", () => face.removeAttribute("data-lift"));
-        tile.addEventListener("click", () => openClue(id, row, tile));
-      } else {
+      tile.innerHTML = `<span class="amt">$${val}</span>`;
+      if (!S.used[k]) tile.addEventListener("click", () => openClue(id, row, tile));
+      else {
         tile.tabIndex = -1;
+        tile.setAttribute("aria-disabled", "true");
       }
       board.appendChild(tile);
     });
@@ -397,7 +378,8 @@ function renderBoard() {
   const done = usedCount(S.round);
   const total = clueCount(S.round);
   $("#round-progress").textContent = `${done} of ${total} played`;
-  renderRoundMeter(done, total);
+  $("#round-meter").max = Math.max(1, total);
+  $("#round-meter").value = done;
 
   const exhausted = boardExhausted();
   const nextBtn = $("#btn-next-round");
@@ -429,16 +411,19 @@ function escapeHtml(s) {
 
 function renderPodiums() {
   const wrap = $("#podiums");
+  const focusedTeam = wrap.contains(document.activeElement) ? document.activeElement.dataset.team : undefined;
   wrap.innerHTML = "";
   S.teams.forEach((t, i) => {
-    const el = document.createElement("div");
+    const el = document.createElement("button");
+    el.type = "button";
     el.className = "podium" + (i === S.activeTeam ? " active" : "");
+    el.setAttribute("aria-pressed", String(i === S.activeTeam));
     el.style.setProperty("--tc", t.color);
     el.style.setProperty("--d", i * 70 + "ms");
     el.dataset.team = i;
     el.innerHTML = `
-      <div class="podium-name">${escapeHtml(t.name)}</div>
-      <div class="podium-score${t.score < 0 ? " neg" : ""}">${money(t.score)}</div>`;
+      <span class="podium-name">${escapeHtml(t.name)}</span>
+      <span class="podium-score${t.score < 0 ? " neg" : ""}">${money(t.score)}</span>`;
     el.addEventListener("click", () => {
       if (clue) return;
       snapshot("turn change");
@@ -449,6 +434,7 @@ function renderPodiums() {
       SFX.select();
     });
     wrap.appendChild(el);
+    if (el.dataset.team === focusedTeam) el.focus({ preventScroll: true });
   });
 }
 
@@ -536,11 +522,23 @@ function openClue(catId, row, tileEl) {
   });
 }
 
-/* FLIP: start the overlay card exactly on the tile, then grow it fullscreen. */
+const clueTravelMs = 220;
+
+function tileTransform(card, tile) {
+  const r = tile.getBoundingClientRect();
+  if (!r.width || !card.offsetWidth) return null;
+  return `translate(${r.left - card.offsetLeft}px, ${r.top - card.offsetTop}px) scale(${r.width / card.offsetWidth}, ${r.height / card.offsetHeight})`;
+}
+
+// Lay out the full clue once, then move it from the selected tile.
 function zoomFromTile(tileEl, done) {
   const layer = $("#clue-layer");
   const card = $("#clue-card");
-  const r = tileEl.getBoundingClientRect();
+  const opening = clue;
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const padX = Math.min(60, width * .04);
+  const padY = Math.min(40, height * .05);
 
   $("#clue-body").classList.remove("show");
   $("#dd-splash").classList.remove("show");
@@ -548,31 +546,32 @@ function zoomFromTile(tileEl, done) {
   $("#answer-box").classList.remove("show");
   $("#timer-strip").style.display = "none";
 
-  card.classList.remove("animating", "full");
-  card.style.left = r.left + "px";
-  card.style.top = r.top + "px";
-  card.style.width = r.width + "px";
-  card.style.height = r.height + "px";
+  card.classList.remove("animating");
+  card.style.left = padX + "px";
+  card.style.top = padY + "px";
+  card.style.width = (width - padX * 2) + "px";
+  card.style.height = (height - padY * 2) + "px";
+  card.style.setProperty("--clue-travel", clueTravelMs + "ms");
 
   layer.classList.add("open");
   layer.setAttribute("aria-hidden", "false");
   tileEl.classList.add("launching");
 
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    card.style.transform = "";
+    done();
+    return;
+  }
+
+  card.style.transform = tileTransform(card, tileEl) || "";
   requestAnimationFrame(() => {
-    card.classList.add("animating");
     requestAnimationFrame(() => {
-      const W = window.innerWidth, H = window.innerHeight;
-      const padX = Math.min(60, W * 0.04);
-      const padY = Math.min(40, H * 0.05);
-      card.style.left = padX + "px";
-      card.style.top = padY + "px";
-      card.style.width = (W - padX * 2) + "px";
-      card.style.height = (H - padY * 2) + "px";
-      card.classList.add("full");
+      if (clue !== opening) return;
+      card.classList.add("animating");
+      card.style.transform = "";
+      setTimeout(() => { if (clue === opening) done(); }, clueTravelMs);
     });
   });
-
-  setTimeout(done, 470);
 }
 
 function showClueBody() {
@@ -859,7 +858,8 @@ function closeClue(instant) {
   const finish = () => {
     layer.classList.remove("open");
     layer.setAttribute("aria-hidden", "true");
-    card.classList.remove("animating", "full");
+    card.classList.remove("animating");
+    card.style.transform = "";
     $("#clue-body").classList.remove("show");
     $("#dd-splash").classList.remove("show");
     $("#wager-panel").classList.remove("show");
@@ -872,17 +872,11 @@ function closeClue(instant) {
   if (instant) return finish();
 
   $("#clue-body").classList.remove("show");
-  const r = cur.tileEl?.getBoundingClientRect();
-  if (r && r.width) {
-    card.style.left = r.left + "px";
-    card.style.top = r.top + "px";
-    card.style.width = r.width + "px";
-    card.style.height = r.height + "px";
-    card.classList.remove("full");
-    setTimeout(finish, 430);
-  } else {
-    finish();
-  }
+  const transform = cur.tileEl && tileTransform(card, cur.tileEl);
+  if (transform && card.classList.contains("animating")) {
+    card.style.transform = transform;
+    setTimeout(finish, clueTravelMs);
+  } else finish();
 }
 
 /* ==========================================================================
@@ -2020,19 +2014,37 @@ function initChrome() {
   $("#btn-fullscreen").addEventListener("click", toggleFullscreen);
 
   const help = $("#help"), helpScrim = $("#help-scrim");
-  const showHelp = () => { help.classList.add("open"); helpScrim.classList.add("open"); };
-  const hideHelp = () => { help.classList.remove("open"); helpScrim.classList.remove("open"); };
+  let helpOpener;
+  const showHelp = () => {
+    if (help.classList.contains("open")) return;
+    helpOpener = document.activeElement;
+    help.classList.add("open");
+    helpScrim.classList.add("open");
+    help.setAttribute("aria-hidden", "false");
+    $("#help-close").focus();
+  };
+  const hideHelp = () => {
+    help.classList.remove("open");
+    helpScrim.classList.remove("open");
+    help.setAttribute("aria-hidden", "true");
+    helpOpener?.focus();
+  };
+  $("#open-shortcuts").addEventListener("click", showHelp);
   $("#help-close").addEventListener("click", hideHelp);
   helpScrim.addEventListener("click", hideHelp);
 
   document.addEventListener("keydown", (e) => {
     if ($("#version-dialog").open || $("#play-guide").open || document.body.dataset.view === "builder" || $("#board-library").open) return;
     if (e.target.closest("game-picker") && e.key !== "Escape") return;
+    if (help.classList.contains("open")) {
+      if (e.key === "Escape") hideHelp();
+      if (e.key === "Tab") e.preventDefault();
+      return;
+    }
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     const k = e.key.toLowerCase();
 
     if (k === "escape") {
-      if (help.classList.contains("open")) return hideHelp();
       if ($("#settings").classList.contains("open")) return closeSettings();
       if (clue) {
         if (!clue.revealed) revealAnswer();

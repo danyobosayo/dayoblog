@@ -1,0 +1,35 @@
+@font-face {
+  font-family: Newsreader;
+  src: url("vendor/newsreader/newsreader-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --ink: #201813;
+  --navy: #30241c;
+  --blue-deep: #3b2b23;
+  --blue: #493329;
+  --blue-lit: #614337;
+  --gold: #dfa45d;
+  --gold-lit: #ffcf89;
+  --gold-pale: #ffe6bd;
+  --white: #fff5e7;
+  color-scheme: dark;
+
+  --f-editorial: Newsreader, Georgia, serif;
+  --paper: color-mix(in srgb, #fcf7ed 78%, var(--gold-pale));
+  --paper-ink: color-mix(in srgb, var(--ink) 85%, #101014);
+  --paper-rule: color-mix(in srgb, var(--paper-ink) 26%, var(--paper));
+  --stage-line: color-mix(in srgb, var(--white) 24%, var(--navy));
+  --stage-muted: color-mix(in srgb, var(--white) 72%, var(--navy));
+  --stage-raised: color-mix(in srgb, var(--white) 8%, var(--navy));
+  --surface-radius: .5rem;
+}
+
+html[data-theme="original"] { --ink: #050822; --navy: #111a4a; --blue-deep: #162163; --blue: #1d2e80; --blue-lit: #2a43ae; --gold: #d9a650; --gold-lit: #ffdb83; --gold-pale: #fff0c6; --white: #f2f5ff; }
+html[data-theme="ignite"] { --ink: #130e1f; --navy: #251735; --blue-deep: #322043; --blue: #402755; --blue-lit: #593573; --gold: #f89272; --gold-lit: #ffb18e; --gold-pale: #ffe4ce; --white: #fff4eb; }
+html[data-theme="christmas"] { --ink: #0a1c16; --navy: #152d23; --blue-deep: #233b2a; --blue: #35543c; --blue-lit: #44694c; --gold: #e5ad68; --gold-lit: #ffe0a1; --gold-pale: #ffe9d0; --white: #fff8ef; }
+html[data-theme="jungle"] { --ink: #122011; --navy: #22371a; --blue-deep: #293f20; --blue: #374d2c; --blue-lit: #4f653b; --gold: #b8ce5e; --gold-lit: #d7ee81; --gold-pale: #eaf6be; --white: #f7ffed; }
+html[data-theme="neo"] { --ink: #0d0d0d; --navy: #181818; --blue-deep: #222; --blue: #292929; --blue-lit: #444; --gold: #bbb; --gold-lit: #fff; --gold-pale: #eee; --white: #fafafa; }

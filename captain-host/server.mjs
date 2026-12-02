@@ -37,7 +37,10 @@ if (allowedOrigin) {
 
 const root = fileURLToPath(new URL("../static/jeopardy", import.meta.url));
 const rooms = new Map();
-const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".mp3": "audio/mpeg" };
+const types = {
+  ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript",
+  ".css": "text/css", ".mp3": "audio/mpeg", ".woff2": "font/woff2",
+};
 
 async function body(req) {
   let input = "";

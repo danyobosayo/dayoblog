@@ -7,7 +7,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 const SAVE_KEY = "potluck-jeopardy-v2";
 const LAYOUT_KEY = "potluck-jeopardy-layout-v2";
-const MAX_COLS = 6;
+const versionKey = (base) => selectedVersion === "thanksgiving" ? base : `${base}-${selectedVersion}`;
 
 /* Every category from every round, in one flat pool. The board is just a list
    of pool ids per round, which is what lets you move a Double Jeopardy
@@ -17,14 +17,8 @@ const MAX_COLS = 6;
    in questions.js doesn't silently repoint a saved layout at the wrong one. */
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const POOL = [];
-GAME.rounds.forEach((r, ri) =>
-  r.categories.forEach((c) =>
-    POOL.push({ id: c.id || slug(c.title), title: c.title, clues: c.clues, home: ri })));
-
-for (const category of GAME.optionalCategories || []) {
-  POOL.push({ ...category, id: category.id || slug(category.title) });
-}
+let GAME;
+let POOL = [];
 
 const poolById = (id) => POOL.find((p) => p.id === id);
 
@@ -38,12 +32,12 @@ function defaultLayout() {
 /* The board arrangement is remembered separately from the game, so starting a
    fresh game from the team screen doesn't throw away a layout you set up. */
 function saveLayout() {
-  try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(S.layout)); } catch (e) { /* noop */ }
+  try { localStorage.setItem(versionKey(LAYOUT_KEY), JSON.stringify(S.layout)); } catch (e) { /* noop */ }
 }
 
 function loadLayout() {
   try {
-    const raw = localStorage.getItem(LAYOUT_KEY);
+    const raw = localStorage.getItem(versionKey(LAYOUT_KEY));
     if (!raw) return null;
     const l = JSON.parse(raw);
     // ignore anything referring to categories that no longer exist
@@ -51,16 +45,18 @@ function loadLayout() {
       Array.isArray(l[ri]) && l[ri].every((id) => poolById(id)));
     if (!ok) return null;
     // Migrate the old default while keeping deliberately customized boards.
-    const defaults = defaultLayout();
-    const oldRound2 = defaults[1].map(id => id === "sing-it-back" ? "pairs-in-scripture" : id);
-    if (JSON.stringify(l[0]) === JSON.stringify(defaults[0]) &&
-        JSON.stringify(l[1]) === JSON.stringify(oldRound2)) return defaults;
+    if (selectedVersion === "thanksgiving") {
+      const defaults = defaultLayout();
+      const oldRound2 = defaults[1].map(id => id === "sing-it-back" ? "pairs-in-scripture" : id);
+      if (JSON.stringify(l[0]) === JSON.stringify(defaults[0]) &&
+          JSON.stringify(l[1]) === JSON.stringify(oldRound2)) return defaults;
+    }
     return l;
   } catch (e) { return null; }
 }
 
 function forgetLayout() {
-  try { localStorage.removeItem(LAYOUT_KEY); } catch (e) { /* noop */ }
+  try { localStorage.removeItem(versionKey(LAYOUT_KEY)); } catch (e) { /* noop */ }
 }
 const PALETTE = ["#4dd2ff", "#ff6b8a", "#7ee787", "#ffb04d", "#c9a3ff", "#ffe071", "#67e8d2", "#ffa1d4", "#9daaff", "#d5e981"];
 const DEFAULT_NAMES = PALETTE.map((_, i) => `Team ${i + 1}`);
@@ -78,6 +74,7 @@ function freshState(teams, settings) {
   return {
     teams,
     settings,
+    boardRevision: GAME.revision,
     round: 0,
     activeTeam: 0,
     layout: loadLayout() || defaultLayout(),   // round -> [pool id, ...] — the columns on that board
@@ -92,7 +89,7 @@ function freshState(teams, settings) {
 
 function defaultSettings() {
   return {
-    timer: true,
+    timer: false,
     timerSecs: 20,
     penalty: true,
     dailyDoubles: true,
@@ -107,16 +104,17 @@ function defaultSettings() {
    ========================================================================== */
 
 function save() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* private mode */ }
+  try { localStorage.setItem(versionKey(SAVE_KEY), JSON.stringify(S)); } catch (e) { /* private mode */ }
 }
 function load() {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    return raw ? JSON.parse(raw) : null;
+    const raw = localStorage.getItem(versionKey(SAVE_KEY));
+    const state = raw ? JSON.parse(raw) : null;
+    return state && GAME && state.boardRevision === GAME.revision ? state : null;
   } catch (e) { return null; }
 }
 function wipe() {
-  try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* noop */ }
+  try { localStorage.removeItem(versionKey(SAVE_KEY)); } catch (e) { /* noop */ }
 }
 
 /* ==========================================================================
@@ -131,10 +129,10 @@ function snapshot(label) {
 function undo() {
   const prev = history.pop();
   if (!prev) return toast("Nothing left to undo");
+  closeClue(true);
   S = prev.state;
   save();
-  closeClue(true);
-  renderAll();
+  startFromState();
   toast(prev.label ? `Undid: ${prev.label}` : "Undone");
 }
 
@@ -146,6 +144,8 @@ const money = (n) => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString();
 const key = (catId, row) => `${catId}-${row}`;
 const roundOf = (i) => GAME.rounds[i];
 const colsOf = (r) => (S.layout && S.layout[r]) || [];
+const hasFinal = () => GAME.finals.length > 0;
+const clueRows = (round, id) => Math.min(roundOf(round).values.length, poolById(id)?.clues.length || 0);
 
 function toast(msg) {
   const el = document.createElement("div");
@@ -159,12 +159,13 @@ function toast(msg) {
 }
 
 function clueCount(r) {
-  return colsOf(r).length * roundOf(r).values.length;
+  return colsOf(r).reduce((total, id) => total + clueRows(r, id), 0);
 }
 function usedCount(r) {
   let n = 0;
-  colsOf(r).forEach((id) =>
-    roundOf(r).values.forEach((_, row) => { if (S.used[key(id, row)]) n++; }));
+  colsOf(r).forEach((id) => {
+    for (let row = 0; row < clueRows(r, id); row++) if (S.used[key(id, row)]) n++;
+  });
   return n;
 }
 function boardExhausted() {
@@ -175,25 +176,21 @@ function boardExhausted() {
 function rollDailyDoubles(r) {
   const round = roundOf(r);
   const ids = colsOf(r);
-  const weighted = [];
+  let weighted = [];
   ids.forEach((id) => {
-    round.values.forEach((_, row) => {
+    for (let row = 0; row < clueRows(r, id); row++) {
       // row 0 is nearly never a DD; deeper rows are far more likely
       const weight = [1, 3, 5, 6, 5][row] ?? 3;
-      for (let w = 0; w < weight; w++) weighted.push(key(id, row));
-    });
+      for (let w = 0; w < weight; w++) weighted.push({ id, row });
+    }
   });
 
   const picks = [];
-  const usedCats = new Set();
   const want = Math.min(round.dailyDoubles || 0, ids.length);
-  let guard = 0;
-  while (picks.length < want && guard++ < 400 && weighted.length) {
+  while (picks.length < want && weighted.length) {
     const pick = weighted[Math.floor(Math.random() * weighted.length)];
-    const catId = pick.slice(0, pick.lastIndexOf("-"));
-    if (picks.includes(pick) || usedCats.has(catId)) continue;  // one per column
-    picks.push(pick);
-    usedCats.add(catId);
+    picks.push(key(pick.id, pick.row));
+    weighted = weighted.filter(candidate => candidate.id !== pick.id);
   }
   S.dd[r] = picks;
 }
@@ -247,24 +244,43 @@ function initSetup() {
     SFX.select();
   });
 
-  const saved = load();
-  if (saved && saved.teams) {
-    const btn = $("#btn-resume");
-    btn.classList.remove("hidden");
-    btn.textContent = `Resume saved game (${saved.teams.map((t) => t.name).join(" vs ")})`;
-    btn.addEventListener("click", () => {
-      S = saved;
-      if (!S.settings) S.settings = defaultSettings();
-      SFX.setEnabled(S.settings.sound);
-      SFX.unlock();
-      startFromState();
-    });
-  }
-
+  $("#btn-resume").addEventListener("click", () => {
+    const saved = load();
+    if (!saved?.teams || captainLobby.active) return;
+    S = saved;
+    if (!S.settings) S.settings = defaultSettings();
+    SFX.setEnabled(S.settings.sound);
+    SFX.unlock();
+    startFromState();
+  });
   $("#btn-start").addEventListener("click", startNewGame);
 }
 
+function configureVersion() {
+  const version = JEOPARDY_VERSIONS[selectedVersion];
+  GAME = version.board;
+  POOL = (GAME?.rounds || []).flatMap((round, home) =>
+    round.categories.map(category => ({ ...category, id: category.id || slug(category.title), home })));
+  for (const category of GAME?.optionalCategories || []) {
+    POOL.push({ ...category, id: category.id || slug(category.title) });
+  }
+
+  $("#btn-start").disabled = !GAME && selectedVersion !== "custom";
+  $("#btn-start").textContent = !GAME && selectedVersion === "custom" ? "Build a board" : "Start Game";
+  $("#captain-open").disabled = !GAME || captainLobby.active;
+  const saved = load();
+  const resume = $("#btn-resume");
+  resume.classList.toggle("hidden", !saved?.teams);
+  if (saved?.teams) resume.textContent = `Resume saved game (${saved.teams.map(team => team.name).join(" vs ")})`;
+
+  $("#set-round").setOptions((GAME?.rounds || []).map((round, index) => [index, round.name]));
+}
+
 async function startNewGame() {
+  if (!GAME) {
+    if (selectedVersion === "custom") await openCustomBoardBuilder();
+    return;
+  }
   if (captainLobby.active && !(await captainLobby.prepare())) return;
   const names = $$(".team-row input").map((inp, i) => inp.value.trim() || DEFAULT_NAMES[i]);
   const teams = names.map((name, i) => ({ name, color: PALETTE[i], score: 0 }));
@@ -281,9 +297,8 @@ async function startNewGame() {
 
   S = freshState(teams, settings);
   history = [];
-  rollDailyDoubles(0);
-  rollDailyDoubles(1);
-  S.finalIndex = Math.floor(Math.random() * GAME.finals.length);
+  GAME.rounds.forEach((_, index) => rollDailyDoubles(index));
+  if (hasFinal()) S.finalIndex = Math.floor(Math.random() * GAME.finals.length);
 
   SFX.setEnabled(settings.sound);
   SFX.unlock();
@@ -327,6 +342,7 @@ function renderBoard() {
   const ids = colsOf(S.round);
   const board = $("#board");
   board.style.setProperty("--cols", Math.max(1, ids.length));
+  board.style.setProperty("--rows", round.values.length);
   board.innerHTML = "";
 
   // Only cascade the tiles in when a board is genuinely new, otherwise the
@@ -349,6 +365,7 @@ function renderBoard() {
 
   ids.forEach((id, c) => {
     round.values.forEach((val, row) => {
+      if (row >= clueRows(S.round, id)) return;
       const k = key(id, row);
       const tile = document.createElement("button");
       tile.className = "tile" + (S.used[k] ? " used" : "") + (S.ddHit[k] ? " was-dd" : "");
@@ -358,6 +375,7 @@ function renderBoard() {
       tile.dataset.cat = id;
       tile.dataset.c = c;
       tile.dataset.row = row;
+      tile.setAttribute("aria-label", `${poolById(id).title}, $${val}`);
       tile.innerHTML = `<span class="stk-face"><span class="amt">$${val}</span></span>`;
       if (!S.used[k]) {
         const face = tile.firstElementChild;
@@ -380,7 +398,8 @@ function renderBoard() {
   const exhausted = boardExhausted();
   const nextBtn = $("#btn-next-round");
   nextBtn.classList.toggle("hidden", !exhausted);
-  nextBtn.textContent = S.round === 0 ? "On to Double Jeopardy! →" : "On to Final Jeopardy! →";
+  const next = roundOf(S.round + 1);
+  nextBtn.textContent = next ? `On to ${next.name} →` : hasFinal() ? "On to Final Jeopardy! →" : "See the results →";
 
   renderTurnHint(exhausted);
 }
@@ -479,17 +498,20 @@ function openClue(catId, row, tileEl) {
   const round = roundOf(S.round);
   const cat = poolById(catId);
   const k = key(catId, row);
-  if (!cat || S.used[k]) return;
+  if (!cat || !cat.clues[row] || S.used[k]) return;
 
   const data = cat.clues[row];
   const dd = isDD(S.round, catId, row);
+  const previewAudio = data.media?.previewOnly && location.hostname.endsWith(".pages.dev");
 
   clue = {
     catId, row, k, tileEl,
     cat: cat.title,
     value: round.values[row],
     q: data.q, a: data.a, note: data.note || "",
-    media: data.media || null,
+    image: data.image || null,
+    media: previewAudio ? null : data.media || null,
+    mediaPending: previewAudio ? "Play this recording on the Air preview." : data.mediaPending ? "Host plays this clip separately." : "",
     seconds: data.seconds || null,
     dd,
     wager: null,
@@ -521,6 +543,7 @@ function zoomFromTile(tileEl, done) {
   $("#dd-splash").classList.remove("show");
   $("#wager-panel").classList.remove("show");
   $("#answer-box").classList.remove("show");
+  $("#timer-strip").style.display = "none";
 
   card.classList.remove("animating", "full");
   card.style.left = r.left + "px";
@@ -556,18 +579,23 @@ function showClueBody() {
     ? "DAILY DOUBLE · " + money(clue.wager || 0)
     : "$" + clue.value.toLocaleString();
   $("#clue-text").textContent = clue.q;
+  $("#clue-media-pending").textContent = clue.mediaPending;
+  $("#clue-media-pending").classList.toggle("hidden", !clue.mediaPending);
+  const image = $("#clue-image");
+  image.classList.toggle("hidden", !clue.image);
+  if (clue.image) { image.src = clue.image.src; image.alt = clue.image.alt; }
+  else { image.removeAttribute("src"); image.alt = ""; }
   $("#answer-text").textContent = clue.a;
   $("#answer-note").textContent = clue.note;
   $("#answer-box").classList.remove("show");
 
   body.classList.add("show");
-  clue.openForBuzz = !clue.media;
+  clue.openForBuzz = !clue.media || Boolean(clue.media.buzzDuringPlayback);
   startMedia(clue.media);
   renderBuzzRow();
   renderClueActions();
-  // Clues with a clip don't start their countdown here at all — it begins when
-  // the host presses play (or, for a windowed clip, when the clip cuts out).
-  if (!clue.media) startTimer();
+  // Start the optional countdown whenever this clue first accepts buzzes.
+  if (clue.openForBuzz) startTimer();
 }
 
 function showDailyDouble() {
@@ -706,6 +734,7 @@ function buzzIn(i) {
     return;
   }
   clue.buzzed = i;
+  pauseMusicForBuzz();
   pauseTimer();
   SFX.buzzIn();
   renderBuzzRow();
@@ -717,6 +746,11 @@ function renderClueActions() {
   $("#btn-correct").disabled = !has;
   $("#btn-wrong").disabled = !has;
   $("#btn-reveal").classList.toggle("hidden", clue?.revealed);
+  $("#btn-skip-clue").textContent = clue?.revealed ? "Back to board" : "Skip clue";
+  const held = musicHeldForBuzz();
+  $("#media-play").disabled = held || Boolean(curMedia?.buzzDuringPlayback && clipStopped && !clue?.revealed);
+  $("#media-replay").disabled = held;
+  $("#media-seek").disabled = held;
 }
 
 /* --- resolving -------------------------------------------------------- */
@@ -755,8 +789,12 @@ function markWrong() {
   const everyoneOut = clue.lockedOut.length >= S.teams.length;
   if (clue.dd || S.settings.strictTurns || everyoneOut) {
     clue.resolved = true;
+    clue.openForBuzz = false;
+    resumeAfterBuzz = false;
     stopTimer();
-    revealAnswer();
+    if (curMedia?.buzzDuringPlayback && audioEl?.paused) setPausedUI(true);
+    renderBuzzRow();
+    renderClueActions();
   } else {
     const next = clue.queue.shift();
     if (next !== undefined) buzzIn(next);
@@ -764,6 +802,7 @@ function markWrong() {
       renderBuzzRow();
       renderClueActions();
       resumeTimer();
+      if (!captainLobby.active) resumeBuzzMusic();
     }
   }
 }
@@ -771,6 +810,8 @@ function markWrong() {
 function revealAnswer() {
   if (!clue) return;
   clue.revealed = true;
+  clue.resolved = true;
+  clue.openForBuzz = false;
   clue.queue = [];
   stopTimer();
   playAnswerClip();
@@ -797,18 +838,15 @@ function closeClue(instant) {
   const cur = clue;
   clue = null;
 
-  // Nobody scored on this clue, so nothing has snapshotted it yet — do it here
-  // so the square can still be reopened with undo.
-  if (!cur.touched) snapshot("skipped clue");
-
-  // If no one answered it correctly, board control moves on to the next team.
-  // That's the usual outcome of "nobody even attempted it".
-  if (cur.awardedTo === null && S.teams.length > 1) {
-    S.activeTeam = (S.activeTeam + 1) % S.teams.length;
+  if (!instant) {
+    if (!cur.touched) snapshot("skipped clue");
+    // If no one answered correctly, pass board control to the next team.
+    if (cur.awardedTo === null && S.teams.length > 1) {
+      S.activeTeam = (S.activeTeam + 1) % S.teams.length;
+    }
+    S.used[cur.k] = true;
+    save();
   }
-
-  S.used[cur.k] = true;
-  save();
 
   const layer = $("#clue-layer");
   const card = $("#clue-card");
@@ -819,8 +857,10 @@ function closeClue(instant) {
     $("#clue-body").classList.remove("show");
     $("#dd-splash").classList.remove("show");
     $("#wager-panel").classList.remove("show");
-    renderAll();
-    if (boardExhausted()) setTimeout(() => SFX.roundStart(), 260);
+    if (!instant) {
+      renderAll();
+      if (boardExhausted()) setTimeout(() => SFX.roundStart(), 260);
+    }
   };
 
   if (instant) return finish();
@@ -850,6 +890,64 @@ let clipTimer = null;    // fires at the end of a clip window
 let clipArmed = false;   // the window timer has been scheduled
 let clipStopped = false; // the window already ended — don't stop it a second time
 let mediaStarted = false; // the host has pressed play at least once
+let resumeAfterBuzz = false;
+
+function musicHeldForBuzz() {
+  return Boolean(curMedia?.buzzDuringPlayback && clue && !clue.dd && clue.buzzed !== null && !clue.resolved);
+}
+
+function pauseMusicForBuzz() {
+  if (!musicHeldForBuzz() || !audioEl || audioEl.paused) return;
+  if (!clipStopped && curMedia.end != null && audioEl.currentTime >= curMedia.end) {
+    finishAudioClip();
+    return;
+  }
+  resumeAfterBuzz = !clipStopped;
+  audioEl.pause();
+  setPausedUI(true);
+}
+
+function resumeBuzzMusic() {
+  if (!resumeAfterBuzz || !clue?.openForBuzz || clue.buzzed !== null ||
+      clue.queue.length || clipStopped || !audioEl) return;
+  resumeAfterBuzz = false;
+  const audio = audioEl;
+  audio.play().then(() => { if (audio === audioEl && !audio.paused) setPausedUI(false); })
+    .catch(() => { if (audio === audioEl && audio.paused) setPausedUI(true); });
+}
+
+function finishAudioClip() {
+  clearTimeout(clipTimer);
+  clipStopped = true;
+  resumeAfterBuzz = false;
+  audioEl.pause();
+  // Some hosted MP3s are served without byte ranges. Seeking after the
+  // cutoff can rewind those players. Keep their actual paused position.
+  if (!curMedia.buzzDuringPlayback) audioEl.currentTime = curMedia.end;
+  renderAudioPosition();
+  setPausedUI(true);
+  if (!clue.openForBuzz) startTimer();
+  renderClueActions();
+}
+
+function renderAudioPosition() {
+  const limit = curMedia.buzzDuringPlayback && !clue?.revealed ? curMedia.end : null;
+  const duration = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+  const position = limit == null ? audioEl.currentTime
+    : clipStopped ? limit : Math.min(audioEl.currentTime, limit);
+  const seek = $("#media-seek");
+  seek.max = limit ?? duration;
+  seek.value = position;
+  $("#media-clock").textContent = clipTime(position) + " / " + clipTime(duration);
+}
+
+function armAudioCutoff() {
+  clearTimeout(clipTimer);
+  if (!audioEl || audioEl.paused || clipStopped || curMedia?.end == null) return;
+  const remaining = curMedia.end - audioEl.currentTime;
+  if (remaining <= 0) finishAudioClip();
+  else clipTimer = setTimeout(armAudioCutoff, Math.max(12, remaining * 1000 / audioEl.playbackRate));
+}
 
 const YT_ORIGIN = "https://www.youtube-nocookie.com";
 
@@ -877,7 +975,7 @@ function ytListen() {
    time the window ourselves, starting the clock only once the video is really
    playing (it can take a second or two to load). */
 function armClipWindow() {
-  if (clipArmed || !curMedia || curMedia.end == null) return;
+  if (clipArmed || !curMedia || curMedia.type !== "youtube" || curMedia.end == null) return;
   clipArmed = true;
   const ms = Math.max(0, (curMedia.end - (curMedia.start || 0)) * 1000);
   clearTimeout(clipTimer);
@@ -912,6 +1010,7 @@ function useFallback(media) {
 /* Reveal plays the rest of the song, so the room actually hears the answer. */
 function playAnswerClip() {
   if (!curMedia) return;
+  resumeAfterBuzz = false;
   clearTimeout(clipTimer);
   clipStopped = true;
   mediaStarted = true;
@@ -922,6 +1021,7 @@ function playAnswerClip() {
     audioEl.play().catch(() => setPausedUI(true));
   }
   setPausedUI(false);
+  if (audioEl) renderAudioPosition();
 }
 
 function onYtMessage(e) {
@@ -965,6 +1065,25 @@ function startMedia(media) {
   } else {
     audioEl = new Audio(media.src);
     audioEl.preload = "auto";
+    $("#media-timing").classList.remove("hidden");
+    const update = () => {
+      if (!audioEl || curMedia !== media) return;
+      renderAudioPosition();
+      if (!audioEl.paused && !clipStopped && media.end != null && audioEl.currentTime >= media.end) {
+        finishAudioClip();
+      }
+    };
+    audioEl.addEventListener("loadedmetadata", update);
+    audioEl.addEventListener("timeupdate", update);
+    for (const event of ["playing", "seeked", "ratechange"]) {
+      audioEl.addEventListener(event, () => { if (curMedia === media) armAudioCutoff(); });
+    }
+    audioEl.addEventListener("pause", () => { if (curMedia === media) clearTimeout(clipTimer); });
+    audioEl.addEventListener("ended", () => {
+      if (curMedia !== media) return;
+      setPausedUI(true);
+      if (clue && !clue.openForBuzz && !clue.revealed) startTimer();
+    });
     // A seek set before the file has metadata can be discarded, which would
     // start the clip in the wrong place — so re-apply it once it loads.
     const seekTo = media.start || 0;
@@ -976,10 +1095,13 @@ function startMedia(media) {
         }
       }, { once: true });
     }
-    audioEl.addEventListener("playing", armClipWindow, { once: true });
     // If the mp3 is missing or won't decode, quietly stream from YouTube
     // instead of leaving the host with a dead clue.
-    audioEl.addEventListener("error", () => useFallback(media), { once: true });
+    audioEl.addEventListener("error", () => {
+      if (curMedia !== media) return;
+      if (media.fallback) useFallback(media);
+      else $("#media-label").textContent = "This recording could not be loaded.";
+    }, { once: true });
   }
 
   // Nothing plays on its own — the host presses play when the room is ready,
@@ -991,9 +1113,14 @@ function stopMedia() {
   clearTimeout(clipTimer);
   clipTimer = null;
   clipArmed = clipStopped = mediaStarted = false;
+  resumeAfterBuzz = false;
   if (audioEl) { audioEl.pause(); audioEl.src = ""; audioEl = null; }
   $("#media-frame").innerHTML = "";   // unloading the iframe stops YouTube
   $("#clue-media").classList.remove("show", "paused");
+  $("#media-timing").classList.add("hidden");
+  $("#media-seek").max = 0;
+  $("#media-seek").value = 0;
+  $("#media-clock").textContent = "0:00.0 / 0:00.0";
   curMedia = null;
 }
 
@@ -1019,13 +1146,18 @@ function setPausedUI(paused) {
     if (label) label.textContent = "Ready to play";
   } else {
     // after a clip window ends, the button's job is to carry the song on
-    text.textContent = clipStopped ? "Continue" : "Play";
+    const ended = clipStopped && curMedia?.buzzDuringPlayback && !clue?.revealed;
+    text.textContent = ended ? "Clip ended" : clipStopped ? "Continue" : "Play";
     primary(true);
-    if (label) label.textContent = clipStopped ? "" : "Paused";
+    if (label) label.textContent = ended ? (clue?.openForBuzz && !clue.dd ? "Buzzers open" : "")
+      : musicHeldForBuzz() ? "Paused for an answer" : clipStopped ? "" : "Paused";
   }
 }
 
 function initMedia() {
+  $("#media-seek").addEventListener("input", event => {
+    if (audioEl && Number.isFinite(audioEl.duration)) audioEl.currentTime = Number(event.target.value);
+  });
   // Works for both kinds. For YouTube this doubles as the rescue button when
   // the browser refuses to autoplay the iframe.
   $("#media-play").addEventListener("click", () => {
@@ -1038,7 +1170,7 @@ function initMedia() {
       mediaStarted = true;
       // A later press means the host is driving, so the clip window is done.
       // The very first press is just "start the clip" and must not cancel it.
-      if (!firstStart) { clipStopped = true; clearTimeout(clipTimer); }
+      if (!firstStart && !curMedia.buzzDuringPlayback) { clipStopped = true; clearTimeout(clipTimer); }
 
       if (isYT) { ytCommand("playVideo"); ytPaused = false; }
       else if (audioEl) audioEl.play().catch(() => setPausedUI(true));
@@ -1049,19 +1181,19 @@ function initMedia() {
           // windowed clue ($800): the countdown waits for the clip to cut out,
           // which armClipWindow handles. This is just a backstop in case the
           // player never reports that it started.
-          setTimeout(armClipWindow, 2500);
-        } else if (!curMedia.manualCutoff) {
+          if (isYT) setTimeout(armClipWindow, 2500);
+        } else if (!curMedia.manualCutoff && !curMedia.buzzDuringPlayback) {
           // guessing clue: the countdown runs alongside the music
           startTimer();
         }
       }
     } else {
       clearTimeout(clipTimer);
-      clipStopped = true;
+      if (!curMedia.buzzDuringPlayback) clipStopped = true;
       if (isYT) { ytCommand("pauseVideo"); ytPaused = true; }
       else if (audioEl) audioEl.pause();
       setPausedUI(true);
-      if (curMedia.manualCutoff && clue && !clue.openForBuzz && !clue.revealed) startTimer();
+      if ((curMedia.manualCutoff || curMedia.end != null) && clue && !clue.openForBuzz && !clue.revealed) startTimer();
     }
   });
 
@@ -1082,7 +1214,8 @@ function initMedia() {
       audioEl.play().catch(() => setPausedUI(true));
     }
     setPausedUI(false);
-    if (firstStart && curMedia.end == null && !curMedia.manualCutoff) startTimer();
+    renderClueActions();
+    if (firstStart && curMedia.end == null && !curMedia.manualCutoff && !curMedia.buzzDuringPlayback) startTimer();
     armClipWindow();   // re-arm the cut so a replay stops in the same place
   });
 
@@ -1143,9 +1276,6 @@ function stopTimer() {
 function onTimeUp() {
   if (!clue || clue.resolved) return;
   SFX.timeUp();
-  clue.resolved = true;
-  revealAnswer();
-  toast("Time's up!");
 }
 
 /* ==========================================================================
@@ -1167,14 +1297,18 @@ function splashRound(text, sub) {
 }
 
 function nextRound() {
-  if (S.round === 0) {
+  const next = roundOf(S.round + 1);
+  if (next) {
     snapshot("advance round");
-    S.round = 1;
+    S.round++;
     save();
     renderAll();
-    splashRound(roundOf(1).name, "All values doubled");
-  } else {
+    splashRound(next.name, "Pick a square to begin");
+  } else if (hasFinal()) {
     goToFinal();
+  } else {
+    snapshot("finish the board");
+    showResults();
   }
 }
 
@@ -1183,6 +1317,7 @@ function nextRound() {
    ========================================================================== */
 
 async function goToFinal() {
+  if (!hasFinal()) return;
   let phoneTeams = [];
   if (captainLobby.active) {
     try {
@@ -1343,6 +1478,10 @@ function finishFinal() {
     if (right === true) t.score += w;
     else if (right === false) t.score -= w;
   });
+  showResults();
+}
+
+function showResults() {
   S.phase = "results";
   save();
   document.body.dataset.view = "results";
@@ -1457,7 +1596,15 @@ function closeSettings() {
 function renderSettings() {
   renderScoreEditor();
   renderTeamEditor();
-  renderLayoutEditor();
+  const multipleRounds = GAME.rounds.length > 1;
+  $("#multi-round-settings").classList.toggle("hidden", !multipleRounds);
+  const moveCategories = multipleRounds && selectedVersion !== "custom";
+  $("#layout-editor").classList.toggle("hidden", !moveCategories);
+  $("#layout-count").classList.toggle("hidden", !moveCategories);
+  $("#layout-move-hint").classList.toggle("hidden", !moveCategories);
+  if (moveCategories) renderLayoutEditor();
+  $("#set-goto-final").classList.toggle("hidden", !hasFinal());
+  $("#final-settings").classList.toggle("hidden", !hasFinal());
   renderBoardEditor();
 
   $("#set-timer").checked   = S.settings.timer;
@@ -1470,22 +1617,11 @@ function renderSettings() {
   $("#set-round").value     = S.round;
 
   const turn = $("#set-turn");
-  turn.innerHTML = "";
-  S.teams.forEach((t, i) => {
-    const o = document.createElement("option");
-    o.value = i; o.textContent = t.name;
-    turn.appendChild(o);
-  });
+  turn.setOptions(S.teams.map((team, index) => [index, team.name]));
   turn.value = S.activeTeam;
 
   const fp = $("#set-final-pick");
-  fp.innerHTML = "";
-  GAME.finals.forEach((f, i) => {
-    const o = document.createElement("option");
-    o.value = i;
-    o.textContent = `${f.category} — ${f.q.slice(0, 40)}…`;
-    fp.appendChild(o);
-  });
+  fp.setOptions(GAME.finals.map((final, index) => [index, `${final.category} — ${final.q.slice(0, 40)}…`]));
   fp.value = S.finalIndex;
 }
 
@@ -1560,6 +1696,10 @@ function renderBoardEditor() {
 
   round.values.forEach((val, row) => {
     ids.forEach((id) => {
+      if (row >= clueRows(S.round, id)) {
+        wrap.appendChild(document.createElement("span"));
+        return;
+      }
       const cat = poolById(id);
       const k = key(id, row);
       const isDaily = isDD(S.round, id, row);
@@ -1617,18 +1757,18 @@ function renderLayoutEditor() {
 
 function moveCategory(catId, to) {
   const target = to === "off" ? null : +to;
-  if (target !== null && !colsOf(target).includes(catId) && colsOf(target).length >= MAX_COLS) {
-    return toast(`A board holds at most ${MAX_COLS} categories`);
+  const maxColumns = JEOPARDY_VERSIONS[selectedVersion].maxColumns;
+  if (target !== null && !colsOf(target).includes(catId) && colsOf(target).length >= maxColumns) {
+    return toast(`A board holds at most ${maxColumns} categories`);
   }
   snapshot("move category");
 
   // pull it off both boards, then put it where it was asked for
-  [0, 1].forEach((r) => { S.layout[r] = colsOf(r).filter((id) => id !== catId); });
+  GAME.rounds.forEach((_, r) => { S.layout[r] = colsOf(r).filter((id) => id !== catId); });
   if (target !== null) S.layout[target].push(catId);
 
   // a Daily Double belongs to a board, so re-hide them wherever the columns moved
-  rollDailyDoubles(0);
-  rollDailyDoubles(1);
+  GAME.rounds.forEach((_, index) => rollDailyDoubles(index));
 
   lastBoardShown = null;   // let the new board cascade in
   save();
@@ -1702,15 +1842,17 @@ function initSettings() {
 
   $("#set-open-all").addEventListener("click", () => {
     snapshot("reopen board");
-    colsOf(S.round).forEach((id) =>
-      roundOf(S.round).values.forEach((_, row) => delete S.used[key(id, row)]));
+    colsOf(S.round).forEach((id) => {
+      for (let row = 0; row < clueRows(S.round, id); row++) delete S.used[key(id, row)];
+    });
     save(); renderAll(); renderBoardEditor();
     toast("Every clue is available again");
   });
   $("#set-close-all").addEventListener("click", () => {
     snapshot("clear board");
-    colsOf(S.round).forEach((id) =>
-      roundOf(S.round).values.forEach((_, row) => { S.used[key(id, row)] = true; }));
+    colsOf(S.round).forEach((id) => {
+      for (let row = 0; row < clueRows(S.round, id); row++) S.used[key(id, row)] = true;
+    });
     save(); renderAll(); renderBoardEditor();
   });
 
@@ -1755,7 +1897,7 @@ function initSettings() {
     S.ddHit = {};
     forgetLayout();              // an explicit reset really does reset
     S.layout = defaultLayout();
-    rollDailyDoubles(0); rollDailyDoubles(1);
+    GAME.rounds.forEach((_, index) => rollDailyDoubles(index));
     S.round = 0;
     S.phase = "board";
     lastBoardShown = null;   // let the tiles cascade back in
@@ -1796,6 +1938,7 @@ function initChrome() {
   $("#btn-correct").addEventListener("click", markCorrect);
   $("#btn-wrong").addEventListener("click", markWrong);
   $("#btn-reveal").addEventListener("click", revealAndHold);
+  $("#btn-skip-clue").addEventListener("click", () => closeClue());
   $("#btn-clue-x").addEventListener("click", () => closeClue());
 
   $("#final-lock").addEventListener("click", lockFinalWagers);
@@ -1823,6 +1966,8 @@ function initChrome() {
   helpScrim.addEventListener("click", hideHelp);
 
   document.addEventListener("keydown", (e) => {
+    if ($("#version-dialog").open || document.body.dataset.view === "builder" || $("#board-library").open) return;
+    if (e.target.closest("game-picker") && e.key !== "Escape") return;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     const k = e.key.toLowerCase();
 
@@ -1838,7 +1983,7 @@ function initChrome() {
     if (typing) return;
 
     if (k === "?" || (e.shiftKey && k === "/")) { e.preventDefault(); showHelp(); return; }
-    if (k === "s") { e.preventDefault(); $("#settings").classList.contains("open") ? closeSettings() : openSettings(); return; }
+    if (k === "s" && S) { e.preventDefault(); $("#settings").classList.contains("open") ? closeSettings() : openSettings(); return; }
     if (k === "f") { e.preventDefault(); toggleFullscreen(); return; }
     if (k === "z") { e.preventDefault(); undo(); return; }
     if (k === "+" || k === "=") { e.preventDefault(); applyZoom(uiZoom + ZOOM_STEP); return; }
@@ -1846,6 +1991,7 @@ function initChrome() {
     if (k === "0" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); applyZoom(100, true); return; }
 
     if (!clue) return;
+    if ((k === "enter" || k === " ") && e.target.closest("#clue-layer button")) return;
     if (/^[0-9]$/.test(k)) {
       const seat = k === "0" ? 9 : Number(k) - 1;
       e.preventDefault();
@@ -1920,6 +2066,8 @@ function toggleFullscreen() {
    ========================================================================== */
 
 initSetup();
+initVersions(configureVersion);
+initBoardBuilder();
 initSettings();
 initChrome();
 initMedia();

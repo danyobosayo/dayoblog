@@ -248,28 +248,6 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   margin-bottom: 10px;
 }
 
-.seg {
-  display: inline-flex;
-  padding: 4px;
-  gap: 4px;
-  border-radius: 11px;
-  background: rgba(0,0,0,.35);
-  border: 1px solid rgba(255,255,255,.1);
-}
-.seg button {
-  min-width: 3.9rem;
-  padding: .5em 0;
-  border-radius: 8px;
-  font-weight: 700;
-  color: rgba(255,255,255,.55);
-  transition: all var(--t-fast) var(--ease);
-}
-.seg button:hover { color: #fff; background: rgba(255,255,255,.08); }
-.seg button.on {
-  background: linear-gradient(180deg, var(--gold-lit), var(--gold));
-  color: #2a1b04;
-  box-shadow: 0 4px 12px rgba(216,160,74,.35);
-}
 
 /* --------------------------------------------------------------------------
    Team-tinted rows.
@@ -359,7 +337,7 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
 .opt input[type=checkbox] { accent-color: var(--gold); width: 17px; height: 17px; flex: none; cursor: pointer; }
 .opt-inline { justify-content: space-between; }
 .opt-inline input[type=number],
-.set-field input, .set-field select, .score-editor input, .bonus-row input {
+.set-field input, .score-editor input, .bonus-row input {
   width: 86px;
   padding: .38em .5em;
   border-radius: 7px;
@@ -369,8 +347,7 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   text-align: center;
   transition: border-color var(--t-fast);
 }
-.set-field select { width: 100%; text-align: left; }
-.opt-inline input:focus, .set-field input:focus, .set-field select:focus,
+.opt-inline input:focus, .set-field input:focus,
 .score-editor input:focus, .bonus-row input:focus { border-color: var(--gold); }
 
 #btn-start { width: 100%; }
@@ -464,7 +441,7 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(var(--cols, 6), 1fr);
-  grid-template-rows: minmax(46px, .82fr) repeat(5, 1fr);
+  grid-template-rows: minmax(46px, .82fr) repeat(var(--rows, 5), 1fr);
   gap: var(--gap);
 }
 
@@ -1409,7 +1386,7 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
 @media (max-width: 860px) {
   .view { padding: 10px 12px; }
   .light-column { display: none; }
-  .board { grid-template-rows: minmax(38px, .7fr) repeat(5, 1fr); }
+  .board { grid-template-rows: minmax(38px, .7fr) repeat(var(--rows, 5), 1fr); }
   .cat { font-size: clamp(.44rem, 1.5vw, .7rem); letter-spacing: .02em; }
   .tile .amt { font-size: clamp(.72rem, 3.4vw, 1.4rem); }
   .podium-score { font-size: clamp(1.1rem, 5vw, 1.7rem); }
@@ -1543,25 +1520,6 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   #round-meter .ctx-dot { animation: none; transition: none; }
 }
 
-/* Bencho components use the same surfaces as the rest of the game. */
-#team-count-seg {
-  display: inline-flex;
-  gap: clamp(.25rem, 1vw, .65rem);
-  padding: .4rem;
-  background: #241a15;
-  border-radius: 99px;
-}
-#team-count-seg .mag-chip {
-  position: relative;
-  width: clamp(2rem, 8vw, 3rem);
-  height: clamp(2rem, 8vw, 3rem);
-  color: var(--gold-pale);
-  --fill-slab: #4c3528;
-}
-#team-count-seg .mag-chip:hover { --ly: -2px; --fill-slab: #674734; }
-#team-count-seg .mag-chip[aria-pressed="true"] { --fill-slab: var(--gold-lit); color: #261a13; }
-#team-count-seg .mag-chip:focus-visible { outline: 2px solid var(--gold-lit); outline-offset: 3px; border-radius: 50%; }
-
 .tile:not(.used) { background: #2c211a; box-shadow: none; overflow: visible; }
 .tile:not(.used):hover { background: #2c211a; transform: none; }
 .tile .stk-face {
@@ -1596,7 +1554,7 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #team-count-seg .mag-skin, .tile .stk-face { transition: none; }
+  .tile .stk-face { transition: none; }
   .clue-body .answer-box.show { animation: none; }
 }
 .clue-body .csw-card { align-self: center; flex-shrink: 0; }
@@ -1630,29 +1588,19 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   border-radius: 9px;
   background: var(--gold-lit);
   transform-origin: left;
-  animation: captain-countdown 5s linear forwards;
+  animation: captain-countdown 30s linear forwards;
 }
 .captain-next { display: block; font-size: .82rem; margin-top: .4rem; }
 .captain-next:empty { display: none; }
 @keyframes captain-countdown { to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) {
-  .captain-answer-timer { animation-timing-function: steps(5, end); }
+  .captain-answer-timer { animation-timing-function: steps(30, end); }
 }
 
 /* Host controls and dialogs */
 .setup-actions { display: grid; gap: .7rem; }
 .setup-actions > .btn { min-height: 2.75rem; margin: 0; width: 100%; }
 .setup-actions .captain-lobby { width: 100%; margin: 0; }
-#team-count-seg .mag-chip,
-#team-count-seg .mag-chip:hover {
-  min-width: 0;
-  border-radius: 50%;
-  background: transparent;
-  box-shadow: none;
-}
-#team-count-seg .mag-chip:hover { --ly: 0px; }
-#team-count-seg .mag-chip:disabled { cursor: default; opacity: .78; }
-
 .opt input[type=checkbox] {
   appearance: none;
   display: inline-grid;

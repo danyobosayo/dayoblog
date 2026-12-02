@@ -3,7 +3,7 @@ function category(title, rows) {
   return { title, clues: rows.map(([q, a, note]) => ({ q, a, ...(note ? { note } : {}) })) };
 }
 
-const GAME = {
+const THANKSGIVING_BOARD = {
   rounds: [
     {
       name: "Jeopardy!",

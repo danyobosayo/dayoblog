@@ -52,7 +52,10 @@ const captainLobby = (() => {
         if (!moving && !closing && !started && revision === layoutRevision) syncNames(state);
       } else {
         const current = clue;
-        const remoteClue = current?.openForBuzz && !current.dd && !current.resolved && !current.revealed
+        const rulings = current?.lockedOut.length;
+        const remoteClue = S.phase === "results" && !hasFinal()
+          ? { id: "game-complete", eligible: [], complete: true }
+          : current?.openForBuzz && !current.dd && !current.resolved && !current.revealed
           ? {
               id: current.buzzId,
               eligible: S.teams.flatMap((_, i) =>
@@ -67,6 +70,8 @@ const captainLobby = (() => {
         lastStage = stage;
         if (current && current === clue && result.clue?.id === current.buzzId) {
           for (const i of result.queue) buzzIn(i);
+          // Wait for a poll sent after the last ruling before resuming the clip.
+          if (rulings === current.lockedOut.length) resumeBuzzMusic();
         }
       }
     } catch {
@@ -110,6 +115,8 @@ const captainLobby = (() => {
       }
       const url = new URL("captain.html", base);
       url.searchParams.set("room", room.code);
+      url.searchParams.set("edition", JEOPARDY_VERSIONS[selectedVersion].name);
+      url.searchParams.set("theme", document.documentElement.dataset.theme);
       const qr = qrcode(0, "M");
       qr.addData(url.href);
       qr.make();

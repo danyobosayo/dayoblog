@@ -9,7 +9,10 @@
 <!-- ?v= is a cache buster. Bump it after editing css/js or browsers serve stale files. -->
 <link rel="stylesheet" href="vendor/bencho/context-meter.css">
 <link rel="stylesheet" href="vendor/bencho/game-components.css">
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="versions.css?v=3">
+<link rel="stylesheet" href="controls.css?v=2">
+<link rel="stylesheet" href="builder.css?v=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23221a16'/><text y='72' x='50' text-anchor='middle' font-size='64' font-family='Impact,sans-serif' fill='%23d8a04a'>J</text></svg>">
 </head>
 <body data-view="setup">
@@ -24,46 +27,72 @@
 <!-- ================= SETUP ================= -->
 <section id="view-setup" class="view">
   <div class="setup-card">
-    <div class="setup-logo">
-      <span class="logo-jeop">JEOPARDY!</span>
-      <span class="logo-sub">Thanksgiving Potluck</span>
+    <div class="setup-heading">
+      <div class="setup-logo">
+        <span class="logo-jeop">JEOPARDY!</span>
+        <span class="logo-sub" id="game-version-label">Thanksgiving Potluck</span>
+      </div>
+      <button id="version-settings" class="icon-btn version-trigger" type="button" aria-label="Game setup" title="Game setup" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5l.6 2.2a7.3 7.3 0 0 1 1.6.9l2.2-.6 2.5 4.3-1.6 1.6a7.3 7.3 0 0 1 0 1.8l1.6 1.6-2.5 4.3-2.2-.6a7.3 7.3 0 0 1-1.6.9l-.6 2.2h-5l-.6-2.2a7.3 7.3 0 0 1-1.6-.9l-2.2.6-2.5-4.3 1.6-1.6a7.3 7.3 0 0 1 0-1.8l-1.6-1.6L5.1 6l2.2.6a7.3 7.3 0 0 1 1.6-.9Z"/><circle cx="12" cy="12.8" r="3"/></svg>
+      </button>
     </div>
 
-    <div class="team-count">
-      <span class="field-label">How many teams?</span>
-      <div class="seg" id="team-count-seg" role="group" aria-label="Number of teams">
-        <button type="button" class="mag-chip" data-n="2" aria-pressed="true"><span class="mag-skin">2</span></button>
-        <button type="button" class="mag-chip" data-n="3" aria-pressed="false"><span class="mag-skin">3</span></button>
-        <button type="button" class="mag-chip" data-n="4" aria-pressed="false"><span class="mag-skin">4</span></button>
-        <button type="button" class="mag-chip" data-n="5" aria-pressed="false"><span class="mag-skin">5</span></button>
-        <button type="button" class="mag-chip" data-n="6" aria-pressed="false"><span class="mag-skin">6</span></button>
-        <button type="button" class="mag-chip" data-n="7" aria-pressed="false"><span class="mag-skin">7</span></button>
-        <button type="button" class="mag-chip" data-n="8" aria-pressed="false"><span class="mag-skin">8</span></button>
-        <button type="button" class="mag-chip" data-n="9" aria-pressed="false"><span class="mag-skin">9</span></button>
-        <button type="button" class="mag-chip" data-n="10" aria-pressed="false"><span class="mag-skin">10</span></button>
+    <dialog id="version-dialog" class="version-dialog" aria-labelledby="version-dialog-title">
+      <form method="dialog">
+        <header>
+          <h2 id="version-dialog-title">Game setup</h2>
+          <button class="icon-btn" aria-label="Close game setup">✕</button>
+        </header>
+        <fieldset class="version-list" id="game-versions"><legend>Version</legend></fieldset>
+        <div class="custom-entry hidden" id="custom-entry">
+          <button type="button" class="btn btn-ghost" id="open-board-builder">Build a board</button>
+          <button type="button" class="btn btn-ghost" id="open-board-library">Public boards</button>
+        </div>
+        <div class="picker-field">
+          <span id="setup-theme-label">Theme</span>
+          <game-picker id="setup-theme" label-id="setup-theme-label"></game-picker>
+        </div>
+        <details class="setup-options">
+          <summary>Game options</summary>
+          <div class="opt-grid">
+            <label class="opt"><input type="checkbox" id="opt-timer"><span>Show a clue countdown</span></label>
+            <label class="opt opt-inline">Countdown seconds
+              <input type="number" id="opt-timer-secs" min="5" max="120" step="5" value="20">
+            </label>
+            <label class="opt"><input type="checkbox" id="opt-penalty" checked><span>Wrong answers lose points</span></label>
+            <label class="opt"><input type="checkbox" id="opt-dd" checked><span>Hide Daily Doubles on the board</span></label>
+            <label class="opt"><input type="checkbox" id="opt-sound" checked><span>Sound effects</span></label>
+            <label class="opt"><input type="checkbox" id="opt-freeforall"><span>Strict turns &mdash; only the active team may answer</span></label>
+          </div>
+        </details>
+        <button class="btn btn-primary" id="version-done">Done</button>
+      </form>
+    </dialog>
+
+    <div class="setup-teams">
+      <div class="team-count">
+        <span class="field-label">How many teams?</span>
+        <div class="team-count-grid" id="team-count-seg" role="group" aria-label="Number of teams">
+          <button type="button" class="btn team-count-button" data-n="2" aria-pressed="true">2</button>
+          <button type="button" class="btn team-count-button" data-n="3" aria-pressed="false">3</button>
+          <button type="button" class="btn team-count-button" data-n="4" aria-pressed="false">4</button>
+          <button type="button" class="btn team-count-button" data-n="5" aria-pressed="false">5</button>
+          <button type="button" class="btn team-count-button" data-n="6" aria-pressed="false">6</button>
+          <button type="button" class="btn team-count-button" data-n="7" aria-pressed="false">7</button>
+          <button type="button" class="btn team-count-button" data-n="8" aria-pressed="false">8</button>
+          <button type="button" class="btn team-count-button" data-n="9" aria-pressed="false">9</button>
+          <button type="button" class="btn team-count-button" data-n="10" aria-pressed="false">10</button>
+        </div>
       </div>
+      <div id="team-inputs" class="team-inputs"></div>
     </div>
-
-    <div id="team-inputs" class="team-inputs"></div>
-
-    <details class="setup-options">
-      <summary>Game options</summary>
-      <div class="opt-grid">
-        <label class="opt"><input type="checkbox" id="opt-timer" checked><span>Countdown timer on each clue</span></label>
-        <label class="opt opt-inline">Seconds to answer
-          <input type="number" id="opt-timer-secs" min="5" max="120" step="5" value="20">
-        </label>
-        <label class="opt"><input type="checkbox" id="opt-penalty" checked><span>Wrong answers lose points</span></label>
-        <label class="opt"><input type="checkbox" id="opt-dd" checked><span>Hide Daily Doubles on the board</span></label>
-        <label class="opt"><input type="checkbox" id="opt-sound" checked><span>Sound effects</span></label>
-        <label class="opt"><input type="checkbox" id="opt-freeforall"><span>Strict turns &mdash; only the active team may answer</span></label>
-      </div>
-    </details>
 
     <div class="setup-actions">
       <button id="btn-start" class="btn btn-primary btn-lg">Start Game</button>
-      <button id="captain-open" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="captain-lobby">Open captain lobby</button>
-      <section id="captain-lobby" class="captain-lobby" hidden aria-label="Captain lobby">
+      <button id="captain-open" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="captain-lobby">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg> Open mobile lobby
+      </button>
+      <section id="captain-lobby" class="captain-lobby" hidden aria-label="Mobile lobby">
         <p id="captain-lobby-status" role="status"></p>
         <img id="captain-qr" alt="Scan to join as a team captain">
         <a id="captain-link"></a>
@@ -74,6 +103,56 @@
     <p class="setup-foot">Press <kbd>?</kbd> any time for keyboard shortcuts.</p>
   </div>
 </section>
+
+<section id="view-builder" class="view" aria-labelledby="builder-title">
+  <div class="builder-workspace">
+    <header class="builder-head">
+      <h1 id="builder-title">Custom board</h1>
+      <button type="button" class="btn btn-ghost" id="leave-builder">Back to setup</button>
+    </header>
+    <div class="builder-basics">
+      <label class="builder-field">Game name<input id="builder-name" maxlength="70" value="My Jeopardy game"></label>
+      <label class="builder-field builder-count">Boards<input id="builder-rounds" type="number" min="1" max="4" value="1"></label>
+    </div>
+    <div id="builder-navigation" class="builder-navigation"></div>
+    <div id="builder-round-settings" class="builder-round-settings"></div>
+    <div class="builder-editor">
+      <div id="builder-grid" class="builder-grid" aria-label="Choose a clue to edit"></div>
+      <div id="builder-clue" class="builder-clue"></div>
+    </div>
+    <div id="builder-final"></div>
+    <footer class="builder-footer">
+      <p id="builder-status" role="status"></p>
+      <div class="builder-actions">
+        <button type="button" class="btn btn-ghost" id="builder-public">Save publicly</button>
+        <button type="button" class="btn btn-primary" id="builder-play">Use this board</button>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<dialog id="board-library" class="version-dialog builder-dialog" aria-labelledby="library-title">
+  <form method="dialog">
+    <header>
+      <h2 id="library-title">Public boards</h2>
+      <button class="icon-btn" aria-label="Close public boards">✕</button>
+    </header>
+    <p id="library-status" role="status"></p>
+    <div id="library-results" class="library-results"></div>
+  </form>
+</dialog>
+
+<dialog id="board-publish" class="version-dialog builder-dialog" aria-labelledby="publish-title">
+  <form method="dialog">
+    <header>
+      <h2 id="publish-title">Save this board publicly?</h2>
+      <button class="icon-btn" aria-label="Close publish dialog">✕</button>
+    </header>
+    <p>Anyone can find and play this board, including its answers and uploaded media.</p>
+    <button type="button" class="btn btn-primary" id="confirm-board-publish">Publish board</button>
+    <p id="publish-status" role="status"></p>
+  </form>
+</dialog>
 
 <!-- ================= BOARD ================= -->
 <section id="view-board" class="view">
@@ -143,6 +222,8 @@
       </div>
 
       <p id="clue-text" class="clue-text csw-card"></p>
+      <p id="clue-media-pending" class="media-cover-label hidden">Host plays this clip separately.</p>
+      <img id="clue-image" class="clue-image hidden" alt="">
 
       <!-- audio clip, only shown when a clue defines `media`.
            The YouTube iframe is what produces the sound, so it has to exist —
@@ -157,6 +238,10 @@
           <div class="media-controls" role="group" aria-label="Clip playback">
             <button type="button" class="btn btn-gold btn-sm" id="media-play" data-action="play"><span id="media-play-text">Play clip</span></button>
             <button type="button" class="btn btn-ghost btn-sm" id="media-replay">Replay</button>
+          </div>
+          <div id="media-timing" class="media-timing hidden">
+            <input id="media-seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Clip playback position">
+            <output id="media-clock" for="media-seek">0:00.0 / 0:00.0</output>
           </div>
         </div>
       </div>
@@ -176,6 +261,7 @@
           <button class="btn btn-good" id="btn-correct">Correct <kbd>&crarr;</kbd></button>
           <button class="btn btn-bad" id="btn-wrong">Wrong <kbd>X</kbd></button>
           <button class="btn btn-ghost" id="btn-reveal">Reveal answer <kbd>space</kbd></button>
+          <button class="btn btn-ghost" id="btn-skip-clue">Skip clue</button>
         </div>
       </div>
     </div>
@@ -271,22 +357,23 @@
         <button class="btn btn-sm btn-ghost" id="set-add-team">+ Add team</button>
         <button class="btn btn-sm btn-ghost" id="set-remove-team">− Remove last</button>
       </div>
-      <label class="set-field">Whose turn is it?
-        <select id="set-turn"></select>
-      </label>
+      <div class="set-field picker-field">
+        <span id="set-turn-label">Whose turn is it?</span>
+        <game-picker id="set-turn" label-id="set-turn-label"></game-picker>
+      </div>
     </section>
 
     <section class="set-group">
       <h3>Board</h3>
-      <label class="set-field">Current round
-        <select id="set-round">
-          <option value="0">Round 1 — Jeopardy!</option>
-          <option value="1">Round 2 — Double Jeopardy!</option>
-        </select>
-      </label>
-      <p class="set-hint">Put any category on either board, or take it off entirely. Changes apply straight away &mdash; scores and played squares are kept.</p>
-      <div id="layout-editor" class="layout-editor"></div>
-      <p class="set-hint" id="layout-count"></p>
+      <div id="multi-round-settings">
+        <div class="set-field picker-field">
+          <span id="set-round-label">Current round</span>
+          <game-picker id="set-round" label-id="set-round-label"></game-picker>
+        </div>
+        <p class="set-hint" id="layout-move-hint">Put any category on either board, or take it off entirely. Changes apply straight away &mdash; scores and played squares are kept.</p>
+        <div id="layout-editor" class="layout-editor"></div>
+        <p class="set-hint" id="layout-count"></p>
+      </div>
 
       <p class="set-hint">Tap any square below to flip it between used and available.</p>
       <div id="board-editor" class="board-editor"></div>
@@ -302,6 +389,10 @@
 
     <section class="set-group">
       <h3>Display</h3>
+      <div class="set-field picker-field">
+        <span id="set-theme-label">Theme</span>
+        <game-picker id="set-theme" label-id="set-theme-label"></game-picker>
+      </div>
       <label class="set-field">Interface size
         <span class="zoom-readout" id="zoom-readout">100%</span>
       </label>
@@ -311,8 +402,8 @@
 
     <section class="set-group">
       <h3>Gameplay</h3>
-      <label class="opt"><input type="checkbox" id="set-timer"><span>Countdown timer</span></label>
-      <label class="set-field">Seconds per clue
+      <label class="opt"><input type="checkbox" id="set-timer"><span>Show a clue countdown</span></label>
+      <label class="set-field">Countdown seconds
         <input type="number" id="set-timer-secs" min="5" max="120" step="5">
       </label>
       <label class="opt"><input type="checkbox" id="set-penalty"><span>Wrong answers lose points</span></label>
@@ -322,11 +413,12 @@
       <label class="opt"><input type="checkbox" id="set-autoturn"><span>Correct answer takes control of the board</span></label>
     </section>
 
-    <section class="set-group">
+    <section class="set-group" id="final-settings">
       <h3>Final Jeopardy</h3>
-      <label class="set-field">Question
-        <select id="set-final-pick"></select>
-      </label>
+      <div class="set-field picker-field">
+        <span id="set-final-pick-label">Question</span>
+        <game-picker id="set-final-pick" label-id="set-final-pick-label"></game-picker>
+      </div>
     </section>
 
     <section class="set-group danger">
@@ -362,11 +454,16 @@
 <!-- ================= TOASTS ================= -->
 <div id="toasts" class="toasts" aria-live="polite"></div>
 
-<script src="questions.js?v=35"></script>
+<script src="questions.js?v=36"></script>
+<script src="college-questions.js?v=1"></script>
+<script src="ignite-questions.js?v=3"></script>
+<script src="game-picker.js?v=1"></script>
+<script src="versions.js?v=3"></script>
+<script src="board-builder.js?v=1"></script>
 <script src="sfx.js?v=30"></script>
 <script src="vendor/qr/qrcode.js"></script>
 <script src="captain-config.js?v=31"></script>
-<script src="captain-host.js?v=36"></script>
-<script src="game.js?v=36"></script>
+<script src="captain-host.js?v=38"></script>
+<script src="game.js?v=41"></script>
 </body>
 </html>

@@ -921,10 +921,24 @@ function finishAudioClip() {
   clipStopped = true;
   resumeAfterBuzz = false;
   audioEl.pause();
-  audioEl.currentTime = curMedia.end;
+  // Some hosted MP3s are served without byte ranges. Seeking after the
+  // cutoff can rewind those players. Keep their actual paused position.
+  if (!curMedia.buzzDuringPlayback) audioEl.currentTime = curMedia.end;
+  renderAudioPosition();
   setPausedUI(true);
   if (!clue.openForBuzz) startTimer();
   renderClueActions();
+}
+
+function renderAudioPosition() {
+  const limit = curMedia.buzzDuringPlayback && !clue?.revealed ? curMedia.end : null;
+  const duration = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+  const position = limit == null ? audioEl.currentTime
+    : clipStopped ? limit : Math.min(audioEl.currentTime, limit);
+  const seek = $("#media-seek");
+  seek.max = limit ?? duration;
+  seek.value = position;
+  $("#media-clock").textContent = clipTime(position) + " / " + clipTime(duration);
 }
 
 function armAudioCutoff() {
@@ -1007,6 +1021,7 @@ function playAnswerClip() {
     audioEl.play().catch(() => setPausedUI(true));
   }
   setPausedUI(false);
+  if (audioEl) renderAudioPosition();
 }
 
 function onYtMessage(e) {
@@ -1053,10 +1068,7 @@ function startMedia(media) {
     $("#media-timing").classList.remove("hidden");
     const update = () => {
       if (!audioEl || curMedia !== media) return;
-      const seek = $("#media-seek");
-      seek.max = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
-      seek.value = audioEl.currentTime;
-      $("#media-clock").textContent = clipTime(audioEl.currentTime) + " / " + clipTime(audioEl.duration);
+      renderAudioPosition();
       if (!audioEl.paused && !clipStopped && media.end != null && audioEl.currentTime >= media.end) {
         finishAudioClip();
       }

@@ -958,12 +958,13 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   position: relative; z-index: 2;
   display: flex; flex-direction: column; align-items: center;
   font-family: var(--f-display);
-  font-size: clamp(2.6rem, 11vw, 9rem);
-  line-height: .88;
+  font-size: clamp(2rem, min(11vw, 17svh), 8rem);
+  line-height: 1;
   letter-spacing: .02em;
   transform: skewX(-8deg);
 }
 .dd-text span {
+  padding: .04em .08em .14em;
   background: linear-gradient(180deg, #fff6dd 10%, var(--gold-lit) 45%, var(--gold) 78%, #8f6320);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1029,15 +1030,22 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
 .round-splash {
   position: fixed; inset: 0; z-index: 60;
   display: none; place-items: center;
+  padding: clamp(.875rem, 4vw, 3rem);
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
   background: radial-gradient(circle at 50% 50%, #79533c, #4c3428 55%, #241a15);
 }
 .round-splash.show { display: grid; }
-.round-splash-inner { text-align: center; transform: skewX(-7deg); }
+.round-splash-inner { width: 100%; text-align: center; }
 #round-splash-text {
   display: block;
   font-family: var(--f-display);
-  font-size: clamp(2.6rem, 12vw, 10rem);
-  line-height: .9;
+  font-size: clamp(2rem, min(10vw, 18svh), 8rem);
+  line-height: 1.04;
+  padding: .08em .12em .17em;
+  font-style: italic;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   background: linear-gradient(180deg, #fff6dd 10%, var(--gold-lit) 45%, var(--gold) 78%, #8f6320);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1046,10 +1054,11 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
 }
 .round-splash-sub {
   display: block;
-  margin-top: 16px;
+  margin-top: clamp(.25rem, 1.4svh, 1rem);
   font-family: var(--f-cat);
-  font-size: clamp(.8rem, 2vw, 1.2rem);
-  letter-spacing: .34em;
+  font-size: clamp(.75rem, 2vw, 1.2rem);
+  line-height: 1.35;
+  letter-spacing: .23em;
   text-transform: uppercase;
   color: rgba(255,255,255,.62);
   animation: viewIn 700ms 420ms var(--ease) both;
@@ -1072,7 +1081,9 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   margin-top: 10px;
   font-family: var(--f-display);
   font-size: clamp(2rem, 6vw, 4.4rem);
-  line-height: 1;
+  line-height: 1.09;
+  padding: .04em .1em .12em;
+  overflow-wrap: anywhere;
   transform: skewX(-6deg);
   background: linear-gradient(180deg, #fff6dd, var(--gold-lit) 45%, var(--gold) 80%);
   -webkit-background-clip: text; background-clip: text;
@@ -1154,7 +1165,9 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   margin: 14px 0 30px;
   font-family: var(--f-display);
   font-size: clamp(2rem, 6.5vw, 4.6rem);
-  line-height: 1.02;
+  line-height: 1.09;
+  padding: .04em .1em .12em;
+  overflow-wrap: anywhere;
   transform: skewX(-6deg);
   background: linear-gradient(180deg, #fff6dd, var(--gold-lit) 45%, var(--gold) 80%);
   -webkit-background-clip: text; background-clip: text;

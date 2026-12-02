@@ -234,6 +234,10 @@ function renderSetupTeams() {
 
 function initSetup() {
   renderSetupTeams();
+  initHowToPlay(() => ({
+    double: $("#opt-dd").checked && Boolean(GAME?.rounds.some(round => round.dailyDoubles)),
+    final: Boolean(GAME?.finals.length),
+  }));
 
   $("#team-count-seg").addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-n]");
@@ -502,7 +506,6 @@ function openClue(catId, row, tileEl) {
 
   const data = cat.clues[row];
   const dd = isDD(S.round, catId, row);
-  const previewAudio = data.media?.previewOnly && location.hostname.endsWith(".pages.dev");
 
   clue = {
     catId, row, k, tileEl,
@@ -510,8 +513,8 @@ function openClue(catId, row, tileEl) {
     value: round.values[row],
     q: data.q, a: data.a, note: data.note || "",
     image: data.image || null,
-    media: previewAudio ? null : data.media || null,
-    mediaPending: previewAudio ? "Play this recording on the Air preview." : data.mediaPending ? "Host plays this clip separately." : "",
+    media: data.media || null,
+    mediaPending: data.mediaPending ? "Host plays this clip separately." : "",
     seconds: data.seconds || null,
     dd,
     wager: null,
@@ -894,6 +897,15 @@ let clipArmed = false;   // the window timer has been scheduled
 let clipStopped = false; // the window already ended — don't stop it a second time
 let mediaStarted = false; // the host has pressed play at least once
 let resumeAfterBuzz = false;
+let scrubbingAudio = false;
+
+function audioSource(path) {
+  // The Pages origin doesn't serve MP3 byte ranges. R2 lets browsers seek
+  // without downloading earlier parts of the recording again.
+  return path.startsWith("clips/")
+    ? "https://assets.danielsungsu.kim/jeopardy-audio-v1/" + path.split("/").pop()
+    : path;
+}
 
 function musicHeldForBuzz() {
   return Boolean(curMedia?.buzzDuringPlayback && clue && !clue.dd && clue.buzzed !== null && !clue.resolved);
@@ -934,6 +946,7 @@ function finishAudioClip() {
 }
 
 function renderAudioPosition() {
+  if (scrubbingAudio) return;
   const limit = curMedia.buzzDuringPlayback && !clue?.revealed ? curMedia.end : null;
   const offset = curMedia.answerSrc && clue?.revealed ? curMedia.end : 0;
   const duration = Number.isFinite(audioEl.duration) ? offset + audioEl.duration : offset;
@@ -1025,7 +1038,7 @@ function playAnswerClip() {
   // throwing, and reflect whatever state we actually ended up in.
   else if (audioEl) {
     const audio = audioEl;
-    if (curMedia.answerSrc) audio.src = curMedia.answerSrc;
+    if (curMedia.answerSrc) audio.src = audioSource(curMedia.answerSrc);
     if (audio.paused) {
       audio.play().catch(() => { if (audio === audioEl && audio.paused) setPausedUI(true); });
     }
@@ -1073,8 +1086,9 @@ function startMedia(media) {
     iframe.addEventListener("load", ytListen);
     frame.appendChild(iframe);
   } else {
-    audioEl = new Audio(media.src);
-    audioEl.preload = "auto";
+    audioEl = new Audio();
+    audioEl.preload = "metadata";
+    audioEl.src = audioSource(media.src);
     $("#media-timing").classList.remove("hidden");
     const update = () => {
       if (!audioEl || curMedia !== media) return;
@@ -1128,7 +1142,8 @@ function stopMedia() {
   clipTimer = null;
   clipArmed = clipStopped = mediaStarted = false;
   resumeAfterBuzz = false;
-  if (audioEl) { audioEl.pause(); audioEl.src = ""; audioEl = null; }
+  scrubbingAudio = false;
+  if (audioEl) { audioEl.pause(); audioEl.removeAttribute("src"); audioEl.load(); audioEl = null; }
   $("#media-frame").innerHTML = "";   // unloading the iframe stops YouTube
   $("#clue-media").classList.remove("show", "paused");
   $("#media-timing").classList.add("hidden");
@@ -1170,11 +1185,30 @@ function setPausedUI(paused) {
 }
 
 function initMedia() {
-  $("#media-seek").addEventListener("input", event => {
-    if (audioEl && Number.isFinite(audioEl.duration)) {
-      const seek = event.target;
-      audioEl.currentTime = Number(seek.value) - Number(seek.min);
+  const seek = $("#media-seek");
+  seek.addEventListener("input", () => {
+    if (!audioEl) return;
+    scrubbingAudio = true;
+    $("#media-clock").textContent = clipTime(Number(seek.value)) + " / " + clipTime(Number(seek.max));
+  });
+  seek.addEventListener("change", () => {
+    scrubbingAudio = false;
+    if (!audioEl || !Number.isFinite(audioEl.duration)) return;
+    const position = Number(seek.value);
+    if (!seek.disabled) {
+      audioEl.currentTime = position - Number(seek.min);
+      if (curMedia.answerSrc && !clue?.revealed && clipStopped && position < curMedia.end) {
+        clipStopped = false;
+        setPausedUI(true);
+        renderClueActions();
+      }
     }
+    renderAudioPosition();
+  });
+  seek.addEventListener("pointercancel", () => {
+    if (!scrubbingAudio || !audioEl) return;
+    scrubbingAudio = false;
+    renderAudioPosition();
   });
   // Works for both kinds. For YouTube this doubles as the rescue button when
   // the browser refuses to autoplay the iframe.
@@ -1984,7 +2018,7 @@ function initChrome() {
   helpScrim.addEventListener("click", hideHelp);
 
   document.addEventListener("keydown", (e) => {
-    if ($("#version-dialog").open || document.body.dataset.view === "builder" || $("#board-library").open) return;
+    if ($("#version-dialog").open || $("#play-guide").open || document.body.dataset.view === "builder" || $("#board-library").open) return;
     if (e.target.closest("game-picker") && e.key !== "Escape") return;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     const k = e.key.toLowerCase();

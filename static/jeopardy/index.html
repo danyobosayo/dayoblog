@@ -9,10 +9,11 @@
 <!-- ?v= is a cache buster. Bump it after editing css/js or browsers serve stale files. -->
 <link rel="stylesheet" href="vendor/bencho/context-meter.css">
 <link rel="stylesheet" href="vendor/bencho/game-components.css">
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 <link rel="stylesheet" href="versions.css?v=3">
 <link rel="stylesheet" href="controls.css?v=3">
 <link rel="stylesheet" href="builder.css?v=1">
+<link rel="stylesheet" href="how-to-play.css?v=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23221a16'/><text y='72' x='50' text-anchor='middle' font-size='64' font-family='Impact,sans-serif' fill='%23d8a04a'>J</text></svg>">
 </head>
 <body data-view="setup">
@@ -100,9 +101,152 @@
       <button id="btn-resume" class="btn btn-ghost hidden">Resume saved game</button>
     </div>
 
-    <p class="setup-foot">Press <kbd>?</kbd> any time for keyboard shortcuts.</p>
+    <div class="setup-resources">
+      <button id="open-play-guide" class="btn btn-ghost btn-sm" type="button" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M9 20h6m-3-3v3m-1.7-12.7 4.9 3.2-4.9 3.2Z"/></svg>
+        How to play
+      </button>
+      <p class="setup-foot">Press <kbd>?</kbd> any time for keyboard shortcuts.</p>
+    </div>
   </div>
 </section>
+
+<dialog id="play-guide" class="play-guide" aria-labelledby="play-guide-title">
+  <div class="guide-frame">
+    <header class="guide-header">
+      <h2 id="play-guide-title">How to play</h2>
+      <button type="button" class="icon-btn" id="guide-close" aria-label="Close how to play">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div id="guide-slides" aria-live="polite" aria-atomic="true">
+      <section class="guide-slide" hidden>
+        <div class="guide-copy">
+          <h3>Join your team</h3>
+          <p>Choose one person to buzz for your team. If you're using phones, that person scans the host's QR code to join.</p>
+        </div>
+        <svg class="guide-art" viewBox="0 0 480 296" aria-hidden="true">
+          <ellipse cx="242" cy="246" rx="182" ry="15" class="guide-shadow"/>
+          <g class="guide-line" transform="translate(48 77)">
+            <circle cx="43" cy="34" r="19"/><circle cx="101" cy="48" r="15"/>
+            <path d="M7 105v-9c0-20 15-33 36-33s36 13 36 33v9H7Zm78 0h46v-8c0-16-12-27-28-27-10 0-18 4-23 11"/>
+            <path d="M19 125h91" class="guide-seam"/>
+          </g>
+          <g transform="rotate(-9 315 140)">
+            <rect x="245" y="36" width="139" height="211" rx="22" class="guide-panel" />
+            <path d="M297 56h35m-32 171h29" class="guide-line"/>
+            <rect x="264" y="72" width="101" height="120" rx="10" class="guide-floor"/>
+            <g class="guide-line guide-gold" stroke-width="5">
+              <path d="M282 104V91h13m39 0h13v13m0 53v13h-13m-39 0h-13v-13"/>
+              <path d="M298 112h11v11h-11Zm22 0h11v11h-11Zm-22 22h11v11h-11Zm25 7h8m-9-9h3"/>
+            </g>
+            <path class="guide-scan" d="M281 130h67"/>
+          </g>
+          <path d="m410 85 13-11m-9 27 18-2M213 61l-8-13" class="guide-line guide-gold"/>
+        </svg>
+      </section>
+      <section class="guide-slide" hidden>
+        <div class="guide-copy">
+          <h3>Pick a clue</h3>
+          <p>When it's your team's turn, choose a category and a dollar value. Listen to the clue or watch the screen.</p>
+        </div>
+        <svg class="guide-art" viewBox="0 0 480 296" aria-hidden="true">
+          <ellipse cx="235" cy="251" rx="184" ry="15" class="guide-shadow"/>
+          <g transform="translate(66 33)">
+            <rect width="331" height="211" rx="20" class="guide-panel"/>
+            <path d="M17 64h297" class="guide-line guide-seam"/>
+            <path d="M34 38h59m43 0h59m42 0h59" class="guide-line guide-gold"/>
+            <g class="guide-floor">
+              <rect x="24" y="81" width="80" height="47" rx="8"/><rect x="126" y="81" width="80" height="47" rx="8"/><rect x="228" y="81" width="80" height="47" rx="8"/>
+              <rect x="24" y="144" width="80" height="47" rx="8"/><rect x="228" y="144" width="80" height="47" rx="8"/>
+            </g>
+            <g class="guide-pick">
+              <rect x="126" y="144" width="80" height="47" rx="8" class="guide-accent"/>
+              <text x="166" y="174" text-anchor="middle" class="guide-amount guide-ink">$400</text>
+            </g>
+          </g>
+          <path d="m238 209 11 56 12-18 20-2z" class="guide-paper"/>
+          <path d="m222 203 5 8m21-14-2 8" class="guide-line guide-gold"/>
+        </svg>
+      </section>
+      <section class="guide-slide" hidden>
+        <div class="guide-copy">
+          <h3>Buzz, then answer</h3>
+          <p>Buzz when you know the answer. Wait for the host to call your team, then say it out loud.</p>
+        </div>
+        <svg class="guide-art" viewBox="0 0 480 296" aria-hidden="true">
+          <ellipse cx="235" cy="250" rx="166" ry="15" class="guide-shadow"/>
+          <path d="M119 208h242v22c0 12-10 21-22 21H141c-12 0-22-9-22-21z" class="guide-panel"/>
+          <ellipse cx="240" cy="207" rx="122" ry="20" class="guide-floor"/>
+          <path d="M161 198v-17c0-38 34-61 79-61s79 23 79 61v17" class="guide-accent"/>
+          <ellipse cx="240" cy="198" rx="79" ry="15" class="guide-accent"/>
+          <path d="M185 165c12-17 31-25 56-25" class="guide-line guide-button-shine"/>
+          <g class="guide-line guide-gold guide-signal">
+            <path d="M240 53V28m-50 47-19-19m119 19 19-19"/>
+            <path d="m145 108-22-9m212 9 22-9"/>
+          </g>
+        </svg>
+      </section>
+      <section class="guide-slide" hidden>
+        <div class="guide-copy">
+          <h3>Score points</h3>
+          <p>A right answer earns points. The host will tell you if a wrong answer loses points. The team with the most points wins.</p>
+        </div>
+        <svg class="guide-art" viewBox="0 0 480 296" aria-hidden="true">
+          <ellipse cx="241" cy="247" rx="180" ry="15" class="guide-shadow"/>
+          <path d="M71 242v-57h98v57m20 0V151h102v91m20 0v-73h98v73" class="guide-panel"/>
+          <path d="M86 204h68m54-34h65m55 18h65" class="guide-line guide-seam"/>
+          <circle cx="120" cy="225" r="6" class="guide-floor"/><circle cx="240" cy="206" r="6" class="guide-accent"/><circle cx="361" cy="213" r="6" class="guide-floor"/>
+          <g class="guide-score">
+            <rect x="160" y="51" width="160" height="65" rx="11" class="guide-accent"/>
+            <path d="m224 114 16 15 16-15" class="guide-accent"/>
+            <text x="240" y="94" text-anchor="middle" class="guide-amount guide-ink guide-score-number">+$400</text>
+          </g>
+          <path d="m127 82-15-7m227 8 15-7m-115-38V23" class="guide-line guide-gold"/>
+        </svg>
+      </section>
+      <section class="guide-slide" data-rule="double" hidden>
+        <div class="guide-copy">
+          <h3>Daily Double</h3>
+          <p>Only the team that picked the clue can answer. Choose how many points to risk before you see the clue.</p>
+        </div>
+        <svg class="guide-art" viewBox="0 0 480 296" aria-hidden="true">
+          <ellipse cx="249" cy="248" rx="174" ry="15" class="guide-shadow"/>
+          <g transform="rotate(-12 169 149)">
+            <rect x="67" y="91" width="207" height="116" rx="15" class="guide-panel"/>
+            <path d="M95 128h78m-78 25h63m-63 24h46" class="guide-line guide-seam"/>
+          </g>
+          <g class="guide-wager">
+            <rect x="201" y="80" width="204" height="126" rx="16" class="guide-accent"/>
+            <text x="305" y="159" text-anchor="middle" class="guide-amount guide-ink guide-score-number">WAGER</text>
+          </g>
+          <path d="m197 53-12-14m71 19 9-15m161 132 19 4m-24 13 11 12" class="guide-line guide-gold"/>
+        </svg>
+      </section>
+      <section class="guide-slide" data-rule="final" hidden>
+        <div class="guide-copy">
+          <h3>Final Jeopardy</h3>
+          <p>After you see the category, choose how many points to risk. Then write down one secret answer for your team.</p>
+        </div>
+        <svg class="guide-art" viewBox="0 0 480 296" aria-hidden="true">
+          <ellipse cx="247" cy="248" rx="175" ry="15" class="guide-shadow"/>
+          <rect x="106" y="49" width="268" height="160" rx="16" class="guide-panel"/>
+          <path d="M127 78h224m-193 27h159" class="guide-line guide-seam"/>
+          <path class="guide-card" d="M135 147h211v100H135z"/>
+          <path d="M160 177h162m-162 22h162m-162 22h100" class="guide-line guide-ink guide-seam"/>
+          <path d="m238 190 22 12 29-29" class="guide-line guide-gold guide-pencil-mark"/>
+          <path d="m305 198 14-8 73-88-15-12-73 88z" class="guide-accent"/>
+          <path d="m305 198 14-8-15-12zm67-102 16 13" class="guide-line guide-ink"/>
+        </svg>
+      </section>
+    </div>
+    <footer class="guide-nav" aria-label="Slideshow controls">
+      <button type="button" class="btn btn-ghost" id="guide-prev">Back</button>
+      <span class="guide-counter" id="guide-counter"></span>
+      <button type="button" class="btn btn-primary" id="guide-next" autofocus>Next</button>
+    </footer>
+  </div>
+</dialog>
 
 <section id="view-builder" class="view" aria-labelledby="builder-title">
   <div class="builder-workspace">
@@ -456,7 +600,7 @@
 
 <script src="questions.js?v=36"></script>
 <script src="college-questions.js?v=1"></script>
-<script src="ignite-questions.js?v=4"></script>
+<script src="ignite-questions.js?v=5"></script>
 <script src="game-picker.js?v=1"></script>
 <script src="versions.js?v=3"></script>
 <script src="board-builder.js?v=1"></script>
@@ -464,6 +608,7 @@
 <script src="vendor/qr/qrcode.js"></script>
 <script src="captain-config.js?v=31"></script>
 <script src="captain-host.js?v=38"></script>
-<script src="game.js?v=42"></script>
+<script src="how-to-play.js?v=1"></script>
+<script src="game.js?v=43"></script>
 </body>
 </html>

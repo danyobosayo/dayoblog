@@ -195,9 +195,9 @@
 }
 
 @media (max-width: 34rem) {
-  .guide-faq { padding: .85rem .75rem .5rem; }
+  .guide-faq { gap: .5rem; padding: .65rem .75rem .35rem; }
   .guide-questions { grid-template-columns: minmax(0, 1fr); }
-  .guide-questions > div { padding-block: .5rem; }
+  .guide-questions > div { padding-block: .3rem; }
   .guide-questions dt { margin-bottom: .2rem; font-size: .95rem; }
   .guide-questions dd { line-height: 1.38; }
 }

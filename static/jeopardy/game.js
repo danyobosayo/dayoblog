@@ -748,7 +748,10 @@ function renderClueActions() {
   $("#btn-reveal").classList.toggle("hidden", clue?.revealed);
   $("#btn-skip-clue").textContent = clue?.revealed ? "Back to board" : "Skip clue";
   const held = musicHeldForBuzz();
-  $("#media-play").disabled = held || Boolean(curMedia?.buzzDuringPlayback && clipStopped && !clue?.revealed);
+  const awaitingReveal = clipStopped && !clue?.revealed;
+  const play = $("#media-play");
+  play.disabled = held || Boolean(curMedia?.buzzDuringPlayback && awaitingReveal);
+  play.classList.toggle("awaiting-reveal", Boolean(curMedia?.answerSrc && awaitingReveal));
   $("#media-replay").disabled = held;
   $("#media-seek").disabled = held;
 }
@@ -932,13 +935,16 @@ function finishAudioClip() {
 
 function renderAudioPosition() {
   const limit = curMedia.buzzDuringPlayback && !clue?.revealed ? curMedia.end : null;
-  const duration = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
-  const position = limit == null ? audioEl.currentTime
+  const offset = curMedia.answerSrc && clue?.revealed ? curMedia.end : 0;
+  const duration = Number.isFinite(audioEl.duration) ? offset + audioEl.duration : offset;
+  const total = curMedia.answerSrc ? limit ?? duration : duration;
+  const position = limit == null ? offset + audioEl.currentTime
     : clipStopped ? limit : Math.min(audioEl.currentTime, limit);
   const seek = $("#media-seek");
+  seek.min = offset;
   seek.max = limit ?? duration;
   seek.value = position;
-  $("#media-clock").textContent = clipTime(position) + " / " + clipTime(duration);
+  $("#media-clock").textContent = clipTime(position) + " / " + clipTime(total);
 }
 
 function armAudioCutoff() {
@@ -1017,8 +1023,12 @@ function playAnswerClip() {
   if (curMedia.type === "youtube") { ytCommand("playVideo"); ytPaused = false; }
   // play() rejects if a pause lands mid-request; swallow it rather than
   // throwing, and reflect whatever state we actually ended up in.
-  else if (audioEl && audioEl.paused) {
-    audioEl.play().catch(() => setPausedUI(true));
+  else if (audioEl) {
+    const audio = audioEl;
+    if (curMedia.answerSrc) audio.src = curMedia.answerSrc;
+    if (audio.paused) {
+      audio.play().catch(() => { if (audio === audioEl && audio.paused) setPausedUI(true); });
+    }
   }
   setPausedUI(false);
   if (audioEl) renderAudioPosition();
@@ -1081,6 +1091,10 @@ function startMedia(media) {
     audioEl.addEventListener("pause", () => { if (curMedia === media) clearTimeout(clipTimer); });
     audioEl.addEventListener("ended", () => {
       if (curMedia !== media) return;
+      if (media.answerSrc && !clipStopped && !clue?.revealed) {
+        finishAudioClip();
+        return;
+      }
       setPausedUI(true);
       if (clue && !clue.openForBuzz && !clue.revealed) startTimer();
     });
@@ -1118,6 +1132,7 @@ function stopMedia() {
   $("#media-frame").innerHTML = "";   // unloading the iframe stops YouTube
   $("#clue-media").classList.remove("show", "paused");
   $("#media-timing").classList.add("hidden");
+  $("#media-seek").min = 0;
   $("#media-seek").max = 0;
   $("#media-seek").value = 0;
   $("#media-clock").textContent = "0:00.0 / 0:00.0";
@@ -1156,7 +1171,10 @@ function setPausedUI(paused) {
 
 function initMedia() {
   $("#media-seek").addEventListener("input", event => {
-    if (audioEl && Number.isFinite(audioEl.duration)) audioEl.currentTime = Number(event.target.value);
+    if (audioEl && Number.isFinite(audioEl.duration)) {
+      const seek = event.target;
+      audioEl.currentTime = Number(seek.value) - Number(seek.min);
+    }
   });
   // Works for both kinds. For YouTube this doubles as the rescue button when
   // the browser refuses to autoplay the iframe.
@@ -1202,7 +1220,7 @@ function initMedia() {
     const firstStart = !mediaStarted;
     clearTimeout(clipTimer);
     clipArmed = false;
-    clipStopped = false;
+    clipStopped = Boolean(curMedia.answerSrc && clue?.revealed);
     mediaStarted = true;
 
     if (curMedia.type === "youtube") {

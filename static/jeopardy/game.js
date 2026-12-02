@@ -576,7 +576,7 @@ function scheduleClueFit() {
     if (!clue || !body.clientHeight) return;
 
     const prompt = $("#clue-text");
-    const fits = () => body.scrollHeight <= body.clientHeight + 1;
+    const fits = () => body.scrollHeight <= body.clientHeight;
     prompt.style.fontSize = "";
     if (fits()) return;
 
@@ -616,6 +616,7 @@ function showClueBody() {
   $("#answer-box").classList.remove("show");
 
   body.classList.add("show");
+  body.scrollTop = 0;
   clue.openForBuzz = !clue.media || Boolean(clue.media.buzzDuringPlayback);
   startMedia(clue.media);
   renderBuzzRow();

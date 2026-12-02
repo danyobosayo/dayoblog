@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="versions.css?v=3">
 <link rel="stylesheet" href="controls.css?v=3">
 <link rel="stylesheet" href="builder.css?v=1">
-<link rel="stylesheet" href="how-to-play.css?v=1">
+<link rel="stylesheet" href="how-to-play.css?v=2">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23221a16'/><text y='72' x='50' text-anchor='middle' font-size='64' font-family='Impact,sans-serif' fill='%23d8a04a'>J</text></svg>">
 </head>
 <body data-view="setup">
@@ -151,22 +151,24 @@
           <p>When it's your team's turn, choose a category and a dollar value. Listen to the clue or watch the screen.</p>
         </div>
         <svg class="guide-art" viewBox="0 0 480 296" aria-hidden="true">
-          <ellipse cx="235" cy="251" rx="184" ry="15" class="guide-shadow"/>
-          <g transform="translate(66 33)">
-            <rect width="331" height="211" rx="20" class="guide-panel"/>
-            <path d="M17 64h297" class="guide-line guide-seam"/>
-            <path d="M34 38h59m43 0h59m42 0h59" class="guide-line guide-gold"/>
-            <g class="guide-floor">
-              <rect x="24" y="81" width="80" height="47" rx="8"/><rect x="126" y="81" width="80" height="47" rx="8"/><rect x="228" y="81" width="80" height="47" rx="8"/>
-              <rect x="24" y="144" width="80" height="47" rx="8"/><rect x="228" y="144" width="80" height="47" rx="8"/>
-            </g>
-            <g class="guide-pick">
-              <rect x="126" y="144" width="80" height="47" rx="8" class="guide-accent"/>
-              <text x="166" y="174" text-anchor="middle" class="guide-amount guide-ink">$400</text>
-            </g>
+          <ellipse cx="240" cy="250" rx="179" ry="13" class="guide-shadow"/>
+          <rect x="58" y="40" width="364" height="195" rx="17" class="guide-panel"/>
+          <g class="guide-floor">
+            <rect x="75" y="57" width="100" height="43" rx="6"/><rect x="190" y="57" width="100" height="43" rx="6"/><rect x="305" y="57" width="100" height="43" rx="6"/>
+            <rect x="75" y="110" width="100" height="47" rx="6"/><rect x="190" y="110" width="100" height="47" rx="6"/><rect x="305" y="110" width="100" height="47" rx="6"/>
+            <rect x="75" y="168" width="100" height="47" rx="6"/><rect x="305" y="168" width="100" height="47" rx="6"/>
           </g>
-          <path d="m238 209 11 56 12-18 20-2z" class="guide-paper"/>
-          <path d="m222 203 5 8m21-14-2 8" class="guide-line guide-gold"/>
+          <g text-anchor="middle" class="guide-board-label">
+            <text x="125" y="84">BIBLE</text><text x="240" y="84">MUSIC</text><text x="355" y="84">SPORTS</text>
+          </g>
+          <g text-anchor="middle" class="guide-amount guide-board-value">
+            <text x="125" y="142">$200</text><text x="240" y="142">$200</text><text x="355" y="142">$200</text>
+            <text x="125" y="200">$400</text><text x="355" y="200">$400</text>
+          </g>
+          <g class="guide-pick">
+            <rect x="190" y="168" width="100" height="47" rx="6" class="guide-accent"/>
+            <text x="240" y="200" text-anchor="middle" class="guide-amount guide-ink">$400</text>
+          </g>
         </svg>
       </section>
       <section class="guide-slide" hidden>
@@ -238,6 +240,29 @@
           <path d="m305 198 14-8 73-88-15-12-73 88z" class="guide-accent"/>
           <path d="m305 198 14-8-15-12zm67-102 16 13" class="guide-line guide-ink"/>
         </svg>
+      </section>
+      <section class="guide-slide guide-faq" hidden>
+        <div class="guide-copy">
+          <h3>Common questions</h3>
+        </div>
+        <dl class="guide-questions">
+          <div>
+            <dt>What if I forget to answer in question form?</dt>
+            <dd>Start with “Who is…?” or “What is…?” The host may give a reminder before enforcing the rule.</dd>
+          </div>
+          <div>
+            <dt>Can I try again if I get it wrong?</dt>
+            <dd>Usually no. If the host allows a retry with penalties on, getting it right earns back the points you lost. A second miss doubles the loss.</dd>
+          </div>
+          <div>
+            <dt>Can I buzz on a clue another team picked?</dt>
+            <dd>Yes. In open buzzing, the fastest team goes first. Picking lets you choose a strong category and gives you any Daily Double you find.</dd>
+          </div>
+          <div>
+            <dt>What does “In the queue” mean?</dt>
+            <dd>Another team buzzed before you. Keep your phone open and wait for the host to call your team.</dd>
+          </div>
+        </dl>
       </section>
     </div>
     <footer class="guide-nav" aria-label="Slideshow controls">

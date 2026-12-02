@@ -270,9 +270,7 @@ function configureVersion() {
   resume.classList.toggle("hidden", !saved?.teams);
   if (saved?.teams) resume.textContent = `Resume saved game (${saved.teams.map(team => team.name).join(" vs ")})`;
 
-  const roundSelect = $("#set-round");
-  roundSelect.replaceChildren();
-  GAME?.rounds.forEach((round, index) => roundSelect.add(new Option(round.name, index)));
+  $("#set-round").setOptions(GAME.rounds.map((round, index) => [index, round.name]));
 }
 
 async function startNewGame() {
@@ -1501,22 +1499,11 @@ function renderSettings() {
   $("#set-round").value     = S.round;
 
   const turn = $("#set-turn");
-  turn.innerHTML = "";
-  S.teams.forEach((t, i) => {
-    const o = document.createElement("option");
-    o.value = i; o.textContent = t.name;
-    turn.appendChild(o);
-  });
+  turn.setOptions(S.teams.map((team, index) => [index, team.name]));
   turn.value = S.activeTeam;
 
   const fp = $("#set-final-pick");
-  fp.innerHTML = "";
-  GAME.finals.forEach((f, i) => {
-    const o = document.createElement("option");
-    o.value = i;
-    o.textContent = `${f.category} — ${f.q.slice(0, 40)}…`;
-    fp.appendChild(o);
-  });
+  fp.setOptions(GAME.finals.map((final, index) => [index, `${final.category} — ${final.q.slice(0, 40)}…`]));
   fp.value = S.finalIndex;
 }
 
@@ -1856,6 +1843,7 @@ function initChrome() {
 
   document.addEventListener("keydown", (e) => {
     if ($("#version-dialog").open) return;
+    if (e.target.closest("game-picker") && e.key !== "Escape") return;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     const k = e.key.toLowerCase();
 

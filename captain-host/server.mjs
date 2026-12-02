@@ -10,7 +10,9 @@ const allowedOrigin = process.env.CAPTAIN_ALLOWED_ORIGIN;
 const databaseURL = process.env.CAPTAIN_DATABASE_URL;
 let database;
 if (databaseURL) {
-  const url = new URL(databaseURL);
+  let url;
+  try { url = new URL(databaseURL); }
+  catch { throw new Error("Invalid captain database configuration."); }
   if (
     bind !== "127.0.0.1" || url.hostname !== "127.0.0.1" ||
     !["postgres:", "postgresql:"].includes(url.protocol) ||

@@ -61,3 +61,19 @@ per-lobby host and captain tokens and a version check to commit concurrent
 actions without dropping seats, buzzes, wagers or drafts. The function
 accepts the production Pages origin and eight-hour lobby expiry is enforced
 on reads. The host browser still controls the board and scores.
+
+## Private origin for Cloudflare Tunnel
+
+Run `npm ci --omit=dev` in `captain-host` on the origin. Set
+`CAPTAIN_BIND=127.0.0.1`, `CAPTAIN_ALLOWED_ORIGIN=https://dayoblog.pages.dev`
+and `CAPTAIN_DATABASE_URL` to the local PostgreSQL database using the
+dedicated `captain_service` login. Keep the database URL in a permissioned
+service environment file. Grant the login access only to the
+`captain_rooms` table. For an RLS-enabled table, allow that role through a
+policy and grant its required table operations.
+
+Route `/captain-api/` and `/healthz` through Cloudflare Tunnel. The health
+endpoint checks database access when persistence is configured. Keep the
+Pages API setting pointed to its current origin until the tunnel, public
+CORS and lobby flows pass rehearsal. The Node service uses PostgreSQL row
+locks to persist concurrent lobby updates and retain lobbies across restarts.

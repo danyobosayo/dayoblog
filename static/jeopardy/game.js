@@ -535,10 +535,6 @@ function zoomFromTile(tileEl, done) {
   const layer = $("#clue-layer");
   const card = $("#clue-card");
   const opening = clue;
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-  const padX = Math.min(60, width * .04);
-  const padY = Math.min(40, height * .05);
 
   $("#clue-body").classList.remove("show");
   $("#dd-splash").classList.remove("show");
@@ -547,10 +543,6 @@ function zoomFromTile(tileEl, done) {
   $("#timer-strip").style.display = "none";
 
   card.classList.remove("animating");
-  card.style.left = padX + "px";
-  card.style.top = padY + "px";
-  card.style.width = (width - padX * 2) + "px";
-  card.style.height = (height - padY * 2) + "px";
   card.style.setProperty("--clue-travel", clueTravelMs + "ms");
 
   layer.classList.add("open");
@@ -574,13 +566,45 @@ function zoomFromTile(tileEl, done) {
   });
 }
 
+let clueFitFrame;
+
+function scheduleClueFit() {
+  if (clueFitFrame != null) return;
+  clueFitFrame = requestAnimationFrame(() => {
+    clueFitFrame = null;
+    const body = $("#clue-body");
+    if (!clue || !body.clientHeight) return;
+
+    const prompt = $("#clue-text");
+    const fits = () => body.scrollHeight <= body.clientHeight + 1;
+    prompt.style.fontSize = "";
+    if (fits()) return;
+
+    // Use the largest size that fits with the host controls and answer in view.
+    let largest = parseFloat(getComputedStyle(prompt).fontSize);
+    let smallest = Math.min(largest, parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.125);
+    prompt.style.fontSize = smallest + "px";
+    if (!fits()) return; // The clue stays readable and the card can scroll.
+
+    while (largest - smallest > .5) {
+      const size = (smallest + largest) / 2;
+      prompt.style.fontSize = size + "px";
+      if (fits()) smallest = size;
+      else largest = size;
+    }
+    prompt.style.fontSize = smallest + "px";
+  });
+}
+
 function showClueBody() {
   const body = $("#clue-body");
   $("#clue-cat").textContent = clue.cat;
   $("#clue-val").textContent = clue.dd
     ? "DAILY DOUBLE · " + money(clue.wager || 0)
     : "$" + clue.value.toLocaleString();
-  $("#clue-text").textContent = clue.q;
+  const prompt = $("#clue-text");
+  prompt.style.fontSize = "";
+  prompt.textContent = clue.q;
   $("#clue-media-pending").textContent = clue.mediaPending;
   $("#clue-media-pending").classList.toggle("hidden", !clue.mediaPending);
   const image = $("#clue-image");
@@ -756,6 +780,7 @@ function renderClueActions() {
   play.classList.toggle("awaiting-reveal", Boolean(curMedia?.answerSrc && awaitingReveal));
   $("#media-replay").disabled = held;
   $("#media-seek").disabled = held;
+  scheduleClueFit();
 }
 
 /* --- resolving -------------------------------------------------------- */
@@ -2075,17 +2100,11 @@ function initChrome() {
     if (k === " ") { e.preventDefault(); revealAndHold(); return; }
   });
 
-  // keep the expanded clue card sized correctly if the window changes
-  window.addEventListener("resize", () => {
-    const card = $("#clue-card");
-    if (!clue || !card.classList.contains("full")) return;
-    const W = window.innerWidth, H = window.innerHeight;
-    const padX = Math.min(60, W * 0.04), padY = Math.min(40, H * 0.05);
-    card.style.left = padX + "px";
-    card.style.top = padY + "px";
-    card.style.width = (W - padX * 2) + "px";
-    card.style.height = (H - padY * 2) + "px";
-  });
+  const clueLayout = new ResizeObserver(scheduleClueFit);
+  for (const el of $$("#clue-body, #clue-image, #clue-media, #answer-box, .clue-controls")) {
+    clueLayout.observe(el);
+  }
+  document.fonts?.ready.then(scheduleClueFit);
 
   // any first interaction unlocks audio
   document.addEventListener("pointerdown", () => SFX.unlock(), { once: true });
@@ -2109,8 +2128,7 @@ function applyZoom(pct, announce) {
   if (range) range.value = uiZoom;
   try { localStorage.setItem(ZOOM_KEY, uiZoom); } catch (e) { /* private mode */ }
 
-  // the expanded clue card is sized in pixels, so re-fit it after a resize
-  window.dispatchEvent(new Event("resize"));
+  scheduleClueFit();
   if (announce) toast(`Interface size ${label}`);
 }
 

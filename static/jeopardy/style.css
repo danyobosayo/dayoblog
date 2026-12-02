@@ -366,6 +366,7 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
 
 .clue-card {
   position: absolute;
+  inset: min(40px, 5vh) min(60px, 4vw);
   display: flex; flex-direction: column;
   border: 1px solid var(--stage-line);
   border-radius: var(--surface-radius);
@@ -413,6 +414,8 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   border-bottom: 1px solid rgba(255,255,255,.13);
 }
 .clue-cat {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--f-cat);
   font-size: clamp(.72rem, 1.5vw, 1.1rem);
   font-weight: 600;
@@ -435,6 +438,7 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   line-height: 1.32;
   text-align: center;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 /* --- audio / video clip --- */
@@ -519,6 +523,7 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   font-style: italic;
 }
 .answer-note:empty { display: none; }
+.answer-text, .answer-note, .final-clue-text { overflow-wrap: anywhere; }
 
 /* --- timer --- */
 .timer-strip {
@@ -1022,7 +1027,6 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
 }
 
 @media (max-width: 560px) {
-  .team-inputs { grid-template-columns: 1fr; }
   .clue-actions .btn { flex: 1; font-size: .82rem; padding: .55em .6em; }
   .clue-actions kbd { display: none; }
 }
@@ -1043,6 +1047,8 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   .podium-score { font-size: 1.3rem; }
   .board-footer { min-height: 0; }
   .turn-hint { font-size: .7rem; }
+  .clue-body.show { padding-block: .65rem; }
+  .clue-meta { padding-bottom: .4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1205,19 +1211,7 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   white-space: nowrap;
 }
 .team-row.captain-joined { border-color: color-mix(in srgb, var(--tc) 55%, transparent); }
-.team-row.captain-joined {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  row-gap: .15rem;
-}
-.team-row.captain-joined .swatch { grid-row: span 2; }
 .team-row.captain-joined .captain-seat-status { grid-column: 2; }
-
-.team-row:has(.captain-seat-move:not([hidden])) {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  row-gap: .3rem;
-}
 .captain-seat-move:not([hidden]) {
   grid-column: 2;
   display: flex;

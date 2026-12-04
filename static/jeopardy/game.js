@@ -392,12 +392,9 @@ function renderBoard() {
 
 function renderTurnHint(exhausted) {
   const hint = $("#turn-hint");
-  if (exhausted) {
-    hint.innerHTML = "Board cleared!";
-  } else {
-    const t = S.teams[S.activeTeam];
-    hint.innerHTML = t ? `Board control: <b>${escapeHtml(t.name)}</b>` : "";
-  }
+  const team = exhausted ? null : S.teams[S.activeTeam];
+  hint.classList.toggle("hidden", !team);
+  hint.innerHTML = team ? `Board control: <b>${escapeHtml(team.name)}</b>` : "";
 }
 
 function escapeHtml(s) {

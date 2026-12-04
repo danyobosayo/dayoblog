@@ -54,7 +54,6 @@ function initVersions(onVersionChange) {
   function selectVersion() {
     const version = JEOPARDY_VERSIONS[selectedVersion];
     document.querySelector("#game-version-label").textContent = version.board?.title || version.name;
-    document.title = version.board?.title || `${version.name} Jeopardy`;
     document.querySelector("#custom-entry").classList.toggle("hidden", selectedVersion !== "custom");
     versionList.querySelectorAll("input").forEach(input => { input.checked = input.value === selectedVersion; });
     applyTheme(themeForVersion());

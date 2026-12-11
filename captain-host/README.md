@@ -38,6 +38,9 @@ Timed finish-the-lyric clues open buzzers when the clip pauses.
 
 ## Permanent projector URL
 
+> Historical: this Render setup predates the home-server deployment below
+> and is no longer what the public board uses.
+
 The repository's Render Blueprint defines one free Docker web service. Connect
 it to the repository in Render to get an HTTPS `onrender.com` address. Open
 `/jeopardy/` on that address for the projector. The QR code uses that same
@@ -49,18 +52,28 @@ captain lobby polls the service during play. A restart or a redeploy clears
 in-memory lobbies, so pause deploys during a game and start a new lobby if the
 service has restarted.
 
-## Production on Supabase
+## Production on the home server
 
 Use https://dayoblog.pages.dev/jeopardy/ for the projector. The board and
-captain page share the API endpoint in the public captain config script.
-The standalone Node server remains available for LAN rehearsals.
+captain page are static files on Cloudflare Pages. On that host they send
+captain requests to `https://jeopardy.danielsungsu.kim/captain-api/`, set in
+`static/jeopardy/captain-config.js`. Any other host, including LAN
+rehearsals, uses `/captain-api/` on its own origin.
 
-The dedicated Potluck Jeopardy project keeps lobby state in a table that
-only the Edge Function's service role can access. The function uses
-per-lobby host and captain tokens and a version check to commit concurrent
-actions without dropping seats, buzzes, wagers or drafts. The function
-accepts the production Pages origin and eight-hour lobby expiry is enforced
-on reads. The host browser still controls the board and scores.
+That address is a Cloudflare Tunnel to the Node server in this folder, running
+on the home server (the M2 Air). The server keeps lobby state in the Air's
+local PostgreSQL database. The earlier Supabase Edge Function version is
+retired and its project is paused, so resuming that project does nothing
+for the live game.
+
+Phones and buzzers therefore need the Air powered on and awake, home Internet,
+the tunnel connector, the captain service and its database. If any one is
+down, the board still loads, but the host page shows "Captain lobby
+unavailable" and phones cannot join. A Cloudflare error 1033 or 530 at the
+API address means the tunnel has no running connector. The host can still run
+the game with the host controls alone. Check
+`https://jeopardy.danielsungsu.kim/healthz` before an event and rehearse
+with two phones on cellular data.
 
 ## Private origin for Cloudflare Tunnel
 
@@ -77,6 +90,8 @@ endpoint checks database access when persistence is configured. Keep the
 Pages API setting pointed to its current origin until the tunnel, public
 CORS and lobby flows pass rehearsal. The Node service uses PostgreSQL row
 locks to persist concurrent lobby updates and retain lobbies across restarts.
+Eight-hour lobby expiry applies. The host browser still controls the board
+and scores.
 
 ## Custom board library
 

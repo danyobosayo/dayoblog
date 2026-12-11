@@ -1110,13 +1110,13 @@ body[data-view="results"] #view-results { display: flex; animation: viewIn var(-
   border-radius: 9px;
   background: var(--gold-lit);
   transform-origin: left;
-  animation: captain-countdown 30s linear forwards;
+  animation: captain-countdown 10s linear forwards;
 }
 .captain-next { display: block; font-size: .82rem; margin-top: .4rem; }
 .captain-next:empty { display: none; }
 @keyframes captain-countdown { to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) {
-  .captain-answer-timer { animation-timing-function: steps(30, end); }
+  .captain-answer-timer { animation-timing-function: steps(10, end); }
 }
 
 /* Host controls and dialogs */

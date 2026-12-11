@@ -10,7 +10,7 @@ and copies joined names to the board. Any empty seat can still use the host
 controls. Captains can reload their current tab to reconnect.
 
 The server records one buzz per seat per clue in arrival order. The host page
-polls every 300 ms and keeps the ruling controls. The five-second bar is visual.
+polls every 300 ms and keeps the ruling controls. The ten-second answer bar is visual and never rules for the host.
 An incorrect ruling advances to the next eligible team, and revealing the
 answer closes buzzes. Daily Doubles stay with the wagering team.
 

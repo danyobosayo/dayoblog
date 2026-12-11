@@ -1,6 +1,6 @@
 /* PT’s Ignite board. Spelling prompts keep the word on the host card until reveal. */
 const IGNITE_BOARD = {
-  revision: "pt-2026-12-02",
+  revision: "pa-2026-12-11",
   rounds: [{
     name: "Ignite Jeopardy!",
     values: [200, 400, 600, 800, 1000],
@@ -13,7 +13,7 @@ const IGNITE_BOARD = {
           {"q": "This was the name of the tax collector who climbed a tree to see Jesus.", "a": "Who is Zacchaeus?"},
           {"q": "According to Genesis 12, Abram set out for this land after leaving Haran.", "a": "What is Canaan?"},
           {"q": "Apostle Paul wrote this many books in the Bible.", "a": "What are 13 books?"},
-          {"q": "This was the title of PT’s sermon last week.", "a": "What is In the Room, But Not in the Kingdom?"},
+          {"q": "This was the title of PA’s sermon last week.", "a": "What is The Savior Who Took Our Place?"},
         ],
       },
       {

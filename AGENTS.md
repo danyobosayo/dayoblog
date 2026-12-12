@@ -16,7 +16,7 @@ The **Sermons** section (`content/sermons/*.md`) is **not authored in this repo*
 file is a **verbatim copy** of a sermon note kept in the user's Obsidian vault:
 
 ```
-/Users/dayo/Library/Mobile Documents/iCloud~md~obsidian/Documents/matcha milk tea/2 - General Notes/Sermons
+/Users/dayo/Library/Mobile Documents/iCloud~md~obsidian/Documents/matcha milk tea/020 Faith/Sermons
 ```
 
 That vault folder is the **source of truth**. The user writes sermon notes there

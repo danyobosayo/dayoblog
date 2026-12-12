@@ -10,7 +10,7 @@ sermon notes the user keeps in their Obsidian vault. The vault is the **source o
 truth**; this repo is downstream. New sermons are written in the vault first, then
 copied here so Hugo can publish them.
 
-- **Vault (source):** `/Users/dayo/Library/Mobile Documents/iCloud~md~obsidian/Documents/matcha milk tea/2 - General Notes/Sermons`
+- **Vault (source):** `/Users/dayo/Library/Mobile Documents/iCloud~md~obsidian/Documents/matcha milk tea/020 Faith/Sermons`
 - **Repo (dest):** `content/sermons/`
 
 Files are copied with **no transformation** — same filename, same front matter, same

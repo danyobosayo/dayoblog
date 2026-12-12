@@ -1,15 +1,17 @@
 ---
-title: Trusting God with my Miracles
+title: "Trusting God with my Miracles"
 date: 2025-04-20
+series: "Regen church Easter service"
+passage: ""
+preacher: ""
 tags:
   - regen
   - sin
   - gospel
   - obedience
+draft: false
 ---
-#### series: Regen church Easter service 
 
-verse: 
 ## What is Easter about?
 It's not about our kids. Not about the bunny, candy, festivities, or whatever. Yeah it's exciting, but that's to make it memorable for the young ones. As you get older, you'll begin to understand the true meaning of Easter which is the resurrection of our savior and creator and Lord Jesus Christ. 
 ## How we know Jesus not only walked the Earth, but is truly our savior?

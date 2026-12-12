@@ -1,10 +1,12 @@
 ---
-title: The Separation that Secured it All - Good Friday 2026
+title: "The Separation that Secured it All - Good Friday 2026"
 date: 2026-04-03
-tags:
+series: "Good Friday Service 2026"
+passage: "Matthew 27:46"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Good Friday Service 2026
-#### verse: Matthew 27:46
 
 ## Main Idea:
 Don't remember the death of Jesus but thr sacrificial death or Jesus. 
@@ -19,4 +21,4 @@ Jesus was completely **abandoned** so that we would not be. Jesus being 100% God
 Jesus was condemned and rejected, that we would be accepted by God.
 Let's look at verses Matthew 27:39-40, where people were ridiculing and mocking Jesus. These people were threatening and agitating God to make a showing of his power. But choosing to stay on the cross and suffer, Jesus conveyed his love for us and of this world. The only one that was to deserve acceptance was Jesus. But he knowingly rejected it to pass it on to us. That anyone who follows and believes in Jesus would be accepted. 
 ## Jesus Secured God's Purpose
-Jesus faced the darkness so that *we* could be the light into the world. Jesus was oppositional. He acted against the ways of man. He enters suffering, and doesn't avoid it. He does so and fills the crowd with awe: "Surely this man is the Son of God". And this should be a major encouragement to us that if Jesus was so radical that people couldn't have a shred of doubt of his identity, we can do the minimum. The minimum of shining this same light into the darkness. Into those who have yet to know or come to accept the light that is Jesus Christ. 
+Jesus faced the darkness so that *we* could be the light into the world. Jesus was oppositional. He acted against the ways of man. He enters suffering, and doesn't avoid it. He does so and fills the crowd with awe: "Surely this man is the Son of God". And this should be a major encouragement to us that if Jesus was so radical that people couldn't have a shred of doubt of his identity, we can do the minimum. The minimum of shining this same light into the darkness. Into those who have yet to know or come to accept the light that is Jesus Christ.

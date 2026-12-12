@@ -1,8 +1,13 @@
 ---
-title: God's Will
+title: "God's Will"
 date: 2025-10-17
-tags:
+series: ""
+passage: ""
+preacher: ""
+tags: []
+draft: false
 ---
+
 ## God's will starts with trust
 - Proverbs 3:5-6
 - And this applies to all decisions, no matter how big or small

@@ -1,14 +1,17 @@
 ---
-title: Resting in the Unknown
+title: "Resting in the Unknown"
 date: 2025-02-16
+series: "Anchored in hope, rising in faith"
+passage: "Daniel 7:15-28"
+preacher: ""
 tags:
   - aihrif
   - peace
   - knowledge
   - faithfulness
+draft: false
 ---
-#### series: Anchored in hope, rising in faith 
-#### verse: Daniel 7:15-28 
+
 ## Context:
 - A man receives a direct vision from God. 
 - The 'ancient of days' executes judgment. 

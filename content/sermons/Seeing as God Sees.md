@@ -1,15 +1,18 @@
 ---
-title: Seeing as God Sees
+title: "Seeing as God Sees"
 date: 2025-04-06
+series: "The God who remembers"
+passage: "Exodus 2:1-10"
+preacher: ""
 tags:
   - tgwr
   - purpose
   - content
   - comparison
   - perspective
+draft: false
 ---
-#### series: The God who remembers 
-#### verse: Exodus 2:1-10 
+
 ## Context:
 - The story of Moses' birth. His mother hid him in the reeds and the Phaoroh's daughter decides to spare his life. She names him Moses because she, "*Drew him out of the water*"
 - Admist a chaos for the Israelites, the mother of Moses sees it differently.

@@ -1,10 +1,13 @@
 ---
-title: Living Unshaken in Shaken Circumstances
+title: "Living Unshaken in Shaken Circumstances"
 date: 2026-03-15
-tags:
+series: "Receiving God's Light"
+passage: "Matthew 2:1-15"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Receiving God's Light
-#### verse: Matthew 2:1-15
+
 The Christmas story. And if we focus on verse 10, we can find joy in shaken experiences when we can see that God continues to guide our lives.
 ## Introduction:
 We live in a world that often shakes us. Meaning that we experience uncertainty, hardships, and unhappiness.
@@ -23,4 +26,4 @@ Before they had even met mary or Jesus, they were joyful and ready. They were ov
 
 They were being guided by God, but most importantly they pursued it. They listened to God's call. They allowed themselves to be led by God. Hold fast to the idea that God is constantly guiding and leading us. God's word reveals us our path and helps us make the decisions we need to make. God is not guiding us through symbols, stars, and things of this nature. But instead he gave us his only Son, Jesus Christ. 
 
-> Reflecting the light of Christ means to live unshaken lives. That we would hold on to the truth of God and pursue him no matter the circumstance. That the way we carry ourselves would reflect the light of Christ to those around us. To our family, friends, neighbors, coworkers, strangers, everyone. 
+> Reflecting the light of Christ means to live unshaken lives. That we would hold on to the truth of God and pursue him no matter the circumstance. That the way we carry ourselves would reflect the light of Christ to those around us. To our family, friends, neighbors, coworkers, strangers, everyone.

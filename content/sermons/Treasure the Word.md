@@ -1,15 +1,18 @@
 ---
-title: Treasure the Word
+title: "Treasure the Word"
 date: 2024-12-15
+series: "Psalm for suffering"
+passage: "Psalm 119"
+preacher: ""
 tags:
   - pfs
   - comfort
   - discipline
   - bible
   - obedience
+draft: false
 ---
-#### series: Psalm for suffering 
-#### verse: Psalm 119 
+
 the longest verse in the bible. It's the written account of David and his devout faith. 
 ## Main Idea:
 People want to make the "best" choice for themselves such as "what should we eat?". But this created stress in our lives. But what's a decision that we can **never** forget. It brings joy, peace, stability. 
@@ -23,4 +26,4 @@ I mean honestly I would find that pretty difficult. Therefore it is essential th
 ## Why is it so difficult to treasure the Word?
 Today's societal climate makes reading in general, but also specifically the bible, an immense struggle. We are so immersed in a culture of instant gratification. I really have to immerse myself in the word of God and absorb and be mindful of it. This is where we should derive our joy. 
 
->The commandments aren't rules that prohibit us from doing things. It gives us a blueprint of leading a life of joy, comfort? and stability. 
+>The commandments aren't rules that prohibit us from doing things. It gives us a blueprint of leading a life of joy, comfort? and stability.

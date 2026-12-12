@@ -1,11 +1,14 @@
 ---
-title: Failure Before Power
+title: "Failure Before Power"
 date: 2025-04-27
+series: "The God who remembers"
+passage: "Exodus 4:18-31"
+preacher: ""
 tags:
   - tgwr
+draft: false
 ---
-#### series: The God who remembers
-#### verse: Exodus 4:18-31
+
 We see that Moses stumbles and fails before he was used by God. 
 ## Main Idea:
 We often create a narrative presumptuously, and we have a pride to protect that notion. And this can unfortunately lead us to stubbornly miss out on **opportunity**. But to avoid this, we have to **fail**. Failure often comes first, but God's power will follow succintly after.

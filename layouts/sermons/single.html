@@ -4,6 +4,13 @@
     {{ partial "docs/title.html" . }}
   </h1>
   {{ partial "docs/post-meta" . }}
+  {{- $details := slice -}}
+  {{- with .Params.series }}{{ $details = $details | append (printf "Series: %s" .) }}{{ end -}}
+  {{- with .Params.passage }}{{ $details = $details | append (printf "Passage: %s" .) }}{{ end -}}
+  {{- with .Params.preacher }}{{ $details = $details | append (printf "Preacher: %s" .) }}{{ end -}}
+  {{- with $details }}
+  <p class="sermon-details">{{ delimit . " · " }}</p>
+  {{- end }}
   <div class="book-post-content">
     {{- .Content -}}
   </div>

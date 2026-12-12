@@ -1,11 +1,15 @@
 ---
-title: Does the Word of God Matter?
+title: "Does the Word of God Matter?"
 date: 2025-09-10
+series: "EPIC: Rooted in God"
+passage: ""
+preacher: ""
 tags:
   - epic
   - bible
+draft: false
 ---
-#### series: EPIC: Rooted in God
+
 ## Main Idea:
 Obviously yes, but how can we prove it?
 It anchors our life in the truth and gives us an outline of how to represent Jesus.

@@ -1,10 +1,12 @@
 ---
-title: Staking Our Lives on Jesus
+title: "Staking Our Lives on Jesus"
 date: 2025-12-28
-tags:
+series: ""
+passage: "Matthew 14:22-33"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: 
-#### verse: Matthew 14:22-33
 
 ## Introduction:
 Pastor Jin opens with a heartfelt and honest reflection over himself. "Am I a good husband? A good father? Am I doing a good job at church?". And it's served as a reminder that it is human nature to worry and have our lives shaken. But in these moments, it's that much more important to place our weight and burden on to a source that is stable and reliable.

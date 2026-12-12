@@ -1,14 +1,17 @@
 ---
-title: Three Foundations for a Satisfied Life
+title: "Three Foundations for a Satisfied Life"
 date: 2025-06-22
+series: ""
+passage: "Exodus 13:1-22"
+preacher: ""
 tags:
   - satisfaction
   - purpose
   - discernment
   - discipline
+draft: false
 ---
-#### series: 
-#### verse: Exodus 13:1-22
+
 ## Main Idea:
 Today we will look at spiritual practices that aren't just helpful, but foundational to a joyful and satisfying Christian life. It will shape you to live faithfully and wisefully, even in times of uncertainty.
 ## Context:
@@ -18,4 +21,4 @@ Found in verse 2, God says to mose, "Consecrate to me all the firstborn...". Thi
 ## Foundation #2: The Rhythm that goes to the Son
 Verse 10 shows a yearly practice of eating unleavened bread with the purpose of remembering what God has done for them. Note that unleavened bread, in the old testament, symbolizes **purity** and **freedom of sin**. This wasn't supposed to just be a ritualistic tradition that occurs every year. Rather, a way of life that's **rhythmic** and *reminds us of Jesus' actions*. Make this a life-long commitment. Make it your utmost priority to attend worship service every week. It will provide you a rhythm of renewal and repentance. It will keep your heart rooted in the Word. On the other end, when you don't attend, you are prioritizing other things over God. And consequently, you will slowly forget about the wonderful truth.
 ## Foundation #3: The way is by the Spirit
-Verse 21-22 conveys that God wasn't just with them during the journey, but he was there **before the journey began**. God is preparing everything for you. Our role in our lives is not to chart the course, but just to follow and trust in God's plan. Build a rhythm of daily prayer grounded in the Word of God. This will help you to **align your heart** with God's heart, and will help you discern how God is working/moving in your life. 
+Verse 21-22 conveys that God wasn't just with them during the journey, but he was there **before the journey began**. God is preparing everything for you. Our role in our lives is not to chart the course, but just to follow and trust in God's plan. Build a rhythm of daily prayer grounded in the Word of God. This will help you to **align your heart** with God's heart, and will help you discern how God is working/moving in your life.

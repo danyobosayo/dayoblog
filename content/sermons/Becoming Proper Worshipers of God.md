@@ -1,12 +1,15 @@
 ---
-title: Becoming Proper Worshipers of God
+title: "Becoming Proper Worshipers of God"
 date: 2025-01-05
+series: "Anchored in hope, rising in faith"
+passage: "Daniel 1:1-21"
+preacher: ""
 tags:
   - aihrif
   - conformity
+draft: false
 ---
-#### series: Anchored in hope, rising in faith
-#### verse: Daniel 1:1-21
+
 ## Main Idea:
 In order for us to regain true joy, we must first earnestly strive for the restoration of worship. 
 Joy begins with proper worship. 

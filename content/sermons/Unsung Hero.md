@@ -1,6 +1,9 @@
 ---
-title: Unsung Hero
+title: "Unsung Hero"
 date: 2025-05-18
+series: "guest speaker"
+passage: "1 Samuel 14:1-15"
+preacher: ""
 tags:
   - guest
   - epic
@@ -8,9 +11,9 @@ tags:
   - control
   - discipline
   - sacrifice
+draft: false
 ---
-#### series: guest speaker 
-#### verse: 1 Samuel 14:1-15 
+
 In the verse, we find a character named Jonathan who was courageous because of his unwaivering faith in God. But there is another character, the nameless armor bearer. He was a key factor in Jonathan's success.
 ## Main idea:
 The **unsung hero** is someone who receives little attention but has contributed much to the success of a team. Park Jisung is a good example of a player on Manchester United that humbly assists others.

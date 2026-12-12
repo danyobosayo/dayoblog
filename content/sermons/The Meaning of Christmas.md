@@ -1,12 +1,16 @@
 ---
-title: The Meaning of Christmas
+title: "The Meaning of Christmas"
 date: 2024-12-25
+series: ""
+passage: "Luke 1:26-56"
+preacher: ""
 tags:
   - christmas
   - promise
+draft: false
 ---
+
 #### guest speaker: Pastor Myung 
-#### verse: Luke 1:26-56 
 ## Main Idea:
 The meaning of **Christmas**:
 1. It's the day that God showed us mercy.

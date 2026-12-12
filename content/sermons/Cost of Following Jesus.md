@@ -1,14 +1,17 @@
 ---
-title: Cost of Following Jesus
+title: "Cost of Following Jesus"
 date: 2025-04-16
+series: "epic large group"
+passage: "Luke 9:57-62"
+preacher: ""
 tags:
   - epic
   - sacrifice
   - calling
+draft: false
 ---
-#### series: epic large group
+
 #### speaker: pastor young
-#### verse: Luke 9:57-62
 ## To follow Jesus, we have to be willing to sacrifice
 As seen within these verses, a man wants to follow Jesus, but has **important** things to do such as saying good bye to his family or burying his father. And yet Jesus calls him to drop everything and still follow him.
 It is difficult to **make a promise** to Jesus that you will follow him earnestly. You have to be ready and willing to sacrifice everything that you desire to carry out his plan. 

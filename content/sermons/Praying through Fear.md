@@ -1,13 +1,16 @@
 ---
-title: Praying through Fear
+title: "Praying through Fear"
 date: 2024-10-20
+series: "Psalm for suffering"
+passage: "Psalm 3"
+preacher: ""
 tags:
   - pfs
   - fear
   - prayer
+draft: false
 ---
-#### series: Psalm for suffering
-#### verse: Psalm 3 
+
 ## Context: 
 David is old and he's being chased by thousands of people. His life is crumbling around him. King David commited adultery and murdered her husband and did a lot of other wrongs. 
 Fear is not a negative emotion by itself. It can have positive effects. 
@@ -34,4 +37,4 @@ Take a look at verse 4.
 When youre afraid and have anxieties, forget yourself and focus on others. Move away fron yourself and start loving others in your community. 
 Do not give up on trusting in God. Focus on being a blessing others, because you will find yourself to be blessed as well.
 ## Prayer
-Father we cofness that weare fragile anxious fearful people. So Good we thank you for reminding us of the truth that you are a caring loving trustworthy God. Hello us to identify the source of our worries and that we would place our identity in yoh so that our feelings and thogughts wiuld not control us. But instead we can choose to have confidence in God and his poeer as we've seen in the life of Jesus christ. Strengthen us to be a blessing to others and forget more about ourselves so we can expeirence the freedom from our fears snd anxieties. Thank you for being a faithful God that always keeps his promises. 
+Father we cofness that weare fragile anxious fearful people. So Good we thank you for reminding us of the truth that you are a caring loving trustworthy God. Hello us to identify the source of our worries and that we would place our identity in yoh so that our feelings and thogughts wiuld not control us. But instead we can choose to have confidence in God and his poeer as we've seen in the life of Jesus christ. Strengthen us to be a blessing to others and forget more about ourselves so we can expeirence the freedom from our fears snd anxieties. Thank you for being a faithful God that always keeps his promises.

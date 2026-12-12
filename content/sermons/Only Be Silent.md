@@ -1,10 +1,13 @@
 ---
-title: Only Be Silent
+title: "Only Be Silent"
 date: 2025-06-29
-tags:
+series: ""
+passage: "Exodus 14:1-14"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: 
-#### verse: Exodus 14:1-14
+
 ## Context: 
 The Israelites had just fled Egypt through the leadership of Moses, but they are being chased down by Pharaoh and his guards. The situation turns for the worst when the Israelites find themselves pinned against the coast of the Red Sea. 
 ## Prelude: 

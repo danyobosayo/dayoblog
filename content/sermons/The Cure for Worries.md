@@ -1,6 +1,9 @@
 ---
-title: The Cure for Worries
+title: "The Cure for Worries"
 date: 2024-09-15
+series: "Acting in grace together"
+passage: "James 4:13-17"
+preacher: ""
 tags:
   - agt
   - worry
@@ -8,9 +11,9 @@ tags:
   - faithfulness
   - grace
   - community
+draft: false
 ---
-#### series: Acting in grace together 
-#### verse: James 4:13-17 
+
 ## Main Idea:
 Do not be arrogant. Don't boast about tomorrow. Don't talk about doing this or that, just do it. Whatever God wills you to do, just take action. 
 
@@ -40,4 +43,4 @@ When we put God into our daily picture and say "Lord I don't know, help me"
 - Without a community, we can't remember the truth that our lives are because of God's grace. 
 - No human on Earth is holy. We don't pray in every moment, we skip reading the bible,etc.
 - Surround yourself with fellow stewards that will serve as reminders and encouragements for this truth. 
-- May you continuously feel the blessings from God to empower you to be a blessing onto others. 
+- May you continuously feel the blessings from God to empower you to be a blessing onto others.

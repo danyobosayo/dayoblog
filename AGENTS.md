@@ -21,9 +21,23 @@ file is a **verbatim copy** of a sermon note kept in the user's Obsidian vault:
 
 That vault folder is the **source of truth**. The user writes sermon notes there
 during/after service, then they are copied into `content/sermons/` so Hugo can publish
-them. The copy is 1:1 — same filename, same front matter (`title`, `date`, `tags`,
-`#### series:`, `#### verse:`), same body. The only file that is *not* mirrored is
-`content/sermons/_index.md`, which carries Hugo menu config and is managed here.
+them. The copy is 1:1: same filename, same front matter, same body. Sermon notes use these
+properties, matching the vault's `170 System/Templates/sermon template.md`:
+
+```yaml
+title: "Sermon title"
+date: 2026-12-06
+series: ""
+passage: ""
+preacher: ""
+tags: []
+draft: true
+```
+
+`layouts/sermons/single.html` shows series, passage and preacher under the date.
+Notes with `draft: true` are never copied, because this repository is public; when a
+published note is marked draft, the sync removes its copy. The only file that is *not*
+mirrored is `content/sermons/_index.md`, which carries Hugo menu config and is managed here.
 
 ### Keeping it in sync
 

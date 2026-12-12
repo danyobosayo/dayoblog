@@ -1,13 +1,16 @@
 ---
-title: The Life Giving Effect of God's Welcome
+title: "The Life Giving Effect of God's Welcome"
 date: 2023-08-20
+series: "An inviting God"
+passage: "Genesis 2:16-17"
+preacher: ""
 tags:
   - aig
   - control
   - trust
+draft: false
 ---
-#### series: An inviting God 
-#### verse: Genesis 2:16-17 
+
 ## Main Idea: 
 Human souls were not made to bear outcomes. We are not in control of the way things turn out. But God does. 
 

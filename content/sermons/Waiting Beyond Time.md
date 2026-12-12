@@ -1,13 +1,16 @@
 ---
-title: Waiting Beyond Time
+title: "Waiting Beyond Time"
 date: 2025-03-23
+series: "Counter Cultural Convictions"
+passage: "Daniel 12:1-13"
+preacher: ""
 tags:
   - ccc
   - patience
   - discipline
+draft: false
 ---
-#### series:  Counter Cultural Convictions 
-#### verse: Daniel 12:1-13 
+
 ## Main Idea:
 Most people have what is called [[Time Anxiety]]. But time is a gift. Hold firmly to God's sovereignty, **trust** in his plan. We need to have the courage to wait beyond time. What does this mean?
 ## Why is time so valuable?
@@ -18,7 +21,4 @@ Waiting shifts our identity into people of **holiness** rather than **hopelessne
 ## How are we to be people that wait beyond time?
 Waiting isn't an obstacle, it's not an obstruction. It's an *opportunity* to look forward to and feel excited about because it's a chance for us to show our piety. 
 ***Remember God's providence and promises*** 
-It's not about the circumstance we find ourselves in. It's about who we are and who is behind us, which is God, and he promises us an eternal inheritance. 
-
-
-
+It's not about the circumstance we find ourselves in. It's about who we are and who is behind us, which is God, and he promises us an eternal inheritance.

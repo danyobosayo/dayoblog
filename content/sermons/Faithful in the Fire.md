@@ -1,13 +1,16 @@
 ---
-title: Faithful in the Fire
+title: "Faithful in the Fire"
 date: 2025-01-19
+series: "Steadfast faith"
+passage: "Daniel 3"
+preacher: ""
 tags:
   - sf
   - transformation
   - suffering
+draft: false
 ---
-#### series: Steadfast faith
-#### verse: Daniel 3
+
 Shadrach, Meshach, and Abednego are cast into the fire for not worshipping Nevuchadnezzar's idol. They survive through the power of Jesus Christ. 
 ## Main Idea:
 We are human. We have fears of failure and an expectation of loss. We all live in **fire**.
@@ -20,4 +23,4 @@ Through an encountering with Him. Recognize his presence and in his divine prote
 ## What do we do to hold on to these convictions.
 Focus on the "fourth man" and not on the fire/heat. Be confident and focused on God. Recognize that God is constantly walking with us in every step of our journey.
 ## Prayer
-Father as you have lead your son to suffer with us. I pray that this truth be so REAL in our hearts and our lives. This truth would be so valuable that we would give our life and everything for you. That we would not be shaken by the values of this world but instead believe in your words and walk in a way that is pleasing to you. Make this genuine as we meditate together in the suffering of our Lord and savior Jesus Christ. Convict our hearts and draw us closer to you that we may leave this place today transformed and conformed in your likeness. 
+Father as you have lead your son to suffer with us. I pray that this truth be so REAL in our hearts and our lives. This truth would be so valuable that we would give our life and everything for you. That we would not be shaken by the values of this world but instead believe in your words and walk in a way that is pleasing to you. Make this genuine as we meditate together in the suffering of our Lord and savior Jesus Christ. Convict our hearts and draw us closer to you that we may leave this place today transformed and conformed in your likeness.

@@ -1,6 +1,9 @@
 ---
-title: Security in Suffering
+title: "Security in Suffering"
 date: 2024-11-03
+series: "Psalm for Suffering"
+passage: "Psalms 16"
+preacher: ""
 tags:
   - pfs
   - gluttony
@@ -8,9 +11,9 @@ tags:
   - fellowship
   - community
   - content
+draft: false
 ---
-#### series: Psalm for Suffering 
-#### verse: Psalms 16 
+
 ## Context:
 David calls out to God for refuge because he has been experiencing and dealing with various problems such as being a murderer and adulterer, and also because of the sins of others such as those that seek to end his life. But note that David isn't asking for an **immediate solution**. Not a refuge in the sense of freedom of his problems, rather a **security** amidst danger. A refuge/security that cannot be shaken. 
 ## Why do we need security that cannot be shaken?

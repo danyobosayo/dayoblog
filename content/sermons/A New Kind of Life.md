@@ -1,10 +1,12 @@
 ---
-title: A New Kind of Life
+title: "A New Kind of Life"
 date: 2026-05-10
-tags:
+series: "Reflecting His Light"
+passage: "John 3:1-15"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Reflecting His Light
-#### verse: John 3:1-15
 
 ## Introduction:
 In the past, faith was pivotal for survival. It was something to place your hope on, and also a source of community and identity. First generation immigrants especially struggled immensely financially. And as a result, their faith grew stronger. 
@@ -35,4 +37,4 @@ We get this new life by looking to Christ.
 
 So ask yourself this, "Where do you look in times of struggle?". Generally we look to the world for answers, reddit, instagram, other people, etc. We feed our mind with garbage constantly. We grow jealous, lustful, etc. Reject social media, stop making these comparisons. Look to Jesus instead. Base your stance and be transformed by what he's already accomplished on the cross. 
 
-You cannot have a joyful life just by trying harder. It's simply be dedicating your life to Chris. Don't try harder to be more christ like. To be more generous, more servant, more kind, more gentle, etc. It's not that. It's that in our brokenness and failures, that we look to Christ. And feel an invigoration that you cannot find anywhere else. And with this change of heart, will come an automatic change in our character. 
+You cannot have a joyful life just by trying harder. It's simply be dedicating your life to Chris. Don't try harder to be more christ like. To be more generous, more servant, more kind, more gentle, etc. It's not that. It's that in our brokenness and failures, that we look to Christ. And feel an invigoration that you cannot find anywhere else. And with this change of heart, will come an automatic change in our character.

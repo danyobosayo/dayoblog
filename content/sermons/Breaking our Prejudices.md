@@ -1,5 +1,13 @@
-#### series: 
-#### verse: John 1:35-51
+---
+title: "Breaking our Prejudices"
+date: 2026-04-26
+series: ""
+passage: "John 1:35-51"
+preacher: ""
+tags: []
+draft: false
+---
+
 ## Introduction
 The social media content algorithm is very powerful. And there's a growing trend of hating on the American Church. Because there are a lot of instances of sexual predation, improper use of finances, etc. And this is where prejudice comes in. As we continue see content revolving around a central idea such as a certain demographic acting in a certain way, we create a bias towards it. 
 ## Main Idea:
@@ -16,4 +24,4 @@ The worst type of blindness, is the one in which the person assumes that they se
 It protects our world view, and it stops us from challenging it. We naturally trust our own judgment first and we'd rather be correct because of our ego. 
 ## So what do we need to do?
 **Come and see Jesus for yourself**
-Experience Jesus personally in your life. Dive deep and commit just at least once for yourself. So that you can at least walk away with your own opinion. In verse 49, we see that it was only when Nathanael purposefully approached Jesus that he began to believe and understand. 
+Experience Jesus personally in your life. Dive deep and commit just at least once for yourself. So that you can at least walk away with your own opinion. In verse 49, we see that it was only when Nathanael purposefully approached Jesus that he began to believe and understand.

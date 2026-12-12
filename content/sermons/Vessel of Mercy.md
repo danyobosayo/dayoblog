@@ -1,6 +1,9 @@
 ---
-title: Vessel of Mercy
+title: "Vessel of Mercy"
 date: 2025-02-02
+series: "Anchored in hope, rising in faith"
+passage: "Daniel 5:1-7, 13-31"
+preacher: ""
 tags:
   - aihrif
   - sacrifice
@@ -8,9 +11,9 @@ tags:
   - wisdom
   - control
   - obedience
+draft: false
 ---
-#### series: Anchored in hope, rising in faith 
-#### verse: Daniel 5:1-7, 13-31 
+
 ## Context: 
 The new King Belshazzar, the successor of King Nebuchadnezzar disrespected God by drinking from the chalices from the temple (the house of God). The feast is reckless because he's chasing dopamine desperately before his death.
 
@@ -28,4 +31,4 @@ In verse 22 it shows that King Belshazzar knew all of the good works of God and 
 - To avoid condemnation, we need to believe in the death and resurrection of the Son, Jesus Christ.
 We **don't get to earn or work** for our **salvation**.
 God revealed to us his truth, and it is our calling to act on this truth. We need to be vessels of life, not of waste. If you think of yourself as a **vessel** of God and mercy, you will start to act **holier**. Jesus was the ultimate vessel sacrifice that allows us to be vessels of mercy. If we do this as temples of the holy spirit, we will find signficance and meaning within our lives. 
-Will we ever find satisfaction, meaning, or joy, when you achieve everything for only yourself? You will only be more and more concerned sbout the future. When we act as a vessel of mercy, not only do we **find significance in our lives**, we start to *experience joy*. We start to not be shaken by our external circumstances. You will realize the joy thet God has revealed and provided to us really means, because this is how we were designed to be. 
+Will we ever find satisfaction, meaning, or joy, when you achieve everything for only yourself? You will only be more and more concerned sbout the future. When we act as a vessel of mercy, not only do we **find significance in our lives**, we start to *experience joy*. We start to not be shaken by our external circumstances. You will realize the joy thet God has revealed and provided to us really means, because this is how we were designed to be.

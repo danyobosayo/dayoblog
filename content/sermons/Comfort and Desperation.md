@@ -1,10 +1,12 @@
 ---
-title: Comfort and Desperation
+title: "Comfort and Desperation"
 date: 2026-06-09
-tags:
+series: ""
+passage: ""
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: 
-#### verse: 
 
 ## Main Idea:
 our desperation for God is often driven by our comfort and circumstances. 
@@ -23,4 +25,4 @@ In the text we find that Gideon's army of 32000, was reduce to 10,000. And that 
 God was looking for only the truly faithful and to prove his might with a small army.
 
 The 300 men that remained went to Midianite and defeated them with God's strength. They only won this battle because they gave it up to the Lord to take care of it. 
-It's not up to us ever to be victorious. It's up to God. He is a faithful and just God. But to truly experience this victory, God will remove from us as well. God removed from Gideon to prove his power. 
+It's not up to us ever to be victorious. It's up to God. He is a faithful and just God. But to truly experience this victory, God will remove from us as well. God removed from Gideon to prove his power.

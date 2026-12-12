@@ -13,9 +13,14 @@ copied here so Hugo can publish them.
 - **Vault (source):** `/Users/dayo/Library/Mobile Documents/iCloud~md~obsidian/Documents/matcha milk tea/020 Faith/Sermons`
 - **Repo (dest):** `content/sermons/`
 
-Files are copied with **no transformation** — same filename, same front matter, same
+Files are copied with **no transformation**: same filename, same front matter, same
 body. `_index.md` is the only exception: it carries Hugo menu config and is managed in
 the repo, so it is never overwritten by the sync.
+
+**Drafts stay private.** A note whose properties say `draft: true` is never copied,
+because this repository is public. If a published note is later marked draft, `--apply`
+removes its copy from the repo. A new note from the sermon template starts as a draft;
+the user sets `draft: false` when it is ready to publish.
 
 ## How to use
 
@@ -27,9 +32,11 @@ Run the helper script from the repo root.
    .agents/skills/sync-sermons/sync-sermons.sh
    ```
 
-   It prints three groups:
+   It prints these groups:
    - **NEW** — in the vault, missing from the repo (will be added)
    - **CHANGED** — present in both but content differs (will be overwritten)
+   - **UNPUBLISH** — published, but now marked draft in the vault (will be removed)
+   - **DRAFTS** — draft notes that stay in the vault only
    - **ORPHANED** — in the repo but deleted from the vault (left alone unless `--prune`)
 
 2. **Apply** new + changed files:

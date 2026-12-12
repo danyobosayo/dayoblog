@@ -1,11 +1,14 @@
 ---
-title: The Alabaster Flask
+title: "The Alabaster Flask"
 date: 2025-04-11
+series: "College group"
+passage: "Mark 14:1-11"
+preacher: ""
 tags:
   - college_group
+draft: false
 ---
-#### series: College group 
-#### verse: Mark 14:1-11 
+
 ## Context:
 -In this verse we find a woman who pours an alabaster flask which is worth a year's wage and dumps it on Jesus. It's an expressive act that emphasizes her love for Jesus Christ. This in juxtoposition to Judas betraying Jesus for mere dollars demonstrates how being faithful to Christ will *cost* us in a *worldly* sense, and *rejecting* God will barely provide benefit to us in the worldy sense.
 

@@ -1,10 +1,13 @@
 ---
-title: People of Devotion
+title: "People of Devotion"
 date: 2025-09-28
-tags:
+series: "Exodus"
+passage: "Exodus 22:28-31"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Exodus
-#### verse: Exodus 22:28-31
+
 ## Main Idea:
 English Ministries (that form alongside native tongue primary churches) grow at a weaker and slower rate. They do not thrive because there is no **strong sense of identity**. And more importantly, we have lost **our devotion**. A key characteristic of the Korean speaking churches is a strong devotion to the church. They go to early morning prayer. They go to Wednesday service, Friday service, they serve and sacrifice whenever they can.
 

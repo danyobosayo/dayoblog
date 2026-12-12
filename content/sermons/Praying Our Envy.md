@@ -1,14 +1,16 @@
 ---
-title: Praying Our Envy
+title: "Praying Our Envy"
 date: 2024-12-08
+series: "Psalm for suffering"
+passage: "Psalm 73"
+preacher: ""
 tags:
   - pfs
   - jealousy
   - content
+draft: false
 ---
-#### series: Psalm for suffering 
 
-#### verse: Psalm 73 
 ## Main Idea:
 Are you happy for others that do well for themselves or are you envious? 
 

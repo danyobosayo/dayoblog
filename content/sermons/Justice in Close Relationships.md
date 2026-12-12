@@ -1,5 +1,13 @@
-#### series: Exodus series
-#### verse: Exodus 21:1-11
+---
+title: "Justice in Close Relationships"
+date: 2025-09-07
+series: "Exodus series"
+passage: "Exodus 21:1-11"
+preacher: ""
+tags: []
+draft: false
+---
+
 This text is actually not often **preached on**. These verses often go over the rules and expectations that God has of the Israelites for the culture and context at the time. But there's still something to be learned from here.
 
 ## Main Idea: 
@@ -20,4 +28,4 @@ Say you're a parent, or a manager that oversees people. It's often easy to think
 ### How to act without power
 When you are **under** authority, we are to serve with willing love. When you're joyful and provided for, it's so much easier to continue serving your authoritative figure. There's a culture of upward mobility and climbing up the corporate ladder. We place so much emphasis on social status and the title of positions. But God calls us to be grateful and continuing serving with a servant heart to those who treat us well. And you may be thinking, "But what if I want more?". Well my simple response to that is that there is something beautiful in contentness. And also trusting in God that you have everything provided for.
 ### See a Community that Thrives Under the Rule of God
-We are called to willingly serve within our communities. The heart of a biblical community is one that is loyal, serves without expectation, and loves unconditionally to one another. There is no place for, "You owe me". Transactional relationships are the root of a non-biblical community. There's no such thing as "fair", when Jesus Christ had to die on the cross in place of us because of our sin. We literally have no right to point a finger and claim something is unfair. **Stop using people**, but honor them. Don't just **tolerate** difficult things, but run towards them and complete them joyously. **Power** is restrained by love. Honor is not guilt driven. Love is given unconditionally and not bought.   
+We are called to willingly serve within our communities. The heart of a biblical community is one that is loyal, serves without expectation, and loves unconditionally to one another. There is no place for, "You owe me". Transactional relationships are the root of a non-biblical community. There's no such thing as "fair", when Jesus Christ had to die on the cross in place of us because of our sin. We literally have no right to point a finger and claim something is unfair. **Stop using people**, but honor them. Don't just **tolerate** difficult things, but run towards them and complete them joyously. **Power** is restrained by love. Honor is not guilt driven. Love is given unconditionally and not bought.

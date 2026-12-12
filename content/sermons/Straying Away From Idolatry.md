@@ -1,14 +1,18 @@
 ---
-title: Straying Away From Idolatry
+title: "Straying Away From Idolatry"
 date: 2025-01-12
+series: ""
+passage: "Exodus 32:1"
+preacher: ""
 tags:
   - idol
   - prayer
   - patience
   - calling
+draft: false
 ---
+
 #### guest pastor: Pastor Myung 
-#### verse: Exodus 32:1 
 ## Context:
 The israelites struggled with faith in the Lord because they couldn't *see* him. While Moses was gone, they couldn't bear to patiently wait and instead created their own God, the infamous golden calf idol.
 ## Main Idea:

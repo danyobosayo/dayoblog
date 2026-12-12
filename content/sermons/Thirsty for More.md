@@ -1,10 +1,13 @@
 ---
-title: Thirsty for More
+title: "Thirsty for More"
 date: 2025-08-10
-tags:
+series: "Exodus series idk."
+passage: "Exodus 17:1-7"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Exodus series idk.
-#### verse: Exodus 17:1-7
+
 ## Context: 
 The Israelites are again grumbling from thirst, even though God had been providing for them all this time. 
 

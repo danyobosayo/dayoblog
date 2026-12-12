@@ -1,12 +1,15 @@
 ---
-title: The Jealousy of God
+title: "The Jealousy of God"
 date: 2025-08-31
+series: ""
+passage: "Exodus 20:1-6"
+preacher: ""
 tags:
-  - "#idol"
-  - "#transformation"
+  - idol
+  - transformation
+draft: false
 ---
-#### series: 
-#### verse: Exodus 20:1-6 
+
 ## Main Idea:
 The Israelites still didn't trust in God's power and providence. They still depended on worldly metrics such as the food they had, the things they possessed.
 But these verses show how God addresses

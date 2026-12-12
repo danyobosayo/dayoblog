@@ -1,13 +1,16 @@
 ---
-title: A Call to Prayer
+title: "A Call to Prayer"
 date: 2024-10-06
+series: "Acting in grace together"
+passage: "James 5:13-20"
+preacher: ""
 tags:
   - agt
   - prayer
   - pride
+draft: false
 ---
-#### series: Acting in grace together
-#### verse: James 5:13-20
+
 Pray for one another. Don't be afraid to ask for prayer in times of need.
 ## Main Idea:
 Prayer has the power to change lives. If anyone is suffering in any capacity, let that man pray. 

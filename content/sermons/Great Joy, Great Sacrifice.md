@@ -1,10 +1,13 @@
 ---
-title: Great Joy, Great Sacrifice
+title: "Great Joy, Great Sacrifice"
 date: 2026-02-15
-tags:
+series: "Receive His Light"
+passage: "Nehemiah 9:1-3, 12:43"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Receive His Light
-#### verse: Nehemiah 9:1-3, 12:43
+
 ## Introduction:
 
 ## Main Idea: 
@@ -28,4 +31,4 @@ And similarly, if you are truly a Christian, one who believes in the death and r
 
 > If you have misplaced your joy in some place apart from God. You need to realign.
 
-God loves you, is merciful, and is constantly with you. 
+God loves you, is merciful, and is constantly with you.

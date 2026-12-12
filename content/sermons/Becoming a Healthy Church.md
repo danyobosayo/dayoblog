@@ -1,11 +1,14 @@
 ---
-title: Becoming a Healthy Church
+title: "Becoming a Healthy Church"
 date: 2026-06-14
+series: "Shine Together"
+passage: "Luke 4:16-30"
+preacher: ""
 tags:
-  - "#shine_together"
+  - shine_together
+draft: false
 ---
-#### series: Shine Together
-#### verse: Luke 4:16-30
+
 ## Notes:
 ### Intro: 
 PJ opens with a story about his time at *the Porch*, a service on Tuesday evening that's provided by Watermark mega church. He talks about the *grand worship experience* with the insane production quality, talented musicians, and excited pastors. But he asks the audience, "is the goal of the church to become more like that?". To become more known, larger, and have a greater impact? And what ultimately makes a truly *healthy biblical church*? 
@@ -25,4 +28,4 @@ This is the hardest part
 Jesus was chased away from his own hometown synagogue because hew as preacing the truth. We should be willing to lose what the World values in order to remain faithful to the mission of Jesus Christ. We do not have to follow the trends of the modern day society. There is a difference between what we need and want. 
 Like let's look at the purpose of missional fields. These people are without AC and potentially the essentials like clean water. And yet they still joyfully praise the very same God that we worship on Sundays. 
 
-This doesn't mean that we have to get rid of all of our worldly possessions and go be monks in a forest. But ask yourself this. Would you be okay if you lost your job tomorrow. Would you be 
+This doesn't mean that we have to get rid of all of our worldly possessions and go be monks in a forest. But ask yourself this. Would you be okay if you lost your job tomorrow. Would you be

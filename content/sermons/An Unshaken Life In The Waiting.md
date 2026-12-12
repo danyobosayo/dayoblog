@@ -1,10 +1,13 @@
 ---
-title: An Unshaken Life In The Waiting
+title: "An Unshaken Life In The Waiting"
 date: 2025-12-21
-tags:
+series: ""
+passage: "Luke 2:25-38"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: 
-#### verse: Luke 2:25-38
+
 ## Intro:
 The Christmas season is one of the busiest times of the year. Fesitivites, parties, get togethers, etc. It's a wonderful time for fellowship and communion, and even to serve. But at the same time, is it really possible to become so busy "Celebrating Christmas", that we miss the meaning of the holiday? Once Christmas is over and the decorations come down, are we shook by the **true christmas message**? 
 
@@ -24,4 +27,4 @@ Seeing Christ transitioned them from "waiting for Christ", to pure gratitude aft
 ## There is a course that they are charted for when they are waiting
 An unshaken life should bring us to share the very same **hope** with others, especially those who haven't encountered Christ yet. Anna's life comprised of small daily devotion. There wasn't some grandiose action like sacrificing herself or anything in that regard. She simply showed up for God everyday, and shared the good news. Its our mission to share this hope to the people. 
 
-Make Jesus the center of your Christmas day. Remind yourself of how he has chaned your life, and continues to move you. When we are changed as we look upon Christ, 
+Make Jesus the center of your Christmas day. Remind yourself of how he has chaned your life, and continues to move you. When we are changed as we look upon Christ,

@@ -1,14 +1,17 @@
 ---
-title: Where is God in this?
+title: "Where is God in this?"
 date: 2025-03-30
+series: "The God who remembers"
+passage: "Exodus 1:1-22"
+preacher: ""
 tags:
   - tgwr
   - obedience
   - discipline
   - peace
+draft: false
 ---
-#### series: The God who remembers 
-#### verse: Exodus 1:1-22 
+
 ## Main Idea:
 "You won't find any mention of God, miracles, signs, or any amazing parables. Rather hardship, suffering, oppression. But you will see that God is still deeply in work."
 ## Why is God silent sometimes?

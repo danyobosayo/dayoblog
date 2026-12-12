@@ -1,14 +1,17 @@
 ---
-title: A Community of Peace
+title: "A Community of Peace"
 date: 2024-09-01
+series: "Acting in grace together"
+passage: "James 3:13-18"
+preacher: ""
 tags:
   - agt
   - wisdom
   - conflict
   - surrender
+draft: false
 ---
-#### series: Acting in grace together
-#### verse: James 3:13-18
+
 ## What is wisdom?
 Put simply, it's **fearing the Lord**
 According to verse 13, Wisdom is not just known, but is shown. "Let him show his works in the meekness of wisdom."

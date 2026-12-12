@@ -1,11 +1,14 @@
 ---
-title: One Person's Trust
+title: "One Person's Trust"
 date: 2026-06-07
+series: "Shine Together"
+passage: "John 4:46-54"
+preacher: ""
 tags:
   - shine_together
+draft: false
 ---
-#### series: Shine Together
-#### verse: John 4:46-54
+
 ## Main Idea: 
 How can we really reflect the light of Jesus Christ in our daily lives?
 We are all children of God that love and live for Him. But even though we believe in the same God, we often differ in the subtleties of what we actually subscribe to. Being such a large community can only lead to divergences in the ways that we operate and in what we value. 

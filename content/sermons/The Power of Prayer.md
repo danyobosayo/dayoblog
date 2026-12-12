@@ -1,12 +1,15 @@
 ---
-title: The Power of Prayer
+title: "The Power of Prayer"
 date: 2023-03-19
+series: ""
+passage: "1 James 5:13-18"
+preacher: ""
 tags:
   - prayer
   - community
+draft: false
 ---
-series:
-#### verse: 1 James 5:13-18
+
 ## What does prayer do? 
 The purpose of prayer is to bring healing from suffering. James 5:13 says that **if you or anyone you know is ever in suffering, we should pray**. Circumstantial, financial, psycholigcal, spiritual, any type of suffering.
 We should also **pray when cheerful**. Praise God for the glory he deserves. Active, vocal praise because we are joyful. Sometimes we may feel too tired or feeble to pray. That's why you **need people to pray for you**. 

@@ -1,6 +1,9 @@
 ---
-title: The Wilderness Within
+title: "The Wilderness Within"
 date: 2025-08-03
+series: ""
+passage: "Exodus 16:1-10"
+preacher: ""
 tags:
   - stress
   - sin
@@ -8,9 +11,9 @@ tags:
   - discomfort
   - devotion
   - provision
+draft: false
 ---
-#### series: 
-#### verse: Exodus 16:1-10
+
 In the previous chapter, we learned that we are invited to release our bitterness to God. God wants to transform us through the hardships that we face. 
 
 ## Main Idea:

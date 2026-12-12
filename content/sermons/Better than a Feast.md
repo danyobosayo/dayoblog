@@ -1,10 +1,12 @@
 ---
-title: Better than a Feast
+title: "Better than a Feast"
 date: 2025-11-02
-tags:
+series: "Exodus 24:9-18"
+passage: "Exodus series"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Exodus 24:9-18
-#### verse: Exodus series
 
 ## Main Idea: 
 On your birthday, many companies will give you something for free. And some people even dedicate the entire on a food crawl, getting free bites. And they're continuously excited to satisfy a little craving. A small inconsistent hit of dopamine. But this is not real satisfaction. 

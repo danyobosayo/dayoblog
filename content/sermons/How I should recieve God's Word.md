@@ -1,14 +1,17 @@
 ---
-title: How I should recieve God's Word
+title: "How I should recieve God's Word"
 date: 2024-07-21
+series: "Acting in grace together"
+passage: "James 1:19-21"
+preacher: ""
 tags:
   - agt
   - community
   - humility
   - faithfulness
+draft: false
 ---
-#### series: Acting in grace together 
-#### verse: James 1:19-21
+
 19 Know this, my beloved brothers: let every person be quick to hear, slow to speak, slow to anger; 20 for the anger of man does not produce the righteousness of God. 21 Therefore put away all filthiness and rampant wickedness and receive with meekness the implanted word, which is able to save your souls.
 ## What does a biblical community look like?
 **Graciously acting together**. The most important part of Christian life is to be a "born again believer". A life that is fully influenced by Jesus Christ. To be born again isn't "sinless", but we should have a pursuit of a different style of life. 

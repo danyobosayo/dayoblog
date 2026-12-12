@@ -1,14 +1,17 @@
 ---
-title: From Brokenness to Beauty
+title: "From Brokenness to Beauty"
 date: 2024-12-01
+series: "Psalm for suffering"
+passage: "Psalm 51"
+preacher: ""
 tags:
   - pfs
   - repentance
   - regret
   - sin
+draft: false
 ---
-#### series: Psalm for suffering
-#### verse: Psalm 51
+
 #### writer: King David
 ## Main Idea:
 David was considered a man of God's heart. powerful and wealthy. He was also considered a very righteous man. But like many, he fell, he commited adultery with a married woman. Nathan, a prophet, convicts King David about his sin. The story of a rich man and a poor man who had just a single lamb that he cherished very much. 

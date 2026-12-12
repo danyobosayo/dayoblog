@@ -1,13 +1,16 @@
 ---
-title: Confession Not Conformity
+title: "Confession Not Conformity"
 date: 2025-03-02
+series: "Anchored in hope, rising in faith"
+passage: "Daniel 9:1-23"
+preacher: ""
 tags:
   - aihrif
   - revival
   - individuality
+draft: false
 ---
-#### series: Anchored in hope, rising in faith
-#### verse: Daniel 9:1-23
+
 ## Main Idea:
 The church has been on a decline, but it can be reformed. Not by conforming to the world, but by confessing our sins to God. If people want to see a revival of the church, it has to start with every individual member. What does a revived church look like? God's glory is revealed through each individual person.
 ## Introduction

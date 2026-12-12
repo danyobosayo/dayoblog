@@ -1,10 +1,12 @@
 ---
-title: Vancouver sermon
+title: "Vancouver sermon"
 date: 2026-05-17
-tags:
+series: ""
+passage: ""
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: 
-#### verse: 
 
 ## Main Idea:
 Doing God's work is two things: Evangelism and Edification

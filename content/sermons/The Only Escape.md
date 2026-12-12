@@ -1,14 +1,17 @@
 ---
-title: The Only Escape
+title: "The Only Escape"
 date: 2025-07-13
+series: "Exodus"
+passage: "Exodus 14:15-31"
+preacher: ""
 tags:
   - escape
   - reflection
   - freedom
   - sin
+draft: false
 ---
-#### series: Exodus 
-#### verse: Exodus 14:15-31
+
 ## Main Idea:
 True freedom is to live on the boundary of goodness. How do we escape the enslavery of sin and ourselves? God didn't just deliver the Israelites to be freed from the Egyptians. He rescued them for the purpose of being God's people. It wasn't the power of the Israelites that brought their salvation. It was by walking in the path that God has opened for them. 
 ## There are three ways to escape from our daily burdens and burdens to a life of true freedom that God has designed.
@@ -20,4 +23,4 @@ God doesn't offer **escapes** from danger. He allows us to go through struggles 
 The Israelites didn't just emerge from the Red Sea unscathed. They **observed** the Egyptians that were in pursuit and saw their deaths. It demonstrated to the people of Israel that it could have been them that were dead in the water. God isn't just powerful, he is holy and faithful. Seeing the effects of his mercy helps us see that God is **not only victorious over death, but also over all of our shortcomings.** This is why we must look to the Cross and the life of Jesus. Jesus took the wrath in our place, so that we would no longer be a slave to death. We often forget what Jesus delivered us from, and we minimize his impact in our lives. We need to keep **opening** our eyes to see the glory of the one who truly saved us. We are incapable of fully serving God without this vision. A heart of service will follow suit as a natural consequence of truly believing and understand this. 
 
 ## Call to action
-Keep listening for God, keep walking through the valley with God, and keep looking toward God.  God sent his one and only son to die on the Cross. And he wasn't sent to be beside us, but he took our place. 
+Keep listening for God, keep walking through the valley with God, and keep looking toward God.  God sent his one and only son to die on the Cross. And he wasn't sent to be beside us, but he took our place.

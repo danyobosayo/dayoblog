@@ -1,15 +1,18 @@
 ---
-title: What kind of community is the church supposed to be?
+title: "What kind of community is the church supposed to be?"
 date: 2024-08-11
+series: "Acting in grace together"
+passage: "James 1:26-2:17"
+preacher: ""
 tags:
   - agt
   - community
   - discipline
   - gospel
   - kindness
+draft: false
 ---
-#### series: Acting in grace together 
-#### verse: James 1:26-2:17 
+
 ## Main Idea:
 How can we act like a biblical gospel centered community?
 ## What kind of community are we supposed to be? 

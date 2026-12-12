@@ -1,13 +1,16 @@
 ---
-title: Patience
+title: "Patience"
 date: 2024-09-29
+series: "Acting in grace together"
+passage: "James 5:7-12"
+preacher: ""
 tags:
   - agt
   - stoicism
   - patience
+draft: false
 ---
-#### series: Acting in grace together
-#### verse: James 5:7-12 
+
 ## Main Idea:
 Be patient. Some of you may not be wealthy, maybe suffering, maybe oppressed. But god is exhorting them to be patient. As sinful humans, we seek immediate gratification. 
 
@@ -27,4 +30,4 @@ He lived righteously. He was wealthy, healthy, and really could not ask for more
 Be patient until the coming of the Lord. His kingdom will be established.
 
 ## What is the opposite of patience?
-Grumbling. Complaint. Selfpity. The absense of peace creates destruction within us. When you have self pity, and keep thinking about yourself, you will be totally self centered. The outcome of having this self centered mindset, is the destruction of your own life and the lives of others. You no longer put a focus on to others but only yourself. 
+Grumbling. Complaint. Selfpity. The absense of peace creates destruction within us. When you have self pity, and keep thinking about yourself, you will be totally self centered. The outcome of having this self centered mindset, is the destruction of your own life and the lives of others. You no longer put a focus on to others but only yourself.

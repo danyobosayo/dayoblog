@@ -1,15 +1,18 @@
 ---
-title: Courageous Consistency
+title: "Courageous Consistency"
 date: 2025-02-23
+series: "Anchored in hope, rising in faith"
+passage: "Daniel 8:27"
+preacher: ""
 tags:
   - aihrif
   - escape
   - endurance
   - routine
   - obedience
+draft: false
 ---
-#### series: Anchored in hope, rising in faith
-#### verse: Daniel 8:27
+
 This terrible ruler, the king of Greece, was desecrating the church and persecuting the Jews. Daniel had a terrible vision of this that it brought him illness. But even then, we find that in verse 27 that he rose and "went about the king's business". He remains **courageously consistent** although he was facing overwhelming fear and hardship.
 ## Main Idea:
 When life is overwhelming and uncertain, how can we also remain courageously consistent just as Daniel was?
@@ -35,4 +38,4 @@ For example:
 Endurances comes from seeking to understand God's plan. He's seeking to find what God's will is. Through the lens of the gospel truth, our suffering has purpose. God uses hard times to shape us to the image of Christ.  
 Our hope is secured no matter what we face because Jesus has endured and has suffered for our sakes. 
 ## Call to action
-Choosing to be consistent in our daily matters, is much better than looking for extraordinary options as a solution to our problems. 
+Choosing to be consistent in our daily matters, is much better than looking for extraordinary options as a solution to our problems.

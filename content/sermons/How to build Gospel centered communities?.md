@@ -1,6 +1,9 @@
 ---
-title: How to build Gospel centered communities?
+title: "How to build Gospel centered communities?"
 date: 2024-09-08
+series: "Acting in grace together"
+passage: "James 4:1-12"
+preacher: ""
 tags:
   - agt
   - transformation
@@ -8,9 +11,9 @@ tags:
   - conformity
   - service
   - individuality
+draft: false
 ---
-#### series: Acting in grace together
-#### verse: James 4:1-12
+
 Last week we learned we need wisdom, especially to deal with conflicts. 
 ## Main Idea:
 We all desire change, to be better.

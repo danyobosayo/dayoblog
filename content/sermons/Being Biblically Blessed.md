@@ -1,12 +1,15 @@
 ---
-title: Being Biblically Blessed
+title: "Being Biblically Blessed"
 date: 2023-01-07
+series: "Blessed to be a blessing"
+passage: "Genesis 12:2-3"
+preacher: ""
 tags:
   - btbab
   - blessing
+draft: false
 ---
-#### series: Blessed to be a blessing
-#### verse: Genesis 12:2-3 
+
 ## Main Idea:
 We need to focus on the proclamation.
 ## What does it mean to be biblically blessed?
@@ -20,4 +23,3 @@ In this way, we should be able to serve as leaders and inspirations to others. K
 But after Jesus' arrival, he showed the world that he is the direct **source** of all of these blessings. So the new testament is about sacrifice, suffering, and redemption.
 We should avoid emphasizing our earthly material blessings, but be mindful of these blessings too.
 Being blessed is truly just being in the presence of God. It's less about the comfort/provisions, just that **God is with us**. Those who trust in God's word is **blessed**.
-

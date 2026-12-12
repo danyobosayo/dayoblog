@@ -1,14 +1,17 @@
 ---
-title: Stop Weaponizing your Tongue
+title: "Stop Weaponizing your Tongue"
 date: 2024-08-25
+series: "Acting in grace together"
+passage: "James 3:1-12"
+preacher: ""
 tags:
   - agt
   - speech
   - words
   - perspective
+draft: false
 ---
-#### series: Acting in grace together 
-#### verse: James 3:1-12 
+
 ## Main Idea:
 There is an under valued importance of words and our tongue. Words are incredibly powerful and can have a lasting impact.
 No matter how good a person might be, our natural tendency is to speak evil than good. 

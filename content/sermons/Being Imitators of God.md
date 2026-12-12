@@ -1,14 +1,17 @@
 ---
-title: Being Imitators of God
+title: "Being Imitators of God"
 date: 2023-07-23
+series: ""
+passage: "Ephesians 5:1-21"
+preacher: ""
 tags:
   - obedience
   - thanksgiving
   - immorality
   - conformity
+draft: false
 ---
-#### series: 
-#### verse: Ephesians 5:1-21
+
 ## Main Idea:
 People by nature are imitators
 Don’t imitate the world, imitate God

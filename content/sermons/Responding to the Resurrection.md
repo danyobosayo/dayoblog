@@ -1,13 +1,17 @@
 ---
-title: Responding to the Resurrection
+title: "Responding to the Resurrection"
 date: 2025-04-20
+series: ""
+passage: "John 20:11-18"
+preacher: ""
 tags:
   - calling
   - lifestyle
   - devotion
+draft: false
 ---
+
 #### guest speaker: Pastor Thomas 
-#### verse: John 20:11-18 
 Mary sees Jesus at the tomb but doesn't recognize him. She's there early in the morning before sun rise and demands to see him.
 ## What is the proper response to the resurrection?
 It's a lifestyle of worship. Which means every aspect of our lives is glorifying to God. 

@@ -1,12 +1,15 @@
 ---
-title: Already Enough
+title: "Already Enough"
 date: 2025-06-08
+series: ""
+passage: "Exous 12:1-13"
+preacher: ""
 tags:
   - satisfaction
   - calling
+draft: false
 ---
-#### series: 
-#### verse: Exous 12:1-13
+
 ## Intro:
 Flushing the toilet in albania was mad awkward and ineffective? PJ also had trouble completing assignments because of technical difficulties with the laptop battery. Despite all of these difficult experiences in Albania, it ended up alright. This is because as humans, **we can adjust**. When PJ moved to the U.S, it felt like Heaven. He felt really blessed, but also **undeserving** of all this goodness. But the longer he lived in the U.S., the slowly became more desensitized. And this is an analogy for how as Christians, we become desensitized to the grace of the Lord. 
 ## Main Idea:

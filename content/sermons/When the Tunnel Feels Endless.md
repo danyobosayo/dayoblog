@@ -1,10 +1,13 @@
 ---
-title: When the Tunnel Feels Endless
+title: "When the Tunnel Feels Endless"
 date: 2026-03-01
-tags:
+series: "Receiving God's Light"
+passage: "Luke 1:5-38"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Receiving God's Light
-#### verse: Luke 1:5-38
+
 ## Introduction:
 It's human nature to have expectations and be hopeful in certain outcomes. And a lot of fear stems from that. For instance, "What if I don't have a job after graduation?", "What if the church doesn't grow as much as I want it to this year?", "What if I die alone and with no significant other?". But God teaches us today that 
 ## Context
@@ -25,4 +28,4 @@ This is an instance of a person not trusting in God's plan. In juxtaposition, Ma
 
 ### Joy flows from knowing God's plan cannot fail.
 Verse 14, the angel tells Zakariah that you will have joy and gladness. 
-And in verse 68-73, we see that Zakariah begins to recognize God's faithfulness in the various chapters of his life. And in verse 79, we see a metaphor that compares God's faithfulness to us as if it were the light that shines in every morning. God's plan cannot and will not ever fail. So be faithful, trust in him, and be joyous in all walks of life. 
+And in verse 68-73, we see that Zakariah begins to recognize God's faithfulness in the various chapters of his life. And in verse 79, we see a metaphor that compares God's faithfulness to us as if it were the light that shines in every morning. God's plan cannot and will not ever fail. So be faithful, trust in him, and be joyous in all walks of life.

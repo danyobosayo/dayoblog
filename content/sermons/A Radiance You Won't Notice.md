@@ -1,14 +1,16 @@
 ---
-title: A Radiance You Won't Notice
+title: "A Radiance You Won't Notice"
 date: 2025-12-07
+series: "Exodus series"
+passage: "Exodus 34:29-35"
+preacher: ""
 tags:
   - ego
   - selfhelp
   - change
   - growth
+draft: false
 ---
-#### series: Exodus series
-#### verse: Exodus 34:29-35
 
 ## Introduction:
 PJ: "I desire to live a life where people would notice that I carry myself differently because I chose to follow Christ". 

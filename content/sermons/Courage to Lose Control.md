@@ -1,14 +1,17 @@
 ---
-title: Courage to Lose Control
+title: "Courage to Lose Control"
 date: 2025-01-26
+series: "Counter cultural convictions"
+passage: "Daniel 4:28-37"
+preacher: ""
 tags:
   - ccc
   - control
   - surrender
   - service
+draft: false
 ---
-#### series: Counter cultural convictions 
-#### verse: Daniel 4:28-37 
+
 King Nebuchadnezzar is humiliated and humbled because he was so prideful. Not just a boastful nature, but a **spiritual pride**. 
 ## Do we have spiritual pride?
 Spiritual pride leaves to an obsession with control. Nebechadnezzar thinks that the fruits of his labor all came by his own doing. Spiritual restoration occured when he let go of his control and gave all glory to God most high. 

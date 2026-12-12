@@ -1,15 +1,18 @@
 ---
-title: Spiritual Discipline
+title: "Spiritual Discipline"
 date: 2025-03-23
+series: "Silence and Solitude"
+passage: "Mark 6:30-32"
+preacher: ""
 tags:
   - sas
   - reflection
   - rest
   - solitude
   - retreat
+draft: false
 ---
-#### series:  Silence and Solitude 
-#### verse: Mark 6:30-32 
+
 ## Main Idea:
 The world is fast, we prioritize speed and efficiency. 
 If we don't take time to recognize God and feel his presence, life and time will slip right past you.

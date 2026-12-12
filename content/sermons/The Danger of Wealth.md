@@ -1,15 +1,18 @@
 ---
-title: The Danger of Wealth
+title: "The Danger of Wealth"
 date: 2024-09-22
+series: "Acting in grace together"
+passage: "James 5:1-6"
+preacher: ""
 tags:
   - agt
   - greed
   - wealth
   - sacrifice
   - control
+draft: false
 ---
-#### series: Acting in grace together 
-#### verse: James 5:1-6 
+
 ## Main Idea:
 Your riches will spoil and your coins will corrode. You kept your own pockets fat at the expense of those that work for you.
 

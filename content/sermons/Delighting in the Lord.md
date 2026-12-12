@@ -1,10 +1,13 @@
 ---
-title: Delighting in the Lord
+title: "Delighting in the Lord"
 date: 2025-10-26
-tags:
+series: "Guest Speaker Rev. Myung"
+passage: "Isaiah 58:13-14"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Guest Speaker Rev. Myung
-#### verse: Isaiah 58:13-14
+
 ## Intro:
 > Do you delight in the Lord? Do you know that the Lord delights over you?
 

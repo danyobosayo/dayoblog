@@ -1,13 +1,16 @@
 ---
-title: Sow in Tears, Harvest with Great Joy
+title: "Sow in Tears, Harvest with Great Joy"
 date: 2025-07-20
+series: "guest speaker (Anchored in Hope, Rising in Faith)"
+passage: "Psalm 126"
+preacher: ""
 tags:
   - hope
   - patience
   - faithfulness
+draft: false
 ---
-#### series: guest speaker (Anchored in Hope, Rising in Faith)
-#### verse: Psalm 126
+
 Context of the verse: Of the five books in Psalm, the fourth is about the **worship response to extreme lament**. And the fifth book is the triumphant praise book. 
 Verse 1-3: References a remembrance of a **time of joy**. This entire psalm is about the return from Exile. Some people were taken to Babylon, some to Judah, many were left to die. This is the second Exodus. Moses led us from egypt, and the lord is leading us out of babylon into true freedom. But now this is a *distant memory*. It's a sense of discouragement. 
 

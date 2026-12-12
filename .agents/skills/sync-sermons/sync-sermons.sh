@@ -6,6 +6,10 @@
 # sermon notes kept in the Obsidian vault. This script reports the delta
 # between the vault (source of truth) and the repo, and optionally applies it.
 #
+# Notes with `draft: true` in their properties stay in the vault only: they are
+# never copied (the repo is public), and a published copy of a note that has
+# since been marked draft is removed by --apply.
+#
 # Usage:
 #   ./sync-sermons.sh            # dry-run: report new / changed / orphaned files
 #   ./sync-sermons.sh --apply    # copy new + changed files into the repo
@@ -44,12 +48,20 @@ if [ ! -d "$SRC" ]; then
 fi
 mkdir -p "$DST"
 
-new=(); changed=(); orphaned=()
+# A note is a draft when its leading property block contains `draft: true`.
+is_draft() {
+  [ "$(head -n 1 "$1")" = "---" ] || return 1
+  awk 'NR == 1 { next } /^---[[:space:]]*$/ { exit } /^draft:[[:space:]]*true[[:space:]]*$/ { found = 1 } END { exit !found }' "$1"
+}
+
+new=(); changed=(); orphaned=(); drafts=(); unpublish=()
 
 # New + changed: walk the source of truth.
 while IFS= read -r f; do
   [ "$f" = "$EXCLUDE" ] && continue
-  if [ ! -f "$DST/$f" ]; then
+  if is_draft "$SRC/$f"; then
+    if [ -f "$DST/$f" ]; then unpublish+=("$f"); else drafts+=("$f"); fi
+  elif [ ! -f "$DST/$f" ]; then
     new+=("$f")
   elif ! diff -q "$SRC/$f" "$DST/$f" >/dev/null 2>&1; then
     changed+=("$f")
@@ -69,13 +81,17 @@ echo "NEW      (in vault, missing from repo): ${#new[@]}"
 for f in "${new[@]:-}"; do [ -n "$f" ] && echo "  + $f"; done
 echo "CHANGED  (content differs):             ${#changed[@]}"
 for f in "${changed[@]:-}"; do [ -n "$f" ] && echo "  ~ $f"; done
+echo "UNPUBLISH (published, now draft):      ${#unpublish[@]}"
+for f in "${unpublish[@]:-}"; do [ -n "$f" ] && echo "  x $f"; done
+echo "DRAFTS   (vault only, not copied):      ${#drafts[@]}"
+for f in "${drafts[@]:-}"; do [ -n "$f" ] && echo "  . $f"; done
 echo "ORPHANED (in repo, deleted from vault): ${#orphaned[@]}"
 for f in "${orphaned[@]:-}"; do [ -n "$f" ] && echo "  - $f"; done
 echo
 
 if [ "$APPLY" -eq 0 ]; then
   total=$(( ${#new[@]} + ${#changed[@]} ))
-  echo "Dry run. $total file(s) would be copied. Re-run with --apply to sync."
+  echo "Dry run. $total file(s) would be copied and ${#unpublish[@]} removed. Re-run with --apply to sync."
   [ "${#orphaned[@]}" -gt 0 ] && echo "Add --prune to also delete the ${#orphaned[@]} orphaned file(s)."
   exit 0
 fi
@@ -86,6 +102,14 @@ for f in "${new[@]:-}" "${changed[@]:-}"; do
   cp "$SRC/$f" "$DST/$f"
   echo "copied: $f"
   copied=$((copied+1))
+done
+
+removed=0
+for f in "${unpublish[@]:-}"; do
+  [ -n "$f" ] || continue
+  rm "$DST/$f"
+  echo "unpublished: $f"
+  removed=$((removed+1))
 done
 
 pruned=0
@@ -99,4 +123,4 @@ if [ "$PRUNE" -eq 1 ]; then
 fi
 
 echo
-echo "Done. Copied $copied file(s); pruned $pruned file(s)."
+echo "Done. Copied $copied file(s); unpublished $removed draft(s); pruned $pruned file(s)."

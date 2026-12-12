@@ -1,10 +1,13 @@
 ---
-title: Making the Right Call
+title: "Making the Right Call"
 date: 2026-02-01
-tags:
+series: "Receiving God's Light"
+passage: "Nehemiah 6:16"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Receiving God's Light
-#### verse: Nehemiah 6:16
+
 ## Introduction:
 PJ is a credit card enthusiast. And with his CSR card, he really likes the $150 dining credit at upscale restaurants. But they had decision fatigue. They spent so much time trying to figure out what restaurant to visit. They ended up at "Sister's" and enjoyed the food. But the problem with this was, he and his wife were trying to optimize their choice to be the **absolute best**. It's human tendency to place value on making the right decisions because that will *maximize* our happiness, and also minimize our disappointment. But no matter how much research we do, there is always a level of uncertainty.
 
@@ -30,4 +33,4 @@ It's recognizing that God has been present in our lives since the beginning. He 
 
 Long before the rebuilding of the wall, God had intentionally planned out a purpose for Nehemiah. And similarly, the reason why we are sitting here in this congregation is for God's greater purpose. We were called here purposefully and we are known by God. So as we sit here, look back on your life. Look at the history, the victories, the struggle. Everything was planned out by God. So give thanks for where you are, and trust in where God is going to put you in the future. 
 
-So let's make the right calls. Let's center our lives upon rebuilding each other. Think about why you're here today. Think about where God is placing you next. Recognize that God's fingerprints are all over your life. 
+So let's make the right calls. Let's center our lives upon rebuilding each other. Think about why you're here today. Think about where God is placing you next. Recognize that God's fingerprints are all over your life.

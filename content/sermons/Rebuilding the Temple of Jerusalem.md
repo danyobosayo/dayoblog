@@ -1,12 +1,16 @@
 ---
-title: sodijf
+title: "Rebuilding the Temple of Jerusalem"
 date: 2025-06-15
+series: ""
+passage: "Nehemiah 3:1-2"
+preacher: ""
 tags:
   - rebuild
   - judgment
+draft: false
 ---
+
 #### guest speaker: Rev. Yuijun Lee (Lead Pastor of Chara Community Church in Virginia)
-#### verse: Nehemiah 3:1-2
 ## Context
 The book of Nehemiah is an incredible book bc it **connects** the old testament to the new testament.
 This story is written in the context of Isreal being destroyed by Asyria and Babylon. Every single house, living area, market, street, and even the very iconic building of Israel (the temple of Jerusalem) were all annihilated. Nehemiah is about restoring **people out of nothing** through God's goodness and faithfulness. Note that in this entire memoir, Nehemiah's name is never mentioned, not even once. The purpose was to put a focus on the next writer -- Luke.
@@ -40,4 +44,4 @@ There are 38 names mentioned, and each of them serve a different purpose. High P
 **So what does this mean to me?** 
 It doesn't matter what situation you find yourself in. It doesn't matter what job you have, how much money you make, how much biblical knowledge you have. You **will NEVER** satisfy the utmost expectations of God. That's a pipe-dream. You can't *qualify* yourself to serve the Lord. You will never be "ready". You just have to start and do it.
 ## Prayer
-what a privlege and honor it is to be reminded of your kindness and goodness while our lives are so set on our own desires. help us to shift our attention to seek you and do your good work beyond human possibilites. god you are an impossible god and as we continue to develop the church here, please bless our children. there are those of us that are so desparate for your touch, your love, your affirmation. remind us that not matter how far you can go, you still chase after us because you're our father. lord bless us and set this day as a new start for all of us, with our lives, our faith, our minisitry involvement. please use us and continue to show your favor merits, and grace, in an unconditional way. and lead us so that your promise may be fulfilled. 
+what a privlege and honor it is to be reminded of your kindness and goodness while our lives are so set on our own desires. help us to shift our attention to seek you and do your good work beyond human possibilites. god you are an impossible god and as we continue to develop the church here, please bless our children. there are those of us that are so desparate for your touch, your love, your affirmation. remind us that not matter how far you can go, you still chase after us because you're our father. lord bless us and set this day as a new start for all of us, with our lives, our faith, our minisitry involvement. please use us and continue to show your favor merits, and grace, in an unconditional way. and lead us so that your promise may be fulfilled.

@@ -1,13 +1,16 @@
 ---
-title: Persistent Prayer
+title: "Persistent Prayer"
 date: 2025-02-09
+series: "Anchored in hope, rising in faith"
+passage: "Daniel 6:10"
+preacher: ""
 tags:
   - aihrif
   - prayer
-  - consistensy
+  - consistency
+draft: false
 ---
-#### series: Anchored in hope, rising in faith
-#### verse: Daniel 6:10 
+
 ## Context:
 - King Darius persian ruler
 - Daniel is old now ~80 years old

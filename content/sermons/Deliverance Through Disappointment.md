@@ -1,11 +1,14 @@
 ---
-title: Deliverance Through Disappointment
+title: "Deliverance Through Disappointment"
 date: 2025-05-04
+series: "The God who remembers"
+passage: "Exodus 5:1-23"
+preacher: ""
 tags:
   - tgwr
+draft: false
 ---
-#### series: The God who remembers
-#### verse: Exodus 5:1-23
+
 ## Main Idea:
 In the previous chapter, for the first time in decades, Moses receives a greater calling. To take his family to return to Egypt and do the work of God. Moses was convinced to take action, at the cost of a comfortable life. But Moses was unsuccessful at persuading Pharaoh and resulted in the Israelites living an even more difficult life. He begins to doubt himself and God and says, "Why have you sent me here?".
 Disappointment is inevitable. It can even come from God. 

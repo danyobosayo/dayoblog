@@ -1,10 +1,12 @@
 ---
-title: Course to Choose the Father's Will
+title: "Course to Choose the Father's Will"
 date: 2026-03-22
-tags:
+series: "Reflecting God's Light"
+passage: "Luke 2:41-52"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Reflecting God's Light
-#### verse: Luke 2:41-52
 
 ## Main Idea:
 What are the 3 main priorities of people?
@@ -27,4 +29,4 @@ We need to trust that the Father's goodness is better than our own. Shift your p
 ### Courage comes from Christ who chose the Father's will for us. 
 Jesus isn't a regular person. Look at his story and the way he lived his life. He willingly suffered and was crucified on the cross for the sake of us dirty and sinful humans. The beauty of the gospel is that a perfect man who lived a perfect life, died for imperfect people. Jesus **chose obedience** until death. If this isn't an inspiration enough to you, then there is nothing in this world that can encourage you to live as Christ did. We have all of the benefits of Jesus, without the price. Trust that death is not the end, and that resurrection and a heavenly life is to come. 
 
-No more simply "trying harder". Go through the inconvenience. Do the hard thing. Take the risks. Not for your own glory, but for Christ. 
+No more simply "trying harder". Go through the inconvenience. Do the hard thing. Take the risks. Not for your own glory, but for Christ.

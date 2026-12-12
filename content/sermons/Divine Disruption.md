@@ -1,16 +1,18 @@
 ---
-title: Divine Disruption
+title: "Divine Disruption"
 date: 2025-04-13
+series: "The God who remembers"
+passage: "Exodus 3:1-4"
+preacher: ""
 tags:
   - tgwr
   - miracles
   - transformation
   - calling
   - discomfort
+draft: false
 ---
-#### series: The God who remembers
 
-#### verse: Exodus 3:1-4
 Moses is running away after killing an Egyptian worker for mistreating a Hebrew. 
 In this set of verses, Moses finds an eternally burning bush.
 - Note that we, in hindsight, easily consider this a miracle. However, in the moment, it is not so easily observed. 

@@ -1,10 +1,12 @@
 ---
-title: Hearing God's Word Well
+title: "Hearing God's Word Well"
 date: 2026-03-08
-tags:
+series: "Reflecting His Light"
+passage: "Luke 2:8-20"
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: Reflecting His Light
-#### verse: Luke 2:8-20
 
 ## Main Idea:
 While growing up, the kids that you interact with the most truly shape you. "To really know someone, get to know their 3 closest friends". 

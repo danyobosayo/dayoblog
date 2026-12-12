@@ -1,10 +1,13 @@
 ---
-title: From Bitterness to Blessing
+title: "From Bitterness to Blessing"
 date: 2025-07-27
-tags:
+series: ""
+passage: ""
+preacher: ""
+tags: []
+draft: false
 ---
-#### series: 
-#### verse: 
+
 ## Main Idea: 
 When we experience suffering, we often become bitter. But it's important to note that it's not because of the suffering itself, but rather that we believe that we don't deserve to suffer. 
 

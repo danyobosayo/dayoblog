@@ -1,16 +1,18 @@
 ---
-title: How can we have faithful works
+title: "How can we have faithful works"
 date: 2024-08-18
+series: "Acting in grace together"
+passage: "James 2:18-26"
+preacher: ""
 tags:
   - agt
   - faithfulness
   - service
   - sacrifice
   - community
+draft: false
 ---
-#### series: Acting in grace together
 
-#### verse: James 2:18-26
 ## Main Idea:
 Faith without works is dead.
 God calls us to be a community of love. And this can be achieved even with a group of people that share no interest or have similarities. All we need is God. 

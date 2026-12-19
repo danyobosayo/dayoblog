@@ -4,6 +4,8 @@ const $ = id => document.getElementById(id);
 const host = location.pathname === '/host';
 let current;
 let busy = false;
+let cookiesBlocked = false;
+let conflictRevision;
 let ready = false;
 let timer;
 let request = 0;
@@ -44,23 +46,27 @@ async function api(path, data) {
 
 function schedule() {
   clearTimeout(timer);
-  if (!document.hidden) timer = setTimeout(refresh, 750);
+  if (!cookiesBlocked && !document.hidden && navigator.onLine) timer = setTimeout(refresh, 750);
 }
 
 async function refresh() {
-  if (busy || document.hidden) return;
+  if (busy || cookiesBlocked || document.hidden || !navigator.onLine) return;
   const sequence = ++request;
   try {
     let { state } = await api(host ? 'host' : 'gift');
     if (host && !state) {
       await api('start', {pass:'shared'});
       state = (await api('host')).state;
+      if (sequence !== request) return;
       if (!state) {
+        cookiesBlocked = true;
         controls(false, 'Allow cookies and reload to use the remote.');
         return;
       }
     }
-    if (sequence === request) display(state);
+    if (sequence === request) {
+      display(state, conflictRevision === state.revision ? 'Another host changed the number.' : '');
+    }
   } catch {
     if (sequence === request) controls(false, 'Reconnecting…');
   } finally {
@@ -77,6 +83,7 @@ async function step(delta) {
   controls(false, 'Saving…');
   try {
     const { state, conflict } = await api('host', {revision:current.revision, delta});
+    conflictRevision = conflict ? state.revision : undefined;
     display(state, conflict ? 'Another host changed the number.' : '');
   } catch {
     controls(false, 'Checking the current gift…');
@@ -88,9 +95,14 @@ async function step(delta) {
 
 $('next').onclick = () => step(1);
 $('previous').onclick = () => step(-1);
-window.addEventListener('offline', () => controls(false, 'Offline'));
+window.addEventListener('offline', () => {
+  clearTimeout(timer);
+  request++;
+  controls(false, 'Offline');
+});
 window.addEventListener('online', refresh);
 document.addEventListener('visibilitychange', () => {
+  if (cookiesBlocked) return;
   if (document.hidden) {
     clearTimeout(timer);
     controls(false, 'Checking…');

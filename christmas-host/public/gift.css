@@ -23,5 +23,6 @@
   .host #board h1 { font-size: 7svh }
   .host #remote { grid-template-columns: 1fr 1fr; width: 90%; max-width: 700px }
   .host #remote button, .host #remote #next { font-size: 1.1rem; min-height: 56px }
+  .host #previous { order: -1 }
   .host .village { height: 9svh }
 }

@@ -81,7 +81,8 @@ export function makeServer({ directory, origin, sharedCode, gifts = false }) {
       if (gifts && url === '/api/gift') return respond(res, 200, giftView(read(sharedCode)));
       if (url === '/api/host') {
         const game = session(req);
-        return respond(res, 200, game ? hostView(game) : null);
+        const allowed = game && (!gifts || game.code === sharedCode);
+        return respond(res, 200, allowed ? hostView(game) : null);
       }
       if (!gifts && url.startsWith('/api/board/')) {
         return respond(res, 200, snapshot(read(url.slice('/api/board/'.length)), false));
@@ -104,8 +105,8 @@ export function makeServer({ directory, origin, sharedCode, gifts = false }) {
     if (gifts) {
       if (!game || game.code !== sharedCode) throw new RequestError(403, 'Reconnect the gift remote.');
       const current = giftView(game);
-      if (action?.revision !== current.revision) return respond(res, 409, current);
-      if (action.delta !== 1 && action.delta !== -1) throw new RequestError(400, 'Move one gift at a time.');
+      if (action?.delta !== 1 && action?.delta !== -1) throw new RequestError(400, 'Move one gift at a time.');
+      if (action.revision !== current.revision) return respond(res, 409, current);
       const number = current.number + action.delta;
       if (number < 1 || !Number.isSafeInteger(number)) throw new RequestError(400, 'Invalid gift number.');
       game.giftNumber = number;
@@ -126,6 +127,9 @@ export function makeServer({ directory, origin, sharedCode, gifts = false }) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.env.GAMES_MODE && !['gifts', 'scores'].includes(process.env.GAMES_MODE)) {
+    throw new Error('GAMES_MODE must be gifts or scores.');
+  }
   const port = Number(process.env.PORT || 7198);
   const origin = new URL(process.env.GAMES_ORIGIN || 'http://127.0.0.1:' + port).origin;
   const directory = process.env.GAMES_DIR || join(homedir(), '.local', 'share', 'christmas-games');

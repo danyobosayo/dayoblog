@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { validCode, sessions } from './session.mjs';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { constants, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,7 +59,10 @@ export function makeServer({ directory, origin, sharedCode }) {
   }
   function save(game) {
     const dest = fileFor(game.code);
-    writeFileSync(dest + '.new', JSON.stringify(game), { mode: 0o600, flush: true });
+    // The Node permission model disallows a separate fsync call on a file
+    // descriptor. Request synchronous writes when opening the approved path.
+    const flag = constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | constants.O_SYNC;
+    writeFileSync(dest + '.new', JSON.stringify(game), { mode: 0o600, flag });
     renameSync(dest + '.new', dest);
   }
   async function route(req, res) {

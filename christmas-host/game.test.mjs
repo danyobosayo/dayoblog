@@ -61,15 +61,15 @@ test('host sign-in on HTTPS uses a secure, first-party, browser-only cookie', ()
   assert.ok(checked);
 });
 
-async function fixture(t, shared = false) {
+async function fixture(t, shared = false, gifts = false) {
   const directory = mkdtempSync(join(tmpdir(), 'games-test-'));
   const { game, pass } = provision();
-  const other = provision().game;
+  const { game:other, pass:otherPass } = provision();
   for (const source of [game, other]) writeFileSync(join(directory, source.code+'.json'), JSON.stringify(source));
   const origin = 'https://example.org';
   let server, base;
   async function start() {
-    server = makeServer({ directory, origin, sharedCode:shared ? game.code : undefined });
+    server = makeServer({ directory, origin, gifts, sharedCode:shared ? game.code : undefined });
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
     base = 'http://127.0.0.1:' + server.address().port;
@@ -94,9 +94,9 @@ async function fixture(t, shared = false) {
       req.end(data ? JSON.stringify(data) : undefined);
     });
   }
-  const { cookie } = await request('/api/start', { pass });
+  const { cookie } = await request('/api/start', { pass:gifts ? 'shared' : pass });
   assert.ok(cookie);
-  return { game, other, request, cookie, retire:() => rmSync(join(directory,game.code+'.json')), restart:async () => { await stop(); await start(); } };
+  return { game, other, otherPass, request, cookie, retire:() => rmSync(join(directory,game.code+'.json')), restart:async () => { await stop(); await start(); } };
 }
 
 test('viewers, other rooms and foreign origins cannot change a score', async t => {
@@ -157,4 +157,25 @@ test('shared phone entry is opt-in, limited to one board and resumable after res
   const resumed = (await request('/api/host', null, {cookie:await join()})).data;
   assert.equal(resumed.scores[0], 5);
   assert.equal(resumed.shared, true);
+});
+
+test('White Elephant starts at one, rejects skips and saves one change per revision', async t => {
+  const { request, cookie, restart, game, otherPass } = await fixture(t, true, true);
+  const oldCookie = '__Host-christmas=' + otherPass;
+  const wrong = await request('/api/host', null, {cookie:oldCookie});
+  assert.ok(wrong.status === 200 && wrong.data === null);
+  assert.equal((await request('/api/host', {delta:1, revision:0}, {cookie:oldCookie})).status, 403);
+  const read = async () => (await request('/api/gift')).data;
+  const post = (delta, revision=0, grant=cookie) => request('/api/host', {delta, revision}, {cookie:grant});
+  assert.deepEqual(await read(), {number:1, revision:0});
+  assert.equal((await request('/api/board/'+game.code)).status, 404);
+  assert.equal((await request('/api/host', {delta:1, revision:0})).status, 403);
+  assert.equal((await post(-1)).status, 400);
+  assert.equal((await post(2)).status, 400);
+  const updates = await Promise.all([post(1), post(1)]);
+  assert.deepEqual(updates.map(r=>r.status).sort(), [200,409]);
+  await restart();
+  assert.deepEqual(await read(), {number:2, revision:1});
+  const joined = await request('/api/start', {pass:'shared'});
+  assert.equal((await post(-1, 1, joined.cookie)).data.number, 1);
 });

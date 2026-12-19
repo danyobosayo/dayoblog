@@ -18,15 +18,16 @@ test('presets, custom scores, undo and reset keep each team attached to its seat
   assert.deepEqual(game.scores, Array(8).fill(0));
   for (const amount of [5, 10, 15, 20, 127, -4]) change({ type:'award', team:6, amount });
   assert.equal(game.scores[6], 173);
-  const names = [...game.names];
-  names[6] = '  Silver   Bells ';
-  change({ type:'rename', names });
+  game.names = Array(8).fill('Previous label');
   change({ type:'reset' });
   assert.deepEqual(game.scores, Array(8).fill(0));
   change({ type:'undo' });
   change({ type:'undo' });
   assert.equal(game.scores[6], 177);
-  assert.equal(game.names[6], 'Silver Bells');
+  for (const host of [true, false]) {
+    assert.deepEqual(snapshot(game,host).names, Array.from({length:8}, (_,i) => 'Team '+(i+1)));
+  }
+  assert.equal(snapshot(game,true).scores[6], 177);
   assert.deepEqual(game.scores.filter(Boolean), [177]);
 });
 
@@ -37,7 +38,7 @@ test('rejects malformed operations without changing the previous result', () => 
     { type:'award', team:-1, amount:10 }, { type:'award', team:8, amount:10 },
     ...[0, 1.5, 10000, -10000, null, '20'].map(amount => ({ type:'award', team:1, amount })),
     { type:'undo' }, { type:'reset' }, { type:'rename', names:[] },
-    ...[' ', 'snowmen', 'Snow\u200emen', '\u200b', 'a'.repeat(23)].map(n => ({ type:'rename', names:[n, ...game.names.slice(1)] }))
+    { type:'rename', names:Array.from({length:8}, (_,i) => 'Label '+i) }
   ]) {
     assert.throws(() => applyAction(game, action(game, data)), { status:400 });
     assert.deepEqual(game, before);

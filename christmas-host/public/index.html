@@ -42,7 +42,7 @@
     <header>
       <h1>Scorekeeper</h1>
       <span id="connection" role="status">Connecting…</span>
-      <button id="manage" class="quiet">Teams</button>
+      <button id="reset" class="quiet">Reset</button>
     </header>
     <button id="share" class="quiet">Board code <b id="boardCode"></b><span aria-hidden="true">↗</span></button>
     <div id="seats" role="group" aria-label="Choose a team"></div>
@@ -67,11 +67,6 @@
       <a id="view" target="_blank" rel="noopener">Open standings</a>
       <p id="linkHelp"></p>
     </section>
-    <form id="names" hidden>
-      <div id="fields"></div>
-      <button class="primary">Save names</button>
-      <button type="button" id="reset" class="quiet">Reset scores</button>
-    </form>
     <form id="amount" hidden>
       <label for="value">Whole points</label>
       <input id="value" inputmode="numeric" type="text" autocomplete="off" maxlength="4" pattern="[0-9]{1,4}" required>
@@ -79,7 +74,7 @@
       <button type="submit" id="subtract" class="quiet">Subtract points</button>
     </form>
     <form id="confirmReset" hidden>
-      <p>All eight teams will go back to zero. Team names stay the same. Undo can restore the scores.</p>
+      <p>All eight teams will go back to zero. Undo can restore the scores.</p>
       <button class="primary">Reset all scores</button>
     </form>
     <p id="problem" role="alert"></p>

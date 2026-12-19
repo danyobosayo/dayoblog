@@ -23,12 +23,12 @@ scoring. Only enable it for a game intended to have open controls.
 
 - Send the scorekeeper link to the host. Other phones can use the same link.
   When two changes collide the second host should verify the totals and retry.
-- Tap **Teams** to rename all eight teams. Choose a team, then tap a preset.
+- Choose Team 1 through Team 8, then tap a preset.
   Custom points supports adding or subtracting a whole number. Seats stay put.
-- **Undo** reverses the last score change. **Teams → Reset scores** asks for
+- **Undo** reverses the last score change. **Reset** asks for
   confirmation and can also be undone. The latest 500 score changes are kept.
 - Tap the board code to copy the read-only display link. A viewer can also
-  enter the six-character code at the server root. Use non-sensitive team names.
+  enter the six-character code at the server root.
 - During a disconnect, wait for Live and check the totals before tapping again.
   The server rejects stale revisions and remembers recent action IDs.
 

@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const isHost = location.pathname.endsWith('/host');
 const seatOrder = [0,1,2,3,4,5,6,7];
 const medals = ['#f6b842','#d5dde1','#e2a16a'];
-const mark = id => `<svg aria-hidden="true" class="mark"><use href="marks.svg#m${id}"/></svg>`;
+const places = ['1st','2nd','3rd','4th','5th','6th','7th','8th'];
 let selected = null;
 let game;
 decorate();
@@ -27,11 +27,11 @@ const tiles = seatOrder.map(id => {
   const element = document.createElement(isHost ? 'button' : 'li');
   if (isHost) {
     element.className = 'seat';
-    element.innerHTML = `<div>${mark(id)}<span class="points"></span></div><span class="name"></span>`;
+    element.innerHTML = `<span class="name"></span><span class="total"><span class="points"></span> pts</span>`;
     element.onclick = () => { selected=id; render(); };
     $('seats').append(element);
   } else {
-    element.innerHTML = `<span class="rank"></span>${mark(id)}<span class="name"></span><span class="points"></span>`;
+    element.innerHTML = `<span class="rank"></span><span class="name"></span><span class="points"></span><span class="unit">pts</span>`;
     $('standings').append(element);
   }
   return element;
@@ -44,7 +44,6 @@ function render() {
     const tile = tiles[id];
     const name = tile.querySelector('.name');
     name.textContent = game.names[id];
-    name.classList.toggle('long', game.names[id].length > 14);
     const points = tile.querySelector('.points');
     points.textContent = game.scores[id];
     points.classList.toggle('large', points.textContent.length > 4);
@@ -53,7 +52,7 @@ function render() {
     } else {
       const rank = sorted.findIndex(other => game.scores[id]===game.scores[other])+1;
       const badge = tile.querySelector('.rank');
-      badge.textContent = hasPoints ? rank : '–';
+      badge.textContent = hasPoints ? places[rank-1] : '–';
       badge.classList.toggle('medal',hasPoints && rank<=3);
       badge.style.setProperty('--coin',medals[rank-1]||'');
       tile.classList.toggle('lead',hasPoints && rank===1);
@@ -78,7 +77,6 @@ function toggleControls() {
     button.disabled = locked || selected === null;
   }
   $('undo').disabled = locked || !game?.last;
-  $('manage').disabled = locked;
   $('reset').disabled = locked || !game?.scores.some(Boolean);
   for (const button of document.querySelectorAll('dialog form button[type="submit"], dialog form .primary')) {
     button.disabled = locked;
@@ -261,25 +259,6 @@ $('copy').onclick = async () => {
   }
 };
 
-$('manage').onclick = () => {
-  $('fields').replaceChildren(...game.names.map((name,id) => {
-    const label = document.createElement('label');
-    label.innerHTML = mark(id);
-    const input = document.createElement('input');
-    input.value = name;
-    input.setAttribute('aria-label', 'Team '+(id+1));
-    input.maxLength = 22;
-    input.required = true;
-    label.append(input);
-    return label;
-  }));
-  openPanel('names', 'Team names');
-};
-$('names').onsubmit = event => {
-  event.preventDefault();
-  const names = [...$('fields').querySelectorAll('input')].map(input => input.value);
-  submit({type:'rename', names}, 'Team names saved', formRevision);
-};
 $('reset').onclick = () => openPanel('confirmReset', 'Reset all scores?');
 $('confirmReset').onsubmit = event => {
   event.preventDefault();

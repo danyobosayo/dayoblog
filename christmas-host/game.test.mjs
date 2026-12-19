@@ -1,0 +1,129 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { once } from 'node:events';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { applyAction, snapshot } from './game.mjs';
+import { provision, sessions } from './session.mjs';
+import { makeServer } from './server.mjs';
+
+const id = () => randomBytes(16).toString('hex');
+const action = (game, data) => ({ id: id(), code: game.code, revision: game.revision, ...data });
+
+test('presets, custom scores, undo and reset keep each team attached to its seat', () => {
+  const { game } = provision();
+  const change = data => applyAction(game, action(game, data));
+  assert.deepEqual(game.scores, Array(8).fill(0));
+  for (const amount of [5, 10, 15, 20, 127, -4]) change({ type:'award', team:6, amount });
+  assert.equal(game.scores[6], 173);
+  const names = [...game.names];
+  names[6] = '  Silver   Bells ';
+  change({ type:'rename', names });
+  change({ type:'reset' });
+  assert.deepEqual(game.scores, Array(8).fill(0));
+  change({ type:'undo' });
+  change({ type:'undo' });
+  assert.equal(game.scores[6], 177);
+  assert.equal(game.names[6], 'Silver Bells');
+  assert.deepEqual(game.scores.filter(Boolean), [177]);
+});
+
+test('rejects malformed operations without changing the previous result', () => {
+  const { game } = provision();
+  const before = structuredClone(game);
+  for (const data of [
+    { type:'award', team:-1, amount:10 }, { type:'award', team:8, amount:10 },
+    ...[0, 1.5, 10000, -10000, null, '20'].map(amount => ({ type:'award', team:1, amount })),
+    { type:'undo' }, { type:'reset' }, { type:'rename', names:[] },
+    ...[' ', 'snowmen', 'a'.repeat(23)].map(n => ({ type:'rename', names:[n, ...game.names.slice(1)] }))
+  ]) {
+    assert.throws(() => applyAction(game, action(game, data)), { status:400 });
+    assert.deepEqual(game, before);
+  }
+});
+
+test('read-only snapshots exclude host data and history', () => {
+  const { game } = provision();
+  assert.deepEqual(Object.keys(snapshot(game, false)).sort(), ['code','names','revision','scores']);
+});
+
+test('host sign-in on HTTPS uses a secure, first-party, browser-only cookie', () => {
+  const { game, pass } = provision();
+  const auth = sessions('https://example.org', () => game);
+  let checked = false;
+  auth.signIn({ setHeader(name, value) {
+    checked = name === 'Set-Cookie' && value.startsWith('__Host-') && value.includes('; Secure')
+      && value.includes('; HttpOnly') && value.includes('; SameSite=Strict') && value.includes('; Path=/');
+  } }, pass);
+  assert.ok(checked);
+});
+
+async function fixture(t) {
+  const directory = mkdtempSync(join(tmpdir(), 'games-test-'));
+  const { game, pass } = provision();
+  const other = provision().game;
+  for (const source of [game, other]) writeFileSync(join(directory, source.code+'.json'), JSON.stringify(source));
+  const origin = 'https://example.org';
+  let server, base;
+  async function start() {
+    server = makeServer({ directory, origin });
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    base = 'http://127.0.0.1:' + server.address().port;
+  }
+  const stop = () => new Promise(resolve => server.close(resolve));
+  await start();
+  t.after(async () => { await stop(); rmSync(directory, { recursive:true }); });
+  async function request(path, data, headers = {}) {
+    // Only exercise the ephemeral local listener. Send the production Host header.
+    const { request } = await import('node:http');
+    return new Promise((resolve, reject) => {
+      const req = request(base + path, {
+        method: data ? 'POST' : 'GET',
+        headers: { host:'example.org', origin, 'content-type':'application/json', ...headers }
+      }, res => {
+        let body = '';
+        res.setEncoding('utf8').on('data', chunk => body+=chunk).on('end', () => {
+          resolve({ status:res.statusCode, data:JSON.parse(body), cookie:res.headers['set-cookie']?.[0].split(';')[0] });
+        });
+      });
+      req.on('error', reject);
+      req.end(data ? JSON.stringify(data) : undefined);
+    });
+  }
+  const { cookie } = await request('/api/start', { pass });
+  assert.ok(cookie);
+  return { game, other, request, cookie, restart:async () => { await stop(); await start(); } };
+}
+
+test('viewers, other rooms and foreign origins cannot change a score', async t => {
+  const { game, request, other, cookie } = await fixture(t);
+  const award = action(game, { type:'award', team:1, amount:10 });
+  assert.equal((await request('/api/start', { pass:game.code })).status, 403);
+  assert.equal((await request('/api/host', award)).status, 403);
+  assert.equal((await request('/api/host', { ...award, code:other.code }, {cookie})).status, 403);
+  assert.equal((await request('/api/host', award, {cookie,origin:'https://elsewhere.example'})).status, 403);
+  assert.equal((await request('/api/host', award, {cookie,host:'elsewhere.example'})).status, 403);
+  assert.equal((await request('/api/host', award, {cookie,'content-type':'text/plain'})).status, 415);
+  assert.equal((await request('/api/host', { data:'x'.repeat(5000) }, {cookie})).status, 413);
+  assert.equal((await request('/server.mjs')).status, 404);
+  assert.equal((await request('/api/board/'+game.code)).data.revision, 0);
+});
+
+test('racing tabs, lost replies, restart and undo do not double count', async t => {
+  const { game, request, cookie, restart } = await fixture(t);
+  const post = change => request('/api/host', change, {cookie});
+  const first = action(game, { type:'award', team:4, amount:20 });
+  const second = { ...first, id:id() };
+  const results = await Promise.all([post(first), post(second)]);
+  assert.deepEqual(results.map(r => r.status).sort(), [200,409]);
+  const saved = results[0].status === 200 ? first : second;
+  await restart();
+  assert.equal((await post(saved)).data.revision, 1);
+  const view = (await request('/api/board/'+game.code)).data;
+  assert.equal(view.scores[4], 20);
+  assert.equal((await post(action(view, {type:'undo'}))).data.scores[4], 0);
+  assert.equal((await post(saved)).data.scores[4], 0);
+});

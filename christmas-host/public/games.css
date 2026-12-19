@@ -15,7 +15,7 @@ button { min-height: 46px; background: var(--panel); cursor: pointer; font-weigh
 button:not(:disabled):active { transform: scale(.97); filter: brightness(.9) }
 button:disabled { opacity: .46; cursor: default }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px }
-button svg:not(.mark) { width: 1.24em; height: 1.24em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+button svg { width: 1.24em; height: 1.24em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 .quiet, .icon { display: inline-flex; gap: .4em; align-items: center; justify-content: center; padding: .6em .95em }
 .icon { width: 46px; padding: 0 }
 #board { --u: min(1vw, 1.88vh); width: min(88vw, 151vh); margin: auto; padding-top: 6vh }
@@ -31,11 +31,13 @@ button svg:not(.mark) { width: 1.24em; height: 1.24em; fill: none; stroke: curre
 #standings li, .seat { display: flex; align-items: center; min-width: 0; background: linear-gradient(108deg,#154542,#0c3435); border: 1px solid var(--edge); box-shadow: inset 0 1px #fff1, 0 4px 15px #041e232c }
 #standings li { height: 12.5vh; padding: 0 .81em 0 .58em; border-radius: .65em; gap: .46em; font-size: calc(2.05 * var(--u)); font-weight: 680; letter-spacing: -.03em }
 #standings .lead, .seat[aria-pressed="true"] { color: #192f29; border-color: #ffde86; background: linear-gradient(110deg,#ffdf8e,#fff0bd 70%,#ffdb88); box-shadow: inset 0 0 0 3px #fff5d0a6, 0 4px 22px #ffbe432e }
-.rank { color: #d1e3d5; display: grid; place-items: center; width: 1.6em; font-size: .9em; font-weight: 700 }
+.rank { color: #d1e3d5; display: grid; place-items: center; width: 2.6em; height: 2.6em; font-size: .78em; font-weight: 720; margin-right: .45em; letter-spacing: -.04em }
 .lead .rank { color: #80511a }
 .rank.medal { border-radius: 50%; background: var(--coin); color: #3a2c21; aspect-ratio: 1; border: 2px solid #fffc; box-shadow: inset 0 -3px 0 #815a4138,0 2px 4px #15241935 }
-.mark { flex: none; width: 2.42em; height: 2.42em; filter: drop-shadow(0 2px 1px #0b272b33); pointer-events: none }
-.name { min-width: 0; flex: 1; line-height: 1.1; overflow-wrap: anywhere }
+.name { min-width: 0; flex: 1; line-height: 1.1; font-size: 1.27em; font-weight: 740 }
+.unit { font-size: .72em; font-weight: 600; opacity: .83; align-self: center; margin-top: .74em }
+#standings li { gap: .3em }
+#standings .points { font-size: 1.72em }
 .points { font-size: 1.55em; font-weight: 750; line-height: 1; letter-spacing: -.055em; color: var(--cream) }
 .lead .points, .seat[aria-pressed="true"] .points { color: #173a31 }
 body.controller #sky { opacity: .52 }
@@ -47,11 +49,11 @@ body.controller #sky { opacity: .52 }
 #connection { font-size: 13px; color: var(--mint); font-weight: 650 }
 #connection::before { display: inline-block; vertical-align: .08em; content: ""; background: currentColor; width: 7px; height: 7px; margin-right: 5px; border-radius: 50% }
 #seats, .tools, #awards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
-.seat { flex-direction: column; justify-content: center; align-items: stretch; padding: 8px 13px 11px; min-height: clamp(74px,11.9svh,108px); font-size: 1rem; gap: 5px; text-align: left }
-.seat div { display: flex; justify-content: space-between; align-items: center }
-.seat .name { flex: none; letter-spacing: -.02em }
-.seat .mark { width: 2.2em; height: 2.2em }
-.seat .points { font-size: 1.75em }
+.seat { flex-direction: column; justify-content: center; align-items: stretch; padding: 8px 16px; min-height: clamp(74px,11.9svh,108px); font-size: 1rem; gap: 6px; text-align: left }
+.seat .name { flex: none; font-size: 1.55em; letter-spacing: -.035em }
+.seat .total { color: #bae0d6; font-size: 1em; font-weight: 600 }
+.seat[aria-pressed="true"] .total { color: #46562e }
+.seat .points { font-size: 1.12em; color: inherit; letter-spacing: -.02em; font-weight: 680 }
 #controls { margin-top: 20px }
 h2 { color: var(--cream); font-size: 1.1rem; letter-spacing: -.02em; overflow-wrap: anywhere }
 #awards { grid-template-columns: repeat(4,1fr); margin: 12px 0 }
@@ -70,8 +72,7 @@ h2 { color: var(--cream); font-size: 1.1rem; letter-spacing: -.02em; overflow-wr
   #host { padding-top: 8px }
   #host header { margin: 6px 0 10px }
   #seats { gap: 7px }
-  .seat { min-height: 0; padding: 7px 10px; gap: 2px }
-  .seat .mark { width: 1.9em; height: 1.9em }
+  .seat { min-height: 64px; padding: 7px 12px; gap: 3px }
   #controls { margin-top: 12px }
   #receipt { padding-top: 9px }
 }
@@ -102,13 +103,7 @@ dialog .icon { flex: none; font-size: 1.7rem }
 #displayLink { text-align: center }
 #address { overflow-wrap: anywhere }
 #bigCode { display: block; font-weight: 800; font-size: 2.4rem; letter-spacing: .1em; color: var(--honey); margin-top: .4em }
-#fields { display: grid; gap: 7px }
-#fields label { display: flex; align-items: center; gap: 10px }
-#fields input { padding: .68em }
 #problem:not(:empty), #receipt.warning, #connection.warning, #message.warning { color: #ffb7a2 }
-#standings li .long { font-size: .77em }
-.seat .long { font-size: .86em }
-.seat .points.large { font-size: 1.36em }
 #standings .points.large { font-size: 1.18em }
 #standings .rank { flex: none }
 @media (max-height:740px) {
@@ -133,8 +128,6 @@ dialog .icon { flex: none; font-size: 1.7rem }
 @media (max-width: 740px) and (max-height: 700px) and (orientation: portrait) {
   #board { padding-top: 5vh }
   #standings li { height: 8.8vh }
-  #standings .mark { width: 2em; height: 2em }
-  #standings .long { font-size: .7em }
   .village { height: 10vh }
 }
 @media (max-height:600px) {
@@ -148,6 +141,14 @@ dialog .icon { flex: none; font-size: 1.7rem }
   #controls { align-self: center }
   #awards { grid-template-columns: 1fr 1fr; margin-block: 12px }
   #seats { gap: 5px }
-  .seat { font-size: 14px }
+  .seat { font-size: 14px; min-height: 57px }
   #host .quiet { font-size: .9rem; padding-inline: 5px }
+}
+
+@media (max-width: 360px) {
+  #standings .unit { display: none }
+  #standings .points.large { font-size: 1.1em }
+}
+@media (max-height: 350px) and (orientation: landscape) {
+  #seats .seat { min-height: 50px; padding: 4px 9px }
 }

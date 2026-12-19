@@ -11,7 +11,7 @@ const assets = {
   'text/html; charset=utf-8': ['index.html'],
   'text/javascript; charset=utf-8': ['games.js', 'art.js'],
   'text/css; charset=utf-8': ['games.css', 'identity.css'],
-  'image/svg+xml': ['marks.svg', 'village.svg'],
+  'image/svg+xml': ['village.svg'],
   'font/woff2': ['vendor/newsreader/newsreader-latin.woff2']
 };
 const shared = new Set(['identity.css', 'vendor/newsreader/newsreader-latin.woff2']);

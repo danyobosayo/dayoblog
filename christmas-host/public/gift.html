@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="christmas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#082626">
+  <title>White Elephant</title>
+  <link rel="stylesheet" href="identity.css">
+  <link rel="stylesheet" href="games.css">
+  <link rel="stylesheet" href="gift.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <main id="board">
+    <header>
+      <h1>White Elephant</h1>
+      <p class="subtitle">Gift number</p>
+    </header>
+    <output id="gift" aria-label="Gift number">–</output>
+    <section id="remote" hidden>
+      <button id="next" disabled>Next gift <span aria-hidden="true">→</span></button>
+      <button id="previous" disabled><span aria-hidden="true">←</span> Previous gift</button>
+    </section>
+    <p id="notice" role="status">Connecting…</p>
+    <button id="expand" class="icon" aria-label="Full screen" hidden>
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+    </button>
+  </main>
+  <script type="module" src="gift.js"></script>
+</body>
+</html>

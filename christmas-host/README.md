@@ -66,3 +66,12 @@ HttpOnly, SameSite cookie that lasts 30 days. The pass itself stays valid for
 the life of the board. Retire the board by moving its data file to private
 offline storage with the service stopped. The app does not automatically delete
 scores, expire rooms, or back up games.
+
+## White Elephant
+
+Run a separate shared instance with its own directory, origin and port.
+Create its board once with `setup.mjs --shared` and set `GAMES_SHARED_BOARD`
+to that code and `GAMES_MODE=gifts` on the server. Open `/` to display the
+current gift and `/host` on any phone to advance or go back. It starts at one.
+Gift numbers persist independently of standings. Concurrent taps on one
+revision advance once. Use a fresh game for a new event.

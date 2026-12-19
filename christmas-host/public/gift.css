@@ -1,0 +1,27 @@
+#board { width: 100%; text-align: center; padding-top: 10svh }
+#board h1 { font-size: min(7.3vw, 10.7svh); white-space: nowrap }
+#board .subtitle { margin: 3.5svh 0 1svh; font-size: min(3vw,3.6svh) }
+#gift { display: block; font-weight: 800; line-height: 1.05; color: var(--cream); letter-spacing: -.045em; padding-right: .045em; font-size: min(42vw,49svh); text-shadow: 0 .02em .08em #041f22a8 }
+#gift.wide { font-size: min(28vw,42svh) }
+#notice { color: #ffe59d; font-weight: 650; font-size: clamp(16px,2.3svh,28px); padding: 0 12px }
+#remote { width: min(90vw,430px); display: grid; gap: 14px; margin: 4svh auto 1.8svh }
+#remote button { display: flex; justify-content: center; gap: .6em; align-items: center; min-height: clamp(56px,8svh,76px); font-size: 1.14rem }
+#remote #next { background: #ffda85; border-color: #fff0bb; color: #132f28; font-size: 1.6rem; min-height: clamp(74px,12svh,100px) }
+#remote span { font-size: 1.25em }
+.host #gift { font-size: min(41vw,27svh) }
+.host #gift.wide { font-size: min(26vw,25svh) }
+.host #board { padding-top: 9svh }
+.host .village { height: 12svh }
+@media (orientation: portrait) {
+  #board h1 { font-size: 10vw }
+  #board .subtitle { font-size: min(4vw,2.8svh) }
+  #board { padding-top: 20svh }
+  .village { height: 18svh; width: 155%; left: -25% }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .host #board { padding-top: 7svh }
+  .host #board h1 { font-size: 7svh }
+  .host #remote { grid-template-columns: 1fr 1fr; width: 90%; max-width: 700px }
+  .host #remote button, .host #remote #next { font-size: 1.1rem; min-height: 56px }
+  .host .village { height: 9svh }
+}

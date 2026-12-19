@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="christmas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#092e2d">
+  <title>Christmas Games</title>
+  <link rel="stylesheet" href="identity.css">
+  <link rel="stylesheet" href="games.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <main id="setup" hidden>
+    <h1>Christmas Games</h1>
+    <section id="join" hidden>
+      <h2>Show the standings</h2>
+      <form id="joinForm">
+        <label for="code">Board code from the host’s phone</label>
+        <input id="code" name="code" placeholder="ABC234" autocomplete="off" autocapitalize="characters" maxlength="6" required>
+        <button class="primary">Open board</button>
+      </form>
+    </section>
+    <section id="start" hidden>
+      <h2>Host access required</h2>
+      <p>Scan the private host pass or reopen the game in a browser you’ve already connected.</p>
+      <a href="./">Show the standings instead</a>
+    </section>
+    <p role="status" id="message">Connecting…</p>
+  </main>
+  <main id="board" hidden>
+    <header>
+      <h1>Christmas Games</h1>
+      <p class="subtitle"><span id="status" role="status">Connecting…</span></p>
+    </header>
+    <ol id="standings"></ol>
+    <button id="expand" class="icon" aria-label="Full screen" title="Full screen">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+    </button>
+  </main>
+  <main id="host" hidden>
+    <header>
+      <h1>Scorekeeper</h1>
+      <span id="connection" role="status">Connecting…</span>
+      <button id="manage" class="quiet">Teams</button>
+    </header>
+    <button id="share" class="quiet">Board code <b id="boardCode"></b><span aria-hidden="true">↗</span></button>
+    <div id="seats" role="group" aria-label="Choose a team"></div>
+    <section id="controls">
+      <h2 id="target">Choose a team</h2>
+      <div id="awards">
+        <button>+5</button><button>+10</button><button>+15</button><button>+20</button>
+      </div>
+      <div class="tools">
+        <button id="custom" class="quiet">Custom points</button>
+        <button id="undo" class="quiet"><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6m-5-6h10a6 6 0 0 1 6 6v3"/></svg>Undo</button>
+      </div>
+      <p id="receipt" role="status"></p>
+    </section>
+  </main>
+  <dialog id="panel" aria-labelledby="dialogTitle">
+    <header><h2 id="dialogTitle"></h2><button id="close" class="icon" aria-label="Close">×</button></header>
+    <section id="displayLink" hidden>
+      <p>On the projector, open <strong id="address"></strong> and enter this code.</p>
+      <b id="bigCode"></b>
+      <button id="copy" class="primary">Copy display link</button>
+      <a id="view" target="_blank" rel="noopener">Open standings</a>
+      <p id="linkHelp"></p>
+    </section>
+    <form id="names" hidden>
+      <div id="fields"></div>
+      <button class="primary">Save names</button>
+      <button type="button" id="reset" class="quiet">Reset scores</button>
+    </form>
+    <form id="amount" hidden>
+      <label for="value">Whole points</label>
+      <input id="value" inputmode="numeric" type="text" autocomplete="off" maxlength="4" pattern="[0-9]{1,4}" required>
+      <button class="primary">Add points</button>
+      <button type="submit" id="subtract" class="quiet">Subtract points</button>
+    </form>
+    <form id="confirmReset" hidden>
+      <p>All eight teams will go back to zero. Team names stay the same. Undo can restore the scores.</p>
+      <button class="primary">Reset all scores</button>
+    </form>
+    <p id="problem" role="alert"></p>
+  </dialog>
+  <script type="module" src="games.js"></script>
+</body>
+</html>

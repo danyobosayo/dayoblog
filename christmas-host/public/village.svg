@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 246" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fbf9e7"/><stop offset="1" stop-color="#96c2c6"/></linearGradient>
+    <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#7eabaf"/><stop offset="1" stop-color="#406872"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffda7c" stop-opacity=".65"/><stop offset="1" stop-color="#ffda7c" stop-opacity="0"/></radialGradient>
+    <g id="pine">
+      <path fill="currentColor" d="M0 0-16 39-9 37-23 63-15 61-32 88-22 85-40 115Q0 123 40 115L22 85 32 88 15 61 23 63 9 37 16 39Z"/>
+      <path fill="#d2e4db" d="M0 0-16 39-3 29 2 33 7 29 16 39ZM-10 39-23 63-13 59-4 61 6 55 17 62 23 63 11 41 14 52-3 45-11 50ZM-17 65-32 88-11 80 0 84 9 79 32 88 17 65 18 73 3 68-14 75ZM-26 92-40 115-19 109-9 114 7 107 20 111 32 109 20 100 5 96-22 103Z"/>
+    </g>
+    <g id="forest" color="#23535a">
+      <use xlink:href="#pine" transform="translate(5 0) scale(.5)"/>
+      <use xlink:href="#pine" transform="translate(35 -28) scale(.75)"/>
+      <use xlink:href="#pine" transform="translate(68 -6) scale(.55)"/>
+      <use xlink:href="#pine" transform="translate(98 -43) scale(.86)"/>
+      <use xlink:href="#pine" transform="translate(122 -4) scale(.55)"/>
+      <use xlink:href="#pine" transform="translate(152 -14) scale(.62)"/>
+    </g>
+    <g id="window">
+      <circle fill="url(#glow)" r="24"/>
+      <rect x="-7" y="-9" width="14" height="18" rx="2" fill="#ffdb7d" stroke="#532e2d" stroke-width="2"/>
+      <path d="M-7 0H7M0-9V9" stroke="#974328" stroke-width="1.6"/>
+    </g>
+    <g id="house">
+      <path d="M35 5V-13H48V5" fill="#9e5239"/><path d="M32-13H51" stroke="#e3eddf" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-32 37V85H78V37L52-1H0Z" fill="#653535"/>
+      <path d="M28 36V85H-32V34L0-4Z" fill="currentColor"/>
+      <path d="M-4-5H52L88 40H27Z" fill="#80a9af"/>
+      <path d="M-39 39-2-6H51L88 36H34L1 0-32 42Q-39 46-39 39" fill="url(#snow)"/>
+      <path d="M-37 39 0-4 34 39H84" fill="none" stroke="#fff3db" stroke-linecap="round" stroke-width="8"/>
+      <rect x="-11" y="55" width="22" height="30" fill="#453932"/>
+      <use xlink:href="#window" y="35"/><use xlink:href="#window" x="47" y="62"/><use xlink:href="#window" x="67" y="62"/>
+      <path stroke="#ffe592" stroke-width="4" stroke-linecap="round" d="M-33 46 0 6 33 46H80" stroke-dasharray=".3 9" fill="none"/>
+    </g>
+  </defs>
+  <path fill="#446f78" d="M0 61Q290 194 580 159T990 161Q1310 146 1600 52V245H0Z"/>
+  <g opacity=".7">
+    <use xlink:href="#forest" x="125" y="84"/><use xlink:href="#forest" x="280" y="107"/>
+    <use xlink:href="#forest" x="447" y="125"/><use xlink:href="#forest" x="615" y="140"/>
+    <use xlink:href="#forest" x="800" y="141"/><use xlink:href="#forest" x="937" y="115"/>
+    <use xlink:href="#forest" x="1110" y="113"/><use xlink:href="#forest" x="1410" y="52"/>
+  </g>
+  <path fill="url(#hill)" d="M0 122Q171 95 353 149T676 164Q870 141 959 178Q1323 96 1600 119V246H0Z"/>
+  <use xlink:href="#house" color="#41878b" transform="translate(420 109) scale(.68)"/>
+  <use xlink:href="#house" color="#b85339" transform="translate(951 119) scale(-.73 .73)"/>
+  <use xlink:href="#house" color="#ca8444" transform="translate(1166 108) scale(.8)"/>
+  <use xlink:href="#forest" x="970" y="127"/>
+  <use xlink:href="#forest" x="498" y="148"/>
+  <path fill="url(#snow)" d="M0 144Q267 135 489 178T849 175Q1245 177 1600 112V246H0Z"/>
+  <use xlink:href="#house" color="#ae3e36" transform="translate(266 83) scale(1.08)"/>
+  <use xlink:href="#house" color="#488b8d" transform="translate(1349 71) scale(-1.15 1.15)"/>
+  <use xlink:href="#pine" color="#154947" transform="translate(370 90) scale(.8)"/>
+  <use xlink:href="#pine" color="#154947" transform="translate(1250 62) scale(.9)"/>
+  <use xlink:href="#pine" color="#154947" transform="translate(1185 115) scale(.83)"/>
+  <use xlink:href="#house" color="#c38547" transform="translate(126 66) scale(1.44)"/>
+  <use xlink:href="#house" color="#bb4540" transform="translate(1460 64) scale(-1.42 1.42)"/>
+  <path fill="url(#snow)" d="M0 185Q266 140 631 208T1249 185Q1375 170 1600 169V246H0Z"/>
+  <g color="#0c3b38">
+    <use xlink:href="#pine" transform="translate(42 6) scale(1.82)"/>
+    <use xlink:href="#pine" transform="translate(110 96) scale(1.16)"/>
+    <use xlink:href="#pine" transform="translate(1555 4) scale(1.9)"/>
+    <use xlink:href="#pine" transform="translate(1485 84) scale(1.15)"/>
+    <use xlink:href="#pine" transform="translate(313 105) scale(.97)"/>
+    <use xlink:href="#pine" transform="translate(1340 133) scale(.8)"/>
+  </g>
+  <path fill="#e8f1e9" d="M0 211Q351 178 467 246H0M1600 202Q1388 183 1040 246H1600"/>
+</svg>

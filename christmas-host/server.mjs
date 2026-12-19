@@ -42,13 +42,20 @@ async function bodyOf(req) {
 
 // One Node process per installation. Reads, revision checks and atomic replacement
 // run together without an await, so two simultaneous writes cannot interleave.
-export function makeServer({ directory, origin }) {
+export function makeServer({ directory, origin, sharedCode }) {
+  const base = new URL(origin);
+  if (base.protocol !== 'https:' && !(base.protocol === 'http:' && base.hostname === '127.0.0.1')) {
+    throw new Error('Use HTTPS for public games.');
+  }
   mkdirSync(directory, { recursive: true, mode: 0o700 });
-  const { session, signIn } = sessions(origin, read);
+  const { session, signIn } = sessions(origin, read, sharedCode);
   const fileFor = code => join(directory, code + '.json');
   function read(code) {
     if (!validCode.test(code) || !existsSync(fileFor(code))) throw new RequestError(404, 'Check your board code.');
     return JSON.parse(readFileSync(fileFor(code), 'utf8'));
+  }
+  function hostView(game) {
+    return { ...snapshot(game, true), shared: game.code === sharedCode };
   }
   function save(game) {
     const dest = fileFor(game.code);
@@ -67,7 +74,7 @@ export function makeServer({ directory, origin }) {
       if (url === '/healthz') return respond(res, 200, { ok: true });
       if (url === '/api/host') {
         const game = session(req);
-        return respond(res, 200, game ? snapshot(game, true) : null);
+        return respond(res, 200, game ? hostView(game) : null);
       }
       if (url.startsWith('/api/board/')) {
         return respond(res, 200, snapshot(read(url.slice('/api/board/'.length)), false));
@@ -86,7 +93,7 @@ export function makeServer({ directory, origin }) {
     if (url !== '/api/host') throw new RequestError(404, 'Not found.');
     if (!game || game.code !== action?.code) throw new RequestError(403, 'Reopen this game on the original host phone.');
     if (applyAction(game, action)) save(game);
-    respond(res, 200, snapshot(game, true));
+    respond(res, 200, hostView(game));
   }
   return createServer({ requestTimeout: 10000 }, (req, res) => {
     route(req, res).catch(error => {
@@ -96,11 +103,11 @@ export function makeServer({ directory, origin }) {
   });
 }
 
-if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT || 7198);
   const origin = new URL(process.env.GAMES_ORIGIN || 'http://127.0.0.1:' + port).origin;
   const directory = process.env.GAMES_DIR || join(homedir(), '.local', 'share', 'christmas-games');
-  makeServer({ directory, origin }).listen(port, '127.0.0.1', () => {
+  makeServer({ directory, origin, sharedCode:process.env.GAMES_SHARED_BOARD }).listen(port, '127.0.0.1', () => {
     console.log('Christmas Games · ' + origin + '/host');
   });
 }

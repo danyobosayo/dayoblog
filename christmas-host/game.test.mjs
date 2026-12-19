@@ -37,7 +37,7 @@ test('rejects malformed operations without changing the previous result', () => 
     { type:'award', team:-1, amount:10 }, { type:'award', team:8, amount:10 },
     ...[0, 1.5, 10000, -10000, null, '20'].map(amount => ({ type:'award', team:1, amount })),
     { type:'undo' }, { type:'reset' }, { type:'rename', names:[] },
-    ...[' ', 'snowmen', 'a'.repeat(23)].map(n => ({ type:'rename', names:[n, ...game.names.slice(1)] }))
+    ...[' ', 'snowmen', '\u200b', 'a'.repeat(23)].map(n => ({ type:'rename', names:[n, ...game.names.slice(1)] }))
   ]) {
     assert.throws(() => applyAction(game, action(game, data)), { status:400 });
     assert.deepEqual(game, before);
@@ -60,7 +60,7 @@ test('host sign-in on HTTPS uses a secure, first-party, browser-only cookie', ()
   assert.ok(checked);
 });
 
-async function fixture(t) {
+async function fixture(t, shared = false) {
   const directory = mkdtempSync(join(tmpdir(), 'games-test-'));
   const { game, pass } = provision();
   const other = provision().game;
@@ -68,7 +68,7 @@ async function fixture(t) {
   const origin = 'https://example.org';
   let server, base;
   async function start() {
-    server = makeServer({ directory, origin });
+    server = makeServer({ directory, origin, sharedCode:shared ? game.code : undefined });
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
     base = 'http://127.0.0.1:' + server.address().port;
@@ -95,7 +95,7 @@ async function fixture(t) {
   }
   const { cookie } = await request('/api/start', { pass });
   assert.ok(cookie);
-  return { game, other, request, cookie, restart:async () => { await stop(); await start(); } };
+  return { game, other, request, cookie, retire:() => rmSync(join(directory,game.code+'.json')), restart:async () => { await stop(); await start(); } };
 }
 
 test('viewers, other rooms and foreign origins cannot change a score', async t => {
@@ -126,4 +126,28 @@ test('racing tabs, lost replies, restart and undo do not double count', async t 
   assert.equal(view.scores[4], 20);
   assert.equal((await post(action(view, {type:'undo'}))).data.scores[4], 0);
   assert.equal((await post(saved)).data.scores[4], 0);
+});
+
+test('a retired game no longer grants a session', async t => {
+  const { game, request, cookie, retire } = await fixture(t);
+  retire();
+  assert.equal((await request('/api/host', null, {cookie})).data, null);
+  assert.equal((await request('/api/host', action(game, {type:'reset'}), {cookie})).status, 403);
+  assert.equal((await request('/api/start', {pass:game.code+'.'+'0'.repeat(64)})).status, 403);
+  assert.equal((await request('/api/start', {pass:'shared'})).status, 403);
+});
+
+test('shared phone entry is opt-in, limited to one board and resumable after restart', async t => {
+  const { game, other, request, restart } = await fixture(t, true);
+  const join = async () => (await request('/api/start', {pass:'shared'})).cookie;
+  const cookie = await join();
+  assert.ok(cookie);
+  const add = { type:'award', team:0, amount:5 };
+  assert.equal((await request('/api/host', action(other, add), {cookie})).status, 403);
+  assert.equal((await request('/api/host', action(game, add), {cookie})).status, 200);
+  await restart();
+  assert.equal((await request('/api/host', null, {cookie})).data, null);
+  const resumed = (await request('/api/host', null, {cookie:await join()})).data;
+  assert.equal(resumed.scores[0], 5);
+  assert.equal(resumed.shared, true);
 });

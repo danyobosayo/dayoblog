@@ -63,6 +63,9 @@ function render() {
   if (isHost) {
     $('target').textContent = selected===null ? 'Choose a team' : 'Points for '+game.names[selected];
     $('boardCode').textContent = game.code;
+    $('linkHelp').textContent = game.shared ?
+      'Send the display link to viewers. Anyone who opens the scorekeeper link can edit scores.' :
+      'This link is view-only. Keep the host pass private so only your scorekeepers can make changes.';
     toggleControls();
   } else {
     $('standings').append(...sorted.map(id => tiles[id]));
@@ -125,7 +128,7 @@ function accept(next) {
     if (saved) $('panel').close();
     message(saved ? receipt : 'Could not confirm that change. Check the totals.', !saved);
   } else if (isHost && changed && !busy) {
-    $('receipt').textContent = lastAward();
+    if (!$('receipt').classList.contains('warning')) $('receipt').textContent = lastAward();
   }
   if (changed) render();
   toggleControls();
@@ -143,7 +146,7 @@ function deny() {
   clearTimeout(timer);
   $('panel').close();
   status(false, 'Locked');
-  message('Host access lost. Scan the private host pass again.', true);
+  message('Host access lost. Reopen the scorekeeper link.', true);
 }
 
 async function refresh() {
@@ -157,14 +160,22 @@ async function refresh() {
     const next = await api(isHost ? 'host' : 'board/' + code);
     if (current !== requestNumber) return;
     if (next) return accept(next);
+    if (isHost) {
+      await api('start', {pass:'shared'});
+      const shared = await api('host');
+      if (current !== requestNumber) return;
+      if (shared) return accept(shared);
+    }
     if (game) return deny();
     $('start').hidden = false;
     message('');
   } catch (error) {
     if (current !== requestNumber) return;
     if (isHost && (error.status === 403 || error.status === 404)) {
+      if (game) return deny();
+      show('setup');
       $('start').hidden = false;
-      return message('Invalid host pass. Scan the correct pass to retry.', true);
+      return message(invite ? 'Invalid host pass. Scan the correct pass to retry.' : '', !!invite);
     }
     if (!game && error.status === 404) return join(error.message);
     if (!game) message('Cannot reach the game. Retrying…', true);

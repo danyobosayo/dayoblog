@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 import qrcode from '../static/jeopardy/vendor/qr/qrcode.js';
@@ -10,10 +10,19 @@ if (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.hostname === 
 }
 const directory = process.env.GAMES_DIR || join(homedir(), '.local', 'share', 'christmas-games');
 const output = process.argv[2];
-if (!output || !output.endsWith('.html')) throw new Error('Provide a new, private .html file outside the site.');
+const shared = output === '--shared';
+if (!shared && (!output || !output.endsWith('.html') || existsSync(output))) {
+  throw new Error('Provide a new, private .html file outside the site.');
+}
 const { game, pass } = provision();
 const link = url.origin + '/host#' + pass;
 const board = url.origin + '/' + game.code;
+mkdirSync(directory, { recursive: true, mode: 0o700 });
+writeFileSync(join(directory, game.code + '.json'), JSON.stringify(game), { flag:'wx', mode:0o600 });
+if (shared) {
+  console.log(board);
+  process.exit(0);
+}
 const qr = qrcode(0, 'M');
 qr.addData(link);
 qr.make();
@@ -31,7 +40,5 @@ Scan with the scorekeeper’s phone. Anyone with this pass can change scores. Ke
 <a href="${link}">Open host controls</a>
 <p>Board code <b>${game.code}</b> · <a href="${board}" rel="noreferrer" target="_blank">View standings</a></p>
 </main></html>`;
-mkdirSync(directory, { recursive: true, mode: 0o700 });
-writeFileSync(join(directory, game.code + '.json'), JSON.stringify(game), { flag:'wx', mode:0o600 });
 writeFileSync(output, page, { flag:'wx', mode:0o600 });
 console.log(board);

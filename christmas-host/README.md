@@ -6,20 +6,23 @@ Run these commands from the repository root for a local rehearsal.
 
 ```sh
 node --test christmas-host/game.test.mjs
-node christmas-host/setup.mjs "$HOME/Christmas Games host.html"
-node christmas-host/server.mjs
+node christmas-host/setup.mjs --shared
+# Replace ABC234 with the code at the end of the printed display URL.
+GAMES_SHARED_BOARD=ABC234 node christmas-host/server.mjs
 ```
 
-Open the printed board URL in the projector browser. Open the private HTML
-file in another browser and click **Open host controls**. Loopback is for one
-computer only. For a real phone, use the HTTPS setup below. Keep the host file
-off the projector and out of version control. It is a reusable sign-in pass.
+Open the printed board URL in the projector browser. Open `/host` in a second
+browser to score. Loopback is for one computer only. For a real phone, use
+the HTTPS setup below. Anyone who visits `/host` can change the selected
+game, including resetting its scores. There is no PIN in shared mode.
+The viewer link opens only the standings. Keep audience and operator links
+separate. Unset `GAMES_SHARED_BOARD` and restart the service to close public
+scoring. Only enable it for a game intended to have open controls.
 
 ## During play
 
-- Open the host pass locally on a separate screen and scan it with the phone.
-  If a phone loses its session, scan again. To hand off, scan on another phone.
-  Anyone holding that file can score for that game.
+- Send the scorekeeper link to the host. Other phones can use the same link.
+  When two changes collide the second host should verify the totals and retry.
 - Tap **Teams** to rename all eight teams. Choose a team, then tap a preset.
   Custom points supports adding or subtracting a whole number. Seats stay put.
 - **Undo** reverses the last score change. **Teams → Reset scores** asks for
@@ -50,7 +53,14 @@ relative paths. Setup additionally uses the existing QR generator in
 are served. Verify `/healthz`, the generated display URL, denied edits from a
 viewer, and a test round in a separate rehearsal game before use.
 
-The viewer URL contains the board code. The host URL carries a private value
+## Optional private games
+
+Leave `GAMES_SHARED_BOARD` unset. Replace `--shared` in setup with a new
+private HTML filename outside the repository. Open the file on a trusted
+device and scan the QR code with the phone. Keep the file off the projector.
+Anyone holding the file can keep score for that game.
+
+The viewer URL contains the board code. The private URL carries a value
 in its fragment. The browser removes the fragment and exchanges it for an
 HttpOnly, SameSite cookie that lasts 30 days. The pass itself stays valid for
 the life of the board. Retire the board by moving its data file to private

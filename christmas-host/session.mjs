@@ -1,4 +1,4 @@
-import { createHash, randomBytes, randomInt } from 'node:crypto';
+import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import { newGame, RequestError } from './game.mjs';
 
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -13,15 +13,25 @@ export function provision() {
   return { game: newGame(code, digest(key)), pass: code + '.' + key };
 }
 
-export function sessions(origin, read) {
+export function sessions(origin, read, sharedCode) {
+  // An operator can explicitly open one board to all phones visiting /host.
+  // The short-lived browser grant never authorizes a different game.
+  if (sharedCode && !validCode.test(sharedCode)) throw new Error('Invalid shared board code.');
+  const publicGrant = sharedCode && randomBytes(32).toString('hex');
   const secure = origin.startsWith('https:');
   const cookie = secure ? '__Host-christmas' : 'christmas';
 
   function verify(pass) {
     if (typeof pass !== 'string' || !/^[A-HJ-NP-Z2-9]{6}\.[a-f0-9]{64}$/.test(pass)) return null;
     const [code, key] = pass.split('.');
-    const game = read(code);
-    return game.owner === digest(key) ? game : null;
+    try {
+      const game = read(code);
+      if (code === sharedCode && key === publicGrant) return game;
+      return timingSafeEqual(Buffer.from(game.owner), Buffer.from(digest(key))) ? game : null;
+    } catch (error) {
+      if (error instanceof RequestError && error.status === 404) return null;
+      throw error;
+    }
   }
 
   function session(req) {
@@ -30,6 +40,7 @@ export function sessions(origin, read) {
   }
 
   function signIn(res, pass) {
+    if (pass === 'shared' && sharedCode) pass = sharedCode + '.' + publicGrant;
     const game = verify(pass);
     if (!game) throw new RequestError(403, 'Open your private host link to keep score.');
     const flags = secure ? '; Secure' : '';

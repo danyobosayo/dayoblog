@@ -32,7 +32,7 @@ function cleanName(value) {
   requireValid(typeof value === 'string', 'Give every team a name.');
   const name = value.normalize('NFC').trim().replace(/\s+/gu, ' ');
   requireValid(name && name.length <= 22 && /[\p{L}\p{N}\p{S}\p{P}]/u.test(name)
-    && !/[\p{Cc}\u200b\u202a-\u202e\u2066-\u2069]/u.test(name),
+    && !/[\p{Cc}\u061c\u200b\u200c\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/u.test(name),
     'Use 1 to 22 characters per team.');
   return name;
 }

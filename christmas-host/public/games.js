@@ -199,7 +199,14 @@ async function submit(change, receipt, revision = game.revision) {
   } catch (error) {
     if (error.status && error.status < 500) {
       pending = null;
-      if (error.status === 403) return deny();
+      if (error.status === 403) {
+        if (!game.shared) return deny();
+        $('panel').close();
+        status(false, 'Reconnecting…');
+        message('Score not saved. Check the totals, then try again.', true);
+        schedule(100);
+        return;
+      }
       if (error.status === 409) $('panel').close();
       message(error.message, true);
     } else {

@@ -37,7 +37,7 @@ test('rejects malformed operations without changing the previous result', () => 
     { type:'award', team:-1, amount:10 }, { type:'award', team:8, amount:10 },
     ...[0, 1.5, 10000, -10000, null, '20'].map(amount => ({ type:'award', team:1, amount })),
     { type:'undo' }, { type:'reset' }, { type:'rename', names:[] },
-    ...[' ', 'snowmen', '\u200b', 'a'.repeat(23)].map(n => ({ type:'rename', names:[n, ...game.names.slice(1)] }))
+    ...[' ', 'snowmen', 'Snow\u200emen', '\u200b', 'a'.repeat(23)].map(n => ({ type:'rename', names:[n, ...game.names.slice(1)] }))
   ]) {
     assert.throws(() => applyAction(game, action(game, data)), { status:400 });
     assert.deepEqual(game, before);
@@ -139,13 +139,19 @@ test('a retired game no longer grants a session', async t => {
 
 test('shared phone entry is opt-in, limited to one board and resumable after restart', async t => {
   const { game, other, request, restart } = await fixture(t, true);
-  const join = async () => (await request('/api/start', {pass:'shared'})).cookie;
+  const join = async () => {
+    const result = await request('/api/start', {pass:'shared'}, {'content-type':'application/json; charset=utf-8'});
+    assert.equal(result.data.shared, true);
+    return result.cookie;
+  };
+  assert.equal((await request('/api/board/'+game.code+'?ref=game')).data.code, game.code);
   const cookie = await join();
   assert.ok(cookie);
   const add = { type:'award', team:0, amount:5 };
   assert.equal((await request('/api/host', action(other, add), {cookie})).status, 403);
   assert.equal((await request('/api/host', action(game, add), {cookie})).status, 200);
   await restart();
+  assert.equal((await request('/api/host', action(game, add), {cookie})).status, 403);
   assert.equal((await request('/api/host', null, {cookie})).data, null);
   const resumed = (await request('/api/host', null, {cookie:await join()})).data;
   assert.equal(resumed.scores[0], 5);

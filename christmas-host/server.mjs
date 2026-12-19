@@ -29,7 +29,7 @@ function respond(res, status, data) {
 }
 
 async function bodyOf(req) {
-  if (req.headers['content-type'] !== 'application/json') throw new RequestError(415, 'Expected JSON.');
+  if (req.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') throw new RequestError(415, 'Expected JSON.');
   let data = '';
   req.setEncoding('utf8');
   for await (const chunk of req) {
@@ -69,7 +69,7 @@ export function makeServer({ directory, origin, sharedCode }) {
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     if (req.headers.host !== new URL(origin).host) throw new RequestError(403, 'Use the game address.');
-    const url = req.url;
+    const url = req.url.split('?')[0];
     if (req.method === 'GET') {
       if (url === '/healthz') return respond(res, 200, { ok: true });
       if (url === '/api/host') {
@@ -88,7 +88,7 @@ export function makeServer({ directory, origin, sharedCode }) {
     if (req.method !== 'POST') throw new RequestError(405, 'Method not allowed.');
     if (req.headers.origin !== origin) throw new RequestError(403, 'Use the game address.');
     const action = await bodyOf(req);
-    if (url === '/api/start') return respond(res, 200, snapshot(signIn(res, action?.pass), true));
+    if (url === '/api/start') return respond(res, 200, hostView(signIn(res, action?.pass)));
     const game = session(req);
     if (url !== '/api/host') throw new RequestError(404, 'Not found.');
     if (!game || game.code !== action?.code) throw new RequestError(403, 'Reopen this game on the original host phone.');

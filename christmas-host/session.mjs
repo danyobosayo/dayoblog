@@ -26,7 +26,8 @@ export function sessions(origin, read, sharedCode) {
     const [code, key] = pass.split('.');
     try {
       const game = read(code);
-      if (code === sharedCode && key === publicGrant) return game;
+      if (code === sharedCode && timingSafeEqual(Buffer.from(key), Buffer.from(publicGrant))) return game;
+      if (typeof game.owner !== 'string' || !/^[0-9a-f]{64}$/.test(game.owner)) return null;
       return timingSafeEqual(Buffer.from(game.owner), Buffer.from(digest(key))) ? game : null;
     } catch (error) {
       if (error instanceof RequestError && error.status === 404) return null;
